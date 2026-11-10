@@ -111,6 +111,10 @@ def render_preferences_editor():
         "Ranked Programs"
     )
 
+    st.info(
+        "Edit the Rank column to reorder programs."
+    )
+
     ranking_df = (
         build_rank_dataframe(
             preferences["ranking"]
@@ -123,20 +127,34 @@ def render_preferences_editor():
         num_rows="dynamic",
     )
 
+    st.subheader(
+        "Modify Ranking"
+    )
+
+    available_programs = [
+
+        p
+
+        for p in get_program_names()
+
+        if p not in preferences["ranking"]
+    ]
+
+    new_program = st.selectbox(
+        "Program To Add",
+        available_programs,
+    )
+
     if st.button(
-        "Add Program"
+        "Add To Ranking"
     ):
 
         if (
             new_program
-            not in preferences[
-                "applications"
-            ]
+            not in preferences["ranking"]
         ):
 
-            preferences[
-                "applications"
-            ].append(
+            preferences["ranking"].append(
                 new_program
             )
 
@@ -146,23 +164,18 @@ def render_preferences_editor():
 
     remove_program = st.selectbox(
         "Program To Remove",
-        preferences["applications"],
+        preferences["ranking"],
     )
 
     if st.button(
-        "Remove Program"
+        "Remove From Ranking"
     ):
 
-        preferences[
-            "applications"
-        ] = [
+        preferences["ranking"] = [
 
             p
 
-            for p in
-            preferences[
-                "applications"
-            ]
+            for p in preferences["ranking"]
 
             if p != remove_program
         ]
