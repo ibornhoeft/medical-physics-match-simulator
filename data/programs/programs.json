@@ -1,0 +1,2042 @@
+[
+    {
+        "program_name": "Weill Cornell Medicine",
+        "track": "Therapy",
+        "prestige": 5,
+        "research_activity": 5,
+        "match_program": false,
+        "match_code": null,
+        "positions_this_year": 0,
+        "positions_raw": null
+    },
+    {
+        "program_name": "University of California Los Angeles",
+        "track": "Therapy",
+        "prestige": 5,
+        "research_activity": 4,
+        "match_program": false,
+        "match_code": null,
+        "positions_this_year": 0,
+        "positions_raw": null
+    },
+    {
+        "program_name": "Mayo Clinic Forida",
+        "track": "Therapy",
+        "prestige": 5,
+        "research_activity": 5,
+        "match_program": false,
+        "match_code": null,
+        "positions_this_year": 0,
+        "positions_raw": null
+    },
+    {
+        "program_name": "Ireland Radiation Oncology Physics",
+        "track": "Therapy",
+        "prestige": 3,
+        "research_activity": 3,
+        "match_program": false,
+        "match_code": null,
+        "positions_this_year": 0,
+        "positions_raw": null
+    },
+    {
+        "program_name": "University of Kentucky Medical Center (Therapy)",
+        "track": "Therapy",
+        "prestige": 3,
+        "research_activity": 3,
+        "match_program": false,
+        "match_code": null,
+        "positions_this_year": 0,
+        "positions_raw": null
+    },
+    {
+        "program_name": "Colorado Associates in Medical Physics (CAMP) (Therapy)",
+        "track": "Therapy",
+        "prestige": 2,
+        "research_activity": 2,
+        "match_program": true,
+        "match_code": "30321",
+        "positions_this_year": 0,
+        "positions_raw": null
+    },
+    {
+        "program_name": "University of Colorado Denver",
+        "track": "Therapy",
+        "prestige": 4,
+        "research_activity": 5,
+        "match_program": true,
+        "match_code": "29521",
+        "positions_this_year": 0,
+        "positions_raw": null
+    },
+    {
+        "program_name": "Advanced Medical Physics Inc.",
+        "track": "Therapy",
+        "prestige": 1,
+        "research_activity": 1,
+        "match_program": false,
+        "match_code": null,
+        "positions_this_year": 1,
+        "positions_raw": null
+    },
+    {
+        "program_name": "University of Pennsylvania (Therapy) 3 years",
+        "track": "Therapy",
+        "prestige": 5,
+        "research_activity": 5,
+        "match_program": false,
+        "match_code": null,
+        "positions_this_year": 1,
+        "positions_raw": null
+    },
+    {
+        "program_name": "Virginia Commonwealth University",
+        "track": "Therapy",
+        "prestige": 3,
+        "research_activity": 2,
+        "match_program": false,
+        "match_code": null,
+        "positions_this_year": 1,
+        "positions_raw": null
+    },
+    {
+        "program_name": "University of Cincinnati",
+        "track": "Therapy",
+        "prestige": 4,
+        "research_activity": 4,
+        "match_program": false,
+        "match_code": null,
+        "positions_this_year": 1,
+        "positions_raw": null
+    },
+    {
+        "program_name": "Lykes Radiation Pavilion BayCare-Morton Plant Hospital",
+        "track": "Therapy",
+        "prestige": 2,
+        "research_activity": 2,
+        "match_program": false,
+        "match_code": null,
+        "positions_this_year": 1,
+        "positions_raw": null
+    },
+    {
+        "program_name": "Memorial Sloan Kettering (Therapy) (2 years)",
+        "track": "Therapy",
+        "prestige": 5,
+        "research_activity": 5,
+        "match_program": false,
+        "match_code": null,
+        "positions_this_year": 1,
+        "positions_raw": null
+    },
+    {
+        "program_name": "Memorial Sloan Kettering (Therapy) (4 years)",
+        "track": "Therapy",
+        "prestige": 5,
+        "research_activity": 5,
+        "match_program": false,
+        "match_code": null,
+        "positions_this_year": 1,
+        "positions_raw": null
+    },
+    {
+        "program_name": "University of Washington (Imaging)",
+        "track": "Imaging",
+        "prestige": 4,
+        "research_activity": 4,
+        "match_program": false,
+        "match_code": null,
+        "positions_this_year": 1,
+        "positions_raw": null
+    },
+    {
+        "program_name": "Dartmouth-Hitchcock Medical Center (Imaging)",
+        "track": "Imaging",
+        "prestige": 4,
+        "research_activity": 4,
+        "match_program": true,
+        "match_code": "30521",
+        "positions_this_year": 1,
+        "positions_raw": null
+    },
+    {
+        "program_name": "Jaeger Corporation",
+        "track": "Therapy",
+        "prestige": 1,
+        "research_activity": 1,
+        "match_program": true,
+        "match_code": "30411",
+        "positions_this_year": 1,
+        "positions_raw": null
+    },
+    {
+        "program_name": "Colorado Associates in Medical Physics (CAMP) (Imaging)",
+        "track": "Imaging",
+        "prestige": 2,
+        "research_activity": 2,
+        "match_program": true,
+        "match_code": "30321",
+        "positions_this_year": 1,
+        "positions_raw": null
+    },
+    {
+        "program_name": "University of Virginia (Imaging)",
+        "track": "Imaging",
+        "prestige": 4,
+        "research_activity": 3,
+        "match_program": true,
+        "match_code": "30121",
+        "positions_this_year": 1,
+        "positions_raw": null
+    },
+    {
+        "program_name": "Medical Radiation Physics Inc.",
+        "track": "Therapy",
+        "prestige": 1,
+        "research_activity": 1,
+        "match_program": true,
+        "match_code": "29711",
+        "positions_this_year": 1,
+        "positions_raw": null
+    },
+    {
+        "program_name": "SUNY Upstate Medical University",
+        "track": "Therapy",
+        "prestige": 4,
+        "research_activity": 4,
+        "match_program": true,
+        "match_code": "29611",
+        "positions_this_year": 1,
+        "positions_raw": null
+    },
+    {
+        "program_name": "University of Colorado",
+        "track": "Imaging",
+        "prestige": 4,
+        "research_activity": 4,
+        "match_program": true,
+        "match_code": "29521",
+        "positions_this_year": 1,
+        "positions_raw": null
+    },
+    {
+        "program_name": "AdventHealth RMR",
+        "track": "Therapy",
+        "prestige": 2,
+        "research_activity": 2,
+        "match_program": true,
+        "match_code": "29411",
+        "positions_this_year": 1,
+        "positions_raw": null
+    },
+    {
+        "program_name": "St Luke's University Health Network",
+        "track": "Therapy",
+        "prestige": 2,
+        "research_activity": 2,
+        "match_program": true,
+        "match_code": "29111",
+        "positions_this_year": 1,
+        "positions_raw": null
+    },
+    {
+        "program_name": "INOVA Health System",
+        "track": "Therapy",
+        "prestige": 4,
+        "research_activity": 4,
+        "match_program": true,
+        "match_code": "28711",
+        "positions_this_year": 1,
+        "positions_raw": null
+    },
+    {
+        "program_name": "Mayo Clinic Arizona (Imaging)",
+        "track": "Imaging",
+        "prestige": 4,
+        "research_activity": 5,
+        "match_program": true,
+        "match_code": "28221",
+        "positions_this_year": 1,
+        "positions_raw": null
+    },
+    {
+        "program_name": "Keck School of Medicine of USC",
+        "track": "Therapy",
+        "prestige": 4,
+        "research_activity": 4,
+        "match_program": true,
+        "match_code": "28111",
+        "positions_this_year": 1,
+        "positions_raw": null
+    },
+    {
+        "program_name": "Dartmouth-Hitchcock Medical Center (Therapy)",
+        "track": "Therapy",
+        "prestige": 4,
+        "research_activity": 4,
+        "match_program": true,
+        "match_code": "28011",
+        "positions_this_year": 1,
+        "positions_raw": null
+    },
+    {
+        "program_name": "AdventHealth Orlando",
+        "track": "Therapy",
+        "prestige": 2,
+        "research_activity": 2,
+        "match_program": true,
+        "match_code": "27811",
+        "positions_this_year": 1,
+        "positions_raw": null
+    },
+    {
+        "program_name": "University of Pittsburgh",
+        "track": "Imaging",
+        "prestige": 4,
+        "research_activity": 4,
+        "match_program": true,
+        "match_code": "27721",
+        "positions_this_year": 1,
+        "positions_raw": null
+    },
+    {
+        "program_name": "City of Hope Comprehensive Cancer Center",
+        "track": "Therapy",
+        "prestige": 5,
+        "research_activity": 5,
+        "match_program": true,
+        "match_code": "27411",
+        "positions_this_year": 1,
+        "positions_raw": null
+    },
+    {
+        "program_name": "CancerCare Manitoba",
+        "track": "Therapy",
+        "prestige": 4,
+        "research_activity": 4,
+        "match_program": true,
+        "match_code": "27311",
+        "positions_this_year": 1,
+        "positions_raw": null
+    },
+    {
+        "program_name": "Novant Health Cancer Institute- Wilmington",
+        "track": "Therapy",
+        "prestige": 2,
+        "research_activity": 2,
+        "match_program": true,
+        "match_code": "27270",
+        "positions_this_year": 1,
+        "positions_raw": null
+    },
+    {
+        "program_name": "Novant Health Cancer Institute- Charlotte",
+        "track": "Therapy",
+        "prestige": 2,
+        "research_activity": 2,
+        "match_program": true,
+        "match_code": "27211",
+        "positions_this_year": 1,
+        "positions_raw": null
+    },
+    {
+        "program_name": "Atrium Health Wake Forest Baptist- Charlotte Region",
+        "track": "Therapy",
+        "prestige": 4,
+        "research_activity": 3,
+        "match_program": true,
+        "match_code": "27170",
+        "positions_this_year": 1,
+        "positions_raw": null
+    },
+    {
+        "program_name": "Atrium Health Wake Forest Baptist- Winston-Salem Region",
+        "track": "Therapy",
+        "prestige": 4,
+        "research_activity": 3,
+        "match_program": true,
+        "match_code": "27111",
+        "positions_this_year": 1,
+        "positions_raw": null
+    },
+    {
+        "program_name": "Cedars-Sinai Medical Center",
+        "track": "Therapy",
+        "prestige": 4,
+        "research_activity": 5,
+        "match_program": true,
+        "match_code": "26411",
+        "positions_this_year": 1,
+        "positions_raw": null
+    },
+    {
+        "program_name": "Allegheny Health Network (Imaging)",
+        "track": "Imaging",
+        "prestige": 4,
+        "research_activity": 4,
+        "match_program": true,
+        "match_code": "26321",
+        "positions_this_year": 1,
+        "positions_raw": null
+    },
+    {
+        "program_name": "University of Texas McGovern Medical School",
+        "track": "Imaging",
+        "prestige": 4,
+        "research_activity": 4,
+        "match_program": true,
+        "match_code": "26221",
+        "positions_this_year": 1,
+        "positions_raw": null
+    },
+    {
+        "program_name": "University of Texas Southwestern Medical Center (Imaging)",
+        "track": "Imaging",
+        "prestige": 5,
+        "research_activity": 5,
+        "match_program": true,
+        "match_code": "26221",
+        "positions_this_year": 1,
+        "positions_raw": null
+    },
+    {
+        "program_name": "University of Pennsylvania (Imaging)",
+        "track": "Imaging",
+        "prestige": 5,
+        "research_activity": 5,
+        "match_program": true,
+        "match_code": "26021",
+        "positions_this_year": 1,
+        "positions_raw": null
+    },
+    {
+        "program_name": "One Physics - Missouri/Illinois",
+        "track": "Therapy",
+        "prestige": 1,
+        "research_activity": 1,
+        "match_program": true,
+        "match_code": "25571",
+        "positions_this_year": 1,
+        "positions_raw": null
+    },
+    {
+        "program_name": "One Physics - North Dakota",
+        "track": "Therapy",
+        "prestige": 1,
+        "research_activity": 1,
+        "match_program": true,
+        "match_code": "25570",
+        "positions_this_year": 1,
+        "positions_raw": null
+    },
+    {
+        "program_name": "Hackensack University Medical Center",
+        "track": "Therapy",
+        "prestige": 3,
+        "research_activity": 4,
+        "match_program": true,
+        "match_code": "25311",
+        "positions_this_year": 1,
+        "positions_raw": null
+    },
+    {
+        "program_name": "Oregon Health and Science University (Imaging)",
+        "track": "Imaging",
+        "prestige": 4,
+        "research_activity": 4,
+        "match_program": true,
+        "match_code": "25121",
+        "positions_this_year": 1,
+        "positions_raw": null
+    },
+    {
+        "program_name": "Allegheny Health Network (Therapy)",
+        "track": "Therapy",
+        "prestige": 4,
+        "research_activity": 4,
+        "match_program": true,
+        "match_code": "24511",
+        "positions_this_year": 1,
+        "positions_raw": null
+    },
+    {
+        "program_name": "Piedmont HealthCare",
+        "track": "Therapy",
+        "prestige": 2,
+        "research_activity": 2,
+        "match_program": true,
+        "match_code": "24311",
+        "positions_this_year": 1,
+        "positions_raw": null
+    },
+    {
+        "program_name": "The Ohio State University (Imaging)",
+        "track": "Imaging",
+        "prestige": 4,
+        "research_activity": 4,
+        "match_program": true,
+        "match_code": "23821",
+        "positions_this_year": 1,
+        "positions_raw": null
+    },
+    {
+        "program_name": "Medical & Radiation Physics Inc.",
+        "track": "Imaging",
+        "prestige": 1,
+        "research_activity": 1,
+        "match_program": true,
+        "match_code": "23721",
+        "positions_this_year": 1,
+        "positions_raw": null
+    },
+    {
+        "program_name": "Astarita Associates Inc.",
+        "track": "Imaging",
+        "prestige": 1,
+        "research_activity": 1,
+        "match_program": true,
+        "match_code": "23421",
+        "positions_this_year": 1,
+        "positions_raw": null
+    },
+    {
+        "program_name": "University of New Mexico",
+        "track": "Imaging",
+        "prestige": 4,
+        "research_activity": 4,
+        "match_program": true,
+        "match_code": "23221",
+        "positions_this_year": 1,
+        "positions_raw": null
+    },
+    {
+        "program_name": "MD Anderson at Cooper",
+        "track": "Therapy",
+        "prestige": 2,
+        "research_activity": 3,
+        "match_program": true,
+        "match_code": "23111",
+        "positions_this_year": 1,
+        "positions_raw": null
+    },
+    {
+        "program_name": "Boston Children's Hospital and Harvard Medical School",
+        "track": "Imaging",
+        "prestige": 5,
+        "research_activity": 5,
+        "match_program": true,
+        "match_code": "23021",
+        "positions_this_year": 1,
+        "positions_raw": null
+    },
+    {
+        "program_name": "Medical College of Wisconsin (Imaging)",
+        "track": "Imaging",
+        "prestige": 4,
+        "research_activity": 4,
+        "match_program": true,
+        "match_code": "22621",
+        "positions_this_year": 1,
+        "positions_raw": null
+    },
+    {
+        "program_name": "Waterloo Regional Health Network",
+        "track": "Therapy",
+        "prestige": 3,
+        "research_activity": 3,
+        "match_program": true,
+        "match_code": "22311",
+        "positions_this_year": 1,
+        "positions_raw": null
+    },
+    {
+        "program_name": "Loyola University Medical Center",
+        "track": "Therapy",
+        "prestige": 4,
+        "research_activity": 3,
+        "match_program": true,
+        "match_code": "21711",
+        "positions_this_year": 1,
+        "positions_raw": null
+    },
+    {
+        "program_name": "Augusta University",
+        "track": "Therapy",
+        "prestige": 2,
+        "research_activity": 2,
+        "match_program": true,
+        "match_code": "21611",
+        "positions_this_year": 1,
+        "positions_raw": null
+    },
+    {
+        "program_name": "University of Utah Huntsman Cancer Institute",
+        "track": "Therapy",
+        "prestige": 4,
+        "research_activity": 3,
+        "match_program": true,
+        "match_code": "21511",
+        "positions_this_year": 1,
+        "positions_raw": null
+    },
+    {
+        "program_name": "UPMC Hillman Cancer Center",
+        "track": "Therapy",
+        "prestige": 4,
+        "research_activity": 4,
+        "match_program": true,
+        "match_code": "21111",
+        "positions_this_year": 1,
+        "positions_raw": null
+    },
+    {
+        "program_name": "Loma Linda University Medical Center",
+        "track": "Therapy",
+        "prestige": 4,
+        "research_activity": 4,
+        "match_program": true,
+        "match_code": "20911",
+        "positions_this_year": 1,
+        "positions_raw": null
+    },
+    {
+        "program_name": "University of Alabama at Birmingham (Imaging)",
+        "track": "Imaging",
+        "prestige": 4,
+        "research_activity": 4,
+        "match_program": true,
+        "match_code": "20821",
+        "positions_this_year": 1,
+        "positions_raw": null
+    },
+    {
+        "program_name": "Duke University Medical Center (Imaging)",
+        "track": "Imaging",
+        "prestige": 5,
+        "research_activity": 4,
+        "match_program": true,
+        "match_code": "20421",
+        "positions_this_year": 1,
+        "positions_raw": null
+    },
+    {
+        "program_name": "University of Oklahoma Health Science Center",
+        "track": "Imaging",
+        "prestige": 3,
+        "research_activity": 3,
+        "match_program": true,
+        "match_code": "20321",
+        "positions_this_year": 1,
+        "positions_raw": null
+    },
+    {
+        "program_name": "University Hospitals Cleveland Medical Center",
+        "track": "Imaging",
+        "prestige": 3,
+        "research_activity": 4,
+        "match_program": true,
+        "match_code": "20021",
+        "positions_this_year": 1,
+        "positions_raw": null
+    },
+    {
+        "program_name": "Houston Methodist Hospital",
+        "track": "Therapy",
+        "prestige": 3,
+        "research_activity": 4,
+        "match_program": true,
+        "match_code": "19911",
+        "positions_this_year": 1,
+        "positions_raw": null
+    },
+    {
+        "program_name": "University of Arizona",
+        "track": "Therapy",
+        "prestige": 3,
+        "research_activity": 3,
+        "match_program": true,
+        "match_code": "19811",
+        "positions_this_year": 1,
+        "positions_raw": null
+    },
+    {
+        "program_name": "University of Mississippi",
+        "track": "Therapy",
+        "prestige": 2,
+        "research_activity": 2,
+        "match_program": true,
+        "match_code": "19411",
+        "positions_this_year": 1,
+        "positions_raw": null
+    },
+    {
+        "program_name": "Willis Knighton Cancer Center",
+        "track": "Therapy",
+        "prestige": 2,
+        "research_activity": 2,
+        "match_program": true,
+        "match_code": "19311",
+        "positions_this_year": 1,
+        "positions_raw": null
+    },
+    {
+        "program_name": "University of Chicago Medical Center (Imaging)",
+        "track": "Imaging",
+        "prestige": 5,
+        "research_activity": 4,
+        "match_program": true,
+        "match_code": "18821",
+        "positions_this_year": 1,
+        "positions_raw": null
+    },
+    {
+        "program_name": "Cancer Centre of Southeastern Ontario",
+        "track": "Therapy",
+        "prestige": 3,
+        "research_activity": 3,
+        "match_program": true,
+        "match_code": "18711",
+        "positions_this_year": 1,
+        "positions_raw": null
+    },
+    {
+        "program_name": "Northwell Health",
+        "track": "Therapy",
+        "prestige": 4,
+        "research_activity": 4,
+        "match_program": true,
+        "match_code": "18411",
+        "positions_this_year": 1,
+        "positions_raw": null
+    },
+    {
+        "program_name": "Banner MD Anderson Cancer Center",
+        "track": "Therapy",
+        "prestige": 3,
+        "research_activity": 3,
+        "match_program": true,
+        "match_code": "18311",
+        "positions_this_year": 1,
+        "positions_raw": null
+    },
+    {
+        "program_name": "BC Cancer- Prince George",
+        "track": "Therapy",
+        "prestige": 3,
+        "research_activity": 3,
+        "match_program": true,
+        "match_code": "17573",
+        "positions_this_year": 1,
+        "positions_raw": null
+    },
+    {
+        "program_name": "BC Cancer- Surrey",
+        "track": "Therapy",
+        "prestige": 3,
+        "research_activity": 3,
+        "match_program": true,
+        "match_code": "17572",
+        "positions_this_year": 1,
+        "positions_raw": null
+    },
+    {
+        "program_name": "BC Cancer- Vancouver",
+        "track": "Therapy",
+        "prestige": 3,
+        "research_activity": 4,
+        "match_program": true,
+        "match_code": "17571",
+        "positions_this_year": 1,
+        "positions_raw": null
+    },
+    {
+        "program_name": "BC Cancer- Abbotsford",
+        "track": "Therapy",
+        "prestige": 3,
+        "research_activity": 3,
+        "match_program": true,
+        "match_code": "17570",
+        "positions_this_year": 1,
+        "positions_raw": null
+    },
+    {
+        "program_name": "BC Cancer- Kelowna",
+        "track": "Therapy",
+        "prestige": 3,
+        "research_activity": 3,
+        "match_program": true,
+        "match_code": "17512",
+        "positions_this_year": 1,
+        "positions_raw": null
+    },
+    {
+        "program_name": "BC Cancer- Victoria",
+        "track": "Therapy",
+        "prestige": 3,
+        "research_activity": 3,
+        "match_program": true,
+        "match_code": "17511",
+        "positions_this_year": 1,
+        "positions_raw": null
+    },
+    {
+        "program_name": "Northwestern University Memorial Hospital",
+        "track": "Therapy",
+        "prestige": 5,
+        "research_activity": 5,
+        "match_program": true,
+        "match_code": "17211",
+        "positions_this_year": 1,
+        "positions_raw": null
+    },
+    {
+        "program_name": "Medical College of Wisconsin (Therapy)",
+        "track": "Therapy",
+        "prestige": 4,
+        "research_activity": 4,
+        "match_program": true,
+        "match_code": "17011",
+        "positions_this_year": 1,
+        "positions_raw": null
+    },
+    {
+        "program_name": "University of Texas Health Science Center at San Antonio",
+        "track": "Therapy",
+        "prestige": 3,
+        "research_activity": 3,
+        "match_program": true,
+        "match_code": "16311",
+        "positions_this_year": 1,
+        "positions_raw": null
+    },
+    {
+        "program_name": "Texas Oncology- North Dallas",
+        "track": "Therapy",
+        "prestige": 2,
+        "research_activity": 2,
+        "match_program": true,
+        "match_code": "16273",
+        "positions_this_year": 1,
+        "positions_raw": null
+    },
+    {
+        "program_name": "Texas Oncology- Ft. Worth",
+        "track": "Therapy",
+        "prestige": 2,
+        "research_activity": 2,
+        "match_program": true,
+        "match_code": "16272",
+        "positions_this_year": 1,
+        "positions_raw": null
+    },
+    {
+        "program_name": "Texas Oncology- Dallas",
+        "track": "Therapy",
+        "prestige": 2,
+        "research_activity": 2,
+        "match_program": true,
+        "match_code": "16271",
+        "positions_this_year": 1,
+        "positions_raw": null
+    },
+    {
+        "program_name": "Texas Oncology- Houston",
+        "track": "Therapy",
+        "prestige": 2,
+        "research_activity": 2,
+        "match_program": true,
+        "match_code": "16270",
+        "positions_this_year": 1,
+        "positions_raw": null
+    },
+    {
+        "program_name": "Texas Oncology- Austin",
+        "track": "Therapy",
+        "prestige": 2,
+        "research_activity": 2,
+        "match_program": true,
+        "match_code": "16211",
+        "positions_this_year": 1,
+        "positions_raw": null
+    },
+    {
+        "program_name": "Medical University of South Carolina (Imaging)",
+        "track": "Imaging",
+        "prestige": 3,
+        "research_activity": 4,
+        "match_program": true,
+        "match_code": "15911",
+        "positions_this_year": 1,
+        "positions_raw": null
+    },
+    {
+        "program_name": "Medical University of South Carolina (Therapy)",
+        "track": "Therapy",
+        "prestige": 3,
+        "research_activity": 4,
+        "match_program": true,
+        "match_code": "15911",
+        "positions_this_year": 1,
+        "positions_raw": null
+    },
+    {
+        "program_name": "Rhode Island Hospital",
+        "track": "Therapy",
+        "prestige": 4,
+        "research_activity": 4,
+        "match_program": true,
+        "match_code": "15811",
+        "positions_this_year": 1,
+        "positions_raw": null
+    },
+    {
+        "program_name": "Thomas Jefferson University Hospital- Christiana Affiliate Residency",
+        "track": "Therapy",
+        "prestige": 3,
+        "research_activity": 4,
+        "match_program": true,
+        "match_code": "15612",
+        "positions_this_year": 1,
+        "positions_raw": null
+    },
+    {
+        "program_name": "Geisinger Health System",
+        "track": "Therapy",
+        "prestige": 2,
+        "research_activity": 2,
+        "match_program": true,
+        "match_code": "15511",
+        "positions_this_year": 1,
+        "positions_raw": null
+    },
+    {
+        "program_name": "University of Oklahoma (Therapy)",
+        "track": "Therapy",
+        "prestige": 4,
+        "research_activity": 4,
+        "match_program": true,
+        "match_code": "15311",
+        "positions_this_year": 1,
+        "positions_raw": null
+    },
+    {
+        "program_name": "Vassar Brothers Medical Center",
+        "track": "Therapy",
+        "prestige": 2,
+        "research_activity": 2,
+        "match_program": true,
+        "match_code": "14911",
+        "positions_this_year": 1,
+        "positions_raw": null
+    },
+    {
+        "program_name": "New York Presbyterian - Columbia University and Cornell University",
+        "track": "Therapy",
+        "prestige": 5,
+        "research_activity": 5,
+        "match_program": true,
+        "match_code": "14511",
+        "positions_this_year": 1,
+        "positions_raw": null
+    },
+    {
+        "program_name": "Duke University Medical Center (Therapy) (4 years)",
+        "track": "Therapy",
+        "prestige": 5,
+        "research_activity": 5,
+        "match_program": true,
+        "match_code": "13770",
+        "positions_this_year": 1,
+        "positions_raw": null
+    },
+    {
+        "program_name": "University of Minnesota Medical School",
+        "track": "Therapy",
+        "prestige": 4,
+        "research_activity": 4,
+        "match_program": true,
+        "match_code": "13511",
+        "positions_this_year": 1,
+        "positions_raw": null
+    },
+    {
+        "program_name": "Mayo Clinic (MN) (Imaging)",
+        "track": "Imaging",
+        "prestige": 5,
+        "research_activity": 5,
+        "match_program": true,
+        "match_code": "13321",
+        "positions_this_year": 1,
+        "positions_raw": null
+    },
+    {
+        "program_name": "Karmanos Cancer Center",
+        "track": "Therapy",
+        "prestige": 4,
+        "research_activity": 4,
+        "match_program": true,
+        "match_code": "13111",
+        "positions_this_year": 1,
+        "positions_raw": null
+    },
+    {
+        "program_name": "Henry Ford Health Hospital (Imaging)",
+        "track": "Imaging",
+        "prestige": 4,
+        "research_activity": 4,
+        "match_program": true,
+        "match_code": "13021",
+        "positions_this_year": 1,
+        "positions_raw": null
+    },
+    {
+        "program_name": "University of Louisville School of Medicine",
+        "track": "Therapy",
+        "prestige": 3,
+        "research_activity": 3,
+        "match_program": true,
+        "match_code": "12411",
+        "positions_this_year": 1,
+        "positions_raw": null
+    },
+    {
+        "program_name": "Indiana University",
+        "track": "Therapy",
+        "prestige": 4,
+        "research_activity": 4,
+        "match_program": true,
+        "match_code": "12111",
+        "positions_this_year": 1,
+        "positions_raw": null
+    },
+    {
+        "program_name": "Missouri Baptist Medical Center",
+        "track": "Therapy",
+        "prestige": 2,
+        "research_activity": 2,
+        "match_program": true,
+        "match_code": "11973",
+        "positions_this_year": 1,
+        "positions_raw": null
+    },
+    {
+        "program_name": "City of Hope-Phoenix",
+        "track": "Therapy",
+        "prestige": 2,
+        "research_activity": 2,
+        "match_program": true,
+        "match_code": "11972",
+        "positions_this_year": 1,
+        "positions_raw": null
+    },
+    {
+        "program_name": "City of Hope-Chicago",
+        "track": "Therapy",
+        "prestige": 2,
+        "research_activity": 2,
+        "match_program": true,
+        "match_code": "11971",
+        "positions_this_year": 1,
+        "positions_raw": null
+    },
+    {
+        "program_name": "City of Hope-Atlanta",
+        "track": "Therapy",
+        "prestige": 2,
+        "research_activity": 2,
+        "match_program": true,
+        "match_code": "11970",
+        "positions_this_year": 1,
+        "positions_raw": null
+    },
+    {
+        "program_name": "Memorial Hermann Health System",
+        "track": "Therapy",
+        "prestige": 2,
+        "research_activity": 2,
+        "match_program": true,
+        "match_code": "11911",
+        "positions_this_year": 1,
+        "positions_raw": null
+    },
+    {
+        "program_name": "Emory University (Imaging)",
+        "track": "Imaging",
+        "prestige": 5,
+        "research_activity": 5,
+        "match_program": true,
+        "match_code": "11521",
+        "positions_this_year": 1,
+        "positions_raw": null
+    },
+    {
+        "program_name": "University of Florida (Therapy)",
+        "track": "Therapy",
+        "prestige": 4,
+        "research_activity": 5,
+        "match_program": true,
+        "match_code": "11411",
+        "positions_this_year": 1,
+        "positions_raw": null
+    },
+    {
+        "program_name": "Department of Radiation Oncology at Orlando Health Cancer Institute",
+        "track": "Therapy",
+        "prestige": 2,
+        "research_activity": 2,
+        "match_program": true,
+        "match_code": "11211",
+        "positions_this_year": 1,
+        "positions_raw": null
+    },
+    {
+        "program_name": "University of California Davis- Sutter Health",
+        "track": "Therapy",
+        "prestige": 4,
+        "research_activity": 4,
+        "match_program": true,
+        "match_code": "10670",
+        "positions_this_year": 1,
+        "positions_raw": null
+    },
+    {
+        "program_name": "University of California Davis- UC Davis Health",
+        "track": "Therapy",
+        "prestige": 4,
+        "research_activity": 4,
+        "match_program": true,
+        "match_code": "10611",
+        "positions_this_year": 1,
+        "positions_raw": null
+    },
+    {
+        "program_name": "University of Arkansas",
+        "track": "Therapy",
+        "prestige": 3,
+        "research_activity": 3,
+        "match_program": true,
+        "match_code": "10311",
+        "positions_this_year": 1,
+        "positions_raw": null
+    },
+    {
+        "program_name": "CARTI",
+        "track": "Therapy",
+        "prestige": 2,
+        "research_activity": 2,
+        "match_program": true,
+        "match_code": "10211",
+        "positions_this_year": 1,
+        "positions_raw": null
+    },
+    {
+        "program_name": "Moffitt Cancer Center",
+        "track": "Therapy",
+        "prestige": 4,
+        "research_activity": 5,
+        "match_program": false,
+        "match_code": null,
+        "positions_this_year": 1,
+        "positions_raw": null
+    },
+    {
+        "program_name": "Ochsner Health",
+        "track": "Therapy",
+        "prestige": 3,
+        "research_activity": 2,
+        "match_program": false,
+        "match_code": null,
+        "positions_this_year": 1,
+        "positions_raw": null
+    },
+    {
+        "program_name": "Rush University Medical Center",
+        "track": "Therapy",
+        "prestige": 4,
+        "research_activity": 5,
+        "match_program": false,
+        "match_code": null,
+        "positions_this_year": 1,
+        "positions_raw": null
+    },
+    {
+        "program_name": "Stony Brook University Medical Center (Therapy)",
+        "track": "Therapy",
+        "prestige": 4,
+        "research_activity": 3,
+        "match_program": false,
+        "match_code": null,
+        "positions_this_year": 1,
+        "positions_raw": null
+    },
+    {
+        "program_name": "University of Florida (Imaging)",
+        "track": "Imaging",
+        "prestige": 4,
+        "research_activity": 3,
+        "match_program": false,
+        "match_code": null,
+        "positions_this_year": 1,
+        "positions_raw": null
+    },
+    {
+        "program_name": "Northern Ontario School of Medicine University",
+        "track": "Therapy",
+        "prestige": 3,
+        "research_activity": 3,
+        "match_program": false,
+        "match_code": null,
+        "positions_this_year": 1,
+        "positions_raw": null
+    },
+    {
+        "program_name": "Provision Healthcare and Erlanger Healthcare",
+        "track": "Therapy",
+        "prestige": 3,
+        "research_activity": 3,
+        "match_program": false,
+        "match_code": null,
+        "positions_this_year": 1,
+        "positions_raw": null
+    },
+    {
+        "program_name": "Baylor College of Medicine",
+        "track": "Therapy",
+        "prestige": 4,
+        "research_activity": 4,
+        "match_program": false,
+        "match_code": null,
+        "positions_this_year": 2,
+        "positions_raw": null
+    },
+    {
+        "program_name": "MedStar Georgetown University Hospital",
+        "track": "Therapy",
+        "prestige": 4,
+        "research_activity": 4,
+        "match_program": false,
+        "match_code": null,
+        "positions_this_year": 2,
+        "positions_raw": null
+    },
+    {
+        "program_name": "University of Chicago Medical Center (Therapy)",
+        "track": "Therapy",
+        "prestige": 5,
+        "research_activity": 5,
+        "match_program": false,
+        "match_code": null,
+        "positions_this_year": 2,
+        "positions_raw": null
+    },
+    {
+        "program_name": "Vanderbilt University Medical Center",
+        "track": "Therapy",
+        "prestige": 5,
+        "research_activity": 5,
+        "match_program": false,
+        "match_code": null,
+        "positions_this_year": 2,
+        "positions_raw": null
+    },
+    {
+        "program_name": "Covenant Health Therapy",
+        "track": "Therapy",
+        "prestige": 2,
+        "research_activity": 2,
+        "match_program": false,
+        "match_code": null,
+        "positions_this_year": 2,
+        "positions_raw": null
+    },
+    {
+        "program_name": "Baptist Health Wertheim Cancer Institute",
+        "track": "Therapy",
+        "prestige": 2,
+        "research_activity": 2,
+        "match_program": true,
+        "match_code": "28911",
+        "positions_this_year": 2,
+        "positions_raw": null
+    },
+    {
+        "program_name": "University of Rochester",
+        "track": "Therapy",
+        "prestige": 4,
+        "research_activity": 4,
+        "match_program": true,
+        "match_code": "26811",
+        "positions_this_year": 2,
+        "positions_raw": null
+    },
+    {
+        "program_name": "One Physics - West Ohio",
+        "track": "Therapy",
+        "prestige": 1,
+        "research_activity": 1,
+        "match_program": true,
+        "match_code": "25511",
+        "positions_this_year": 2,
+        "positions_raw": null
+    },
+    {
+        "program_name": "Mount Sinai Health System",
+        "track": "Therapy",
+        "prestige": 5,
+        "research_activity": 5,
+        "match_program": true,
+        "match_code": "25011",
+        "positions_this_year": 2,
+        "positions_raw": null
+    },
+    {
+        "program_name": "The Ottawa Hospital Cancer Center",
+        "track": "Therapy",
+        "prestige": 4,
+        "research_activity": 4,
+        "match_program": true,
+        "match_code": "24711",
+        "positions_this_year": 2,
+        "positions_raw": null
+    },
+    {
+        "program_name": "Yale School of Medicine-Yale New Haven Hospital (Imaging)",
+        "track": "Imaging",
+        "prestige": 4,
+        "research_activity": 4,
+        "match_program": true,
+        "match_code": "23921",
+        "positions_this_year": 2,
+        "positions_raw": null
+    },
+    {
+        "program_name": "East Carolina University",
+        "track": "Therapy",
+        "prestige": 2,
+        "research_activity": 2,
+        "match_program": true,
+        "match_code": "23511",
+        "positions_this_year": 2,
+        "positions_raw": null
+    },
+    {
+        "program_name": "Juravinski Cancer Center",
+        "track": "Therapy",
+        "prestige": 4,
+        "research_activity": 4,
+        "match_program": true,
+        "match_code": "23311",
+        "positions_this_year": 2,
+        "positions_raw": null
+    },
+    {
+        "program_name": "University of Wisconsin (Imaging)",
+        "track": "Imaging",
+        "prestige": 5,
+        "research_activity": 5,
+        "match_program": true,
+        "match_code": "22721",
+        "positions_this_year": 2,
+        "positions_raw": null
+    },
+    {
+        "program_name": "University of Maryland",
+        "track": "Therapy",
+        "prestige": 4,
+        "research_activity": 3,
+        "match_program": true,
+        "match_code": "19711",
+        "positions_this_year": 2,
+        "positions_raw": null
+    },
+    {
+        "program_name": "Indiana University School of Medicine",
+        "track": "Imaging",
+        "prestige": 4,
+        "research_activity": 4,
+        "match_program": true,
+        "match_code": "19221",
+        "positions_this_year": 2,
+        "positions_raw": null
+    },
+    {
+        "program_name": "Yale-New Haven Hospital & Yale Medical School (Therapy)",
+        "track": "Therapy",
+        "prestige": 4,
+        "research_activity": 4,
+        "match_program": true,
+        "match_code": "19111",
+        "positions_this_year": 2,
+        "positions_raw": null
+    },
+    {
+        "program_name": "University of Washington (Therapy)",
+        "track": "Therapy",
+        "prestige": 4,
+        "research_activity": 5,
+        "match_program": true,
+        "match_code": "19011",
+        "positions_this_year": 2,
+        "positions_raw": null
+    },
+    {
+        "program_name": "University of Miami",
+        "track": "Therapy",
+        "prestige": 4,
+        "research_activity": 4,
+        "match_program": true,
+        "match_code": "18911",
+        "positions_this_year": 2,
+        "positions_raw": null
+    },
+    {
+        "program_name": "Oregon Health and Science University (Therapy)",
+        "track": "Therapy",
+        "prestige": 4,
+        "research_activity": 4,
+        "match_program": true,
+        "match_code": "18611",
+        "positions_this_year": 2,
+        "positions_raw": null
+    },
+    {
+        "program_name": "University of Toronto- Sunnybrook-Odette Cancer Centre",
+        "track": "Therapy",
+        "prestige": 4,
+        "research_activity": 5,
+        "match_program": true,
+        "match_code": "18070",
+        "positions_this_year": 2,
+        "positions_raw": null
+    },
+    {
+        "program_name": "University of Toronto- Princess Margaret Cancer Centre",
+        "track": "Therapy",
+        "prestige": 5,
+        "research_activity": 5,
+        "match_program": true,
+        "match_code": "18011",
+        "positions_this_year": 2,
+        "positions_raw": null
+    },
+    {
+        "program_name": "London Regional Cancer Program",
+        "track": "Therapy",
+        "prestige": 3,
+        "research_activity": 3,
+        "match_program": true,
+        "match_code": "17811",
+        "positions_this_year": 2,
+        "positions_raw": null
+    },
+    {
+        "program_name": "University of Calgary",
+        "track": "Therapy",
+        "prestige": 4,
+        "research_activity": 5,
+        "match_program": true,
+        "match_code": "17411",
+        "positions_this_year": 2,
+        "positions_raw": null
+    },
+    {
+        "program_name": "Northwest Medical Physics Center",
+        "track": "Therapy",
+        "prestige": 3,
+        "research_activity": 2,
+        "match_program": true,
+        "match_code": "16911",
+        "positions_this_year": 2,
+        "positions_raw": null
+    },
+    {
+        "program_name": "University of Virginia (Therapy)",
+        "track": "Therapy",
+        "prestige": 4,
+        "research_activity": 3,
+        "match_program": true,
+        "match_code": "16711",
+        "positions_this_year": 2,
+        "positions_raw": null
+    },
+    {
+        "program_name": "University of Texas M.D. Anderson (Imaging)",
+        "track": "Imaging",
+        "prestige": 5,
+        "research_activity": 5,
+        "match_program": true,
+        "match_code": "16521",
+        "positions_this_year": 2,
+        "positions_raw": null
+    },
+    {
+        "program_name": "Baylor Scott & White",
+        "track": "Therapy",
+        "prestige": 4,
+        "research_activity": 4,
+        "match_program": true,
+        "match_code": "16111",
+        "positions_this_year": 2,
+        "positions_raw": null
+    },
+    {
+        "program_name": "Thomas Jefferson University Hospital- Jefferson City",
+        "track": "Therapy",
+        "prestige": 3,
+        "research_activity": 4,
+        "match_program": true,
+        "match_code": "15611",
+        "positions_this_year": 2,
+        "positions_raw": null
+    },
+    {
+        "program_name": "University Hospitals Case Western Reserve University",
+        "track": "Therapy",
+        "prestige": 4,
+        "research_activity": 4,
+        "match_program": true,
+        "match_code": "15211",
+        "positions_this_year": 2,
+        "positions_raw": null
+    },
+    {
+        "program_name": "Cleveland Clinic (Therapy)",
+        "track": "Therapy",
+        "prestige": 5,
+        "research_activity": 5,
+        "match_program": true,
+        "match_code": "15011",
+        "positions_this_year": 2,
+        "positions_raw": null
+    },
+    {
+        "program_name": "Upstate Medical Physics",
+        "track": "Imaging",
+        "prestige": 1,
+        "research_activity": 1,
+        "match_program": true,
+        "match_code": "14821",
+        "positions_this_year": 2,
+        "positions_raw": null
+    },
+    {
+        "program_name": "New York University Langone Medical Center",
+        "track": "Therapy",
+        "prestige": 5,
+        "research_activity": 5,
+        "match_program": true,
+        "match_code": "14411",
+        "positions_this_year": 2,
+        "positions_raw": null
+    },
+    {
+        "program_name": "Montefiore Medical Center",
+        "track": "Therapy",
+        "prestige": 4,
+        "research_activity": 4,
+        "match_program": true,
+        "match_code": "14311",
+        "positions_this_year": 2,
+        "positions_raw": null
+    },
+    {
+        "program_name": "University of Nebraska Medical Center",
+        "track": "Therapy",
+        "prestige": 3,
+        "research_activity": 3,
+        "match_program": true,
+        "match_code": "13911",
+        "positions_this_year": 2,
+        "positions_raw": null
+    },
+    {
+        "program_name": "University of North Carolina at Chapel Hill",
+        "track": "Therapy",
+        "prestige": 4,
+        "research_activity": 4,
+        "match_program": true,
+        "match_code": "13811",
+        "positions_this_year": 2,
+        "positions_raw": null
+    },
+    {
+        "program_name": "Duke University Medical Center (Therapy) (2 years)",
+        "track": "Therapy",
+        "prestige": 5,
+        "research_activity": 4,
+        "match_program": true,
+        "match_code": "13711",
+        "positions_this_year": 2,
+        "positions_raw": null
+    },
+    {
+        "program_name": "University of Michigan",
+        "track": "Therapy",
+        "prestige": 5,
+        "research_activity": 5,
+        "match_program": true,
+        "match_code": "13211",
+        "positions_this_year": 2,
+        "positions_raw": null
+    },
+    {
+        "program_name": "Henry Ford Health System (Therapy)",
+        "track": "Therapy",
+        "prestige": 4,
+        "research_activity": 4,
+        "match_program": true,
+        "match_code": "12911",
+        "positions_this_year": 2,
+        "positions_raw": null
+    },
+    {
+        "program_name": "Johns Hopkins University",
+        "track": "Therapy",
+        "prestige": 5,
+        "research_activity": 5,
+        "match_program": true,
+        "match_code": "12811",
+        "positions_this_year": 2,
+        "positions_raw": null
+    },
+    {
+        "program_name": "Harvard Medical Physics Residency Program",
+        "track": "Therapy",
+        "prestige": 5,
+        "research_activity": 5,
+        "match_program": true,
+        "match_code": "12711",
+        "positions_this_year": 2,
+        "positions_raw": null
+    },
+    {
+        "program_name": "Mary Bird Perkins Cancer Center",
+        "track": "Therapy",
+        "prestige": 2,
+        "research_activity": 2,
+        "match_program": true,
+        "match_code": "12611",
+        "positions_this_year": 2,
+        "positions_raw": null
+    },
+    {
+        "program_name": "University of Iowa",
+        "track": "Therapy",
+        "prestige": 4,
+        "research_activity": 4,
+        "match_program": true,
+        "match_code": "11811",
+        "positions_this_year": 2,
+        "positions_raw": null
+    },
+    {
+        "program_name": "University of California San Diego",
+        "track": "Therapy",
+        "prestige": 5,
+        "research_activity": 5,
+        "match_program": true,
+        "match_code": "10911",
+        "positions_this_year": 2,
+        "positions_raw": null
+    },
+    {
+        "program_name": "Stanford University",
+        "track": "Therapy",
+        "prestige": 5,
+        "research_activity": 5,
+        "match_program": true,
+        "match_code": "10511",
+        "positions_this_year": 2,
+        "positions_raw": null
+    },
+    {
+        "program_name": "Mayo Clinic Arizona (Therapy)",
+        "track": "Therapy",
+        "prestige": 4,
+        "research_activity": 4,
+        "match_program": true,
+        "match_code": "10411",
+        "positions_this_year": 2,
+        "positions_raw": null
+    },
+    {
+        "program_name": "University of Alabama at Birmingham (Therapy)",
+        "track": "Therapy",
+        "prestige": 4,
+        "research_activity": 4,
+        "match_program": true,
+        "match_code": "10111",
+        "positions_this_year": 2,
+        "positions_raw": null
+    },
+    {
+        "program_name": "University of Toledo",
+        "track": "Therapy",
+        "prestige": 3,
+        "research_activity": 3,
+        "match_program": false,
+        "match_code": null,
+        "positions_this_year": 2,
+        "positions_raw": null
+    },
+    {
+        "program_name": "University of Kansas Cancer Center",
+        "track": "Therapy",
+        "prestige": 3,
+        "research_activity": 3,
+        "match_program": false,
+        "match_code": null,
+        "positions_this_year": 2,
+        "positions_raw": null
+    },
+    {
+        "program_name": "Genesis Healthcare Partners and Affiliate",
+        "track": "Therapy",
+        "prestige": 2,
+        "research_activity": 2,
+        "match_program": false,
+        "match_code": null,
+        "positions_this_year": 2,
+        "positions_raw": null
+    },
+    {
+        "program_name": "University of Texas M.D. Anderson Cancer Center",
+        "track": "Therapy",
+        "prestige": 5,
+        "research_activity": 5,
+        "match_program": false,
+        "match_code": null,
+        "positions_this_year": 3,
+        "positions_raw": null
+    },
+    {
+        "program_name": "Cleveland Clinic (Imaging)",
+        "track": "Imaging",
+        "prestige": 5,
+        "research_activity": 4,
+        "match_program": false,
+        "match_code": null,
+        "positions_this_year": 3,
+        "positions_raw": null
+    },
+    {
+        "program_name": "University of Wisconsin (Therapy)",
+        "track": "Therapy",
+        "prestige": 5,
+        "research_activity": 5,
+        "match_program": true,
+        "match_code": "17111",
+        "positions_this_year": 3,
+        "positions_raw": null
+    },
+    {
+        "program_name": "The Ohio State University (Therapy)",
+        "track": "Therapy",
+        "prestige": 4,
+        "research_activity": 4,
+        "match_program": true,
+        "match_code": "15111",
+        "positions_this_year": 3,
+        "positions_raw": null
+    },
+    {
+        "program_name": "Rutgers Cancer Institute",
+        "track": "Therapy",
+        "prestige": 4,
+        "research_activity": 5,
+        "match_program": true,
+        "match_code": "14011",
+        "positions_this_year": 3,
+        "positions_raw": null
+    },
+    {
+        "program_name": "Mayo Clinic (MN) (Therapy)",
+        "track": "Therapy",
+        "prestige": 5,
+        "research_activity": 5,
+        "match_program": true,
+        "match_code": "13411",
+        "positions_this_year": 3,
+        "positions_raw": null
+    },
+    {
+        "program_name": "Emory University School of Medicine (3 years)",
+        "track": "Therapy",
+        "prestige": 5,
+        "research_activity": 5,
+        "match_program": true,
+        "match_code": "11611",
+        "positions_this_year": 3,
+        "positions_raw": null
+    },
+    {
+        "program_name": "University of California at San Francisco",
+        "track": "Therapy",
+        "prestige": 5,
+        "research_activity": 5,
+        "match_program": true,
+        "match_code": "11011",
+        "positions_this_year": 3,
+        "positions_raw": null
+    },
+    {
+        "program_name": "Washington University School of Medicine",
+        "track": "Therapy",
+        "prestige": 5,
+        "research_activity": 5,
+        "match_program": false,
+        "match_code": null,
+        "positions_this_year": 4,
+        "positions_raw": null
+    },
+    {
+        "program_name": "University of Pennsylvania (Therapy) 2 years",
+        "track": "Therapy",
+        "prestige": 5,
+        "research_activity": 5,
+        "match_program": true,
+        "match_code": "15711",
+        "positions_this_year": 4,
+        "positions_raw": null
+    },
+    {
+        "program_name": "University of Texas Southwestern Medical Center (Therapy)",
+        "track": "Therapy",
+        "prestige": 5,
+        "research_activity": 5,
+        "match_program": false,
+        "match_code": null,
+        "positions_this_year": 5,
+        "positions_raw": null
+    },
+    {
+        "program_name": "Cross Cancer Institute - University of Alberta",
+        "track": "Therapy",
+        "prestige": 4,
+        "research_activity": 5,
+        "match_program": false,
+        "match_code": null,
+        "positions_this_year": null,
+        "positions_raw": "1-2"
+    },
+    {
+        "program_name": "Fox Chase Cancer Center",
+        "track": "Therapy",
+        "prestige": 4,
+        "research_activity": 5,
+        "match_program": false,
+        "match_code": null,
+        "positions_this_year": null,
+        "positions_raw": "1-2"
+    },
+    {
+        "program_name": "Memorial Sloan Kettering (Imaging)",
+        "track": "Imaging",
+        "prestige": 5,
+        "research_activity": 5,
+        "match_program": false,
+        "match_code": null,
+        "positions_this_year": null,
+        "positions_raw": "1-2"
+    },
+    {
+        "program_name": "Beaumont University Hospital/Corewell Health",
+        "track": "Therapy",
+        "prestige": 3,
+        "research_activity": 4,
+        "match_program": false,
+        "match_code": null,
+        "positions_this_year": null,
+        "positions_raw": "3 total"
+    },
+    {
+        "program_name": "The University of Tennessee Medical Center",
+        "track": "Therapy",
+        "prestige": 2,
+        "research_activity": 2,
+        "match_program": false,
+        "match_code": null,
+        "positions_this_year": null,
+        "positions_raw": null
+    },
+    {
+        "program_name": "University of California Irvine Medical Center",
+        "track": "Therapy",
+        "prestige": 4,
+        "research_activity": 4,
+        "match_program": false,
+        "match_code": null,
+        "positions_this_year": null,
+        "positions_raw": null
+    },
+    {
+        "program_name": "West Physics",
+        "track": "Imaging",
+        "prestige": 1,
+        "research_activity": 1,
+        "match_program": false,
+        "match_code": null,
+        "positions_this_year": null,
+        "positions_raw": null
+    },
+    {
+        "program_name": "West Virginia University",
+        "track": "Therapy",
+        "prestige": 3,
+        "research_activity": 2,
+        "match_program": false,
+        "match_code": null,
+        "positions_this_year": null,
+        "positions_raw": null
+    },
+    {
+        "program_name": "World Wide Medical Physics",
+        "track": "Therapy",
+        "prestige": 1,
+        "research_activity": 1,
+        "match_program": false,
+        "match_code": null,
+        "positions_this_year": null,
+        "positions_raw": null
+    },
+    {
+        "program_name": "Corewell Health William Beaumont Hospital",
+        "track": "Imaging",
+        "prestige": 3,
+        "research_activity": 3,
+        "match_program": false,
+        "match_code": null,
+        "positions_this_year": null,
+        "positions_raw": null
+    },
+    {
+        "program_name": "Corwin Health Physics Inc.",
+        "track": "Imaging",
+        "prestige": 1,
+        "research_activity": 1,
+        "match_program": false,
+        "match_code": null,
+        "positions_this_year": null,
+        "positions_raw": null
+    },
+    {
+        "program_name": "Halifax Radiation Oncology Physics Residency Program",
+        "track": "Therapy",
+        "prestige": 3,
+        "research_activity": 3,
+        "match_program": false,
+        "match_code": null,
+        "positions_this_year": null,
+        "positions_raw": null
+    },
+    {
+        "program_name": "McGill University",
+        "track": "Therapy",
+        "prestige": 5,
+        "research_activity": 5,
+        "match_program": false,
+        "match_code": null,
+        "positions_this_year": null,
+        "positions_raw": null
+    },
+    {
+        "program_name": "Medical Physics Consultants Inc.",
+        "track": "Imaging",
+        "prestige": 1,
+        "research_activity": 1,
+        "match_program": false,
+        "match_code": null,
+        "positions_this_year": null,
+        "positions_raw": null
+    },
+    {
+        "program_name": "Michigan Healthcare Professionals Radiation Oncology Institute",
+        "track": "Therapy",
+        "prestige": 3,
+        "research_activity": 3,
+        "match_program": false,
+        "match_code": null,
+        "positions_this_year": null,
+        "positions_raw": null
+    },
+    {
+        "program_name": "Minneapolis Radiation Oncology",
+        "track": "Therapy",
+        "prestige": 2,
+        "research_activity": 1,
+        "match_program": false,
+        "match_code": null,
+        "positions_this_year": null,
+        "positions_raw": null
+    },
+    {
+        "program_name": "Naval Medical Center Portsmouth",
+        "track": "Imaging",
+        "prestige": 2,
+        "research_activity": 2,
+        "match_program": false,
+        "match_code": null,
+        "positions_this_year": null,
+        "positions_raw": null
+    },
+    {
+        "program_name": "PMIO",
+        "track": "Imaging",
+        "prestige": 1,
+        "research_activity": 1,
+        "match_program": false,
+        "match_code": null,
+        "positions_this_year": null,
+        "positions_raw": null
+    },
+    {
+        "program_name": "Southern California Permanente Medical Group",
+        "track": "Imaging",
+        "prestige": 3,
+        "research_activity": 2,
+        "match_program": false,
+        "match_code": null,
+        "positions_this_year": null,
+        "positions_raw": null
+    },
+    {
+        "program_name": "Stony Brook University Medical Center (Imaging)",
+        "track": "Imaging",
+        "prestige": 4,
+        "research_activity": 3,
+        "match_program": false,
+        "match_code": null,
+        "positions_this_year": null,
+        "positions_raw": null
+    },
+    {
+        "program_name": "University of Florida Health Proton Therapy Institute",
+        "track": "Therapy",
+        "prestige": 4,
+        "research_activity": 5,
+        "match_program": false,
+        "match_code": null,
+        "positions_this_year": null,
+        "positions_raw": null
+    },
+    {
+        "program_name": "University of Kentucky Medical Center (Imaging)",
+        "track": "Imaging",
+        "prestige": 3,
+        "research_activity": 3,
+        "match_program": false,
+        "match_code": null,
+        "positions_this_year": null,
+        "positions_raw": null
+    },
+    {
+        "program_name": "US Oncology",
+        "track": "Therapy",
+        "prestige": 2,
+        "research_activity": 2,
+        "match_program": false,
+        "match_code": null,
+        "positions_this_year": null,
+        "positions_raw": null
+    }
+]

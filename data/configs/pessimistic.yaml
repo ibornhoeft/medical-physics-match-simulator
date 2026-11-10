@@ -1,0 +1,14 @@
+# num_programs: 140
+# num_applicants: 450
+
+# positions_per_program: 1
+# interviews_per_program: 10
+
+# programs_applied_to: 25
+# avg_applications_per_applicant: 20
+
+applicant_strength: 0.20
+
+# ranking_noise_std: 0.30
+
+# trials: 1000

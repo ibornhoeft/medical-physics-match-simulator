@@ -1,0 +1,343 @@
+strength,match_probability,avg_interviews,program,frequency
+0.6,0.8108,11.6467,The Ohio State University (Therapy),0.0647
+0.6,0.8108,11.6467,Yale-New Haven Hospital & Yale Medical School (Therapy),0.0486
+0.6,0.8108,11.6467,Rutgers Cancer Institute,0.0442
+0.6,0.8108,11.6467,Mayo Clinic Arizona (Therapy),0.03
+0.6,0.8108,11.6467,University of Rochester,0.0283
+0.6,0.8108,11.6467,University of Washington (Therapy),0.0254
+0.6,0.8108,11.6467,University of Miami,0.0253
+0.6,0.8108,11.6467,University of North Carolina at Chapel Hill,0.0227
+0.6,0.8108,11.6467,Montefiore Medical Center,0.0211
+0.6,0.8108,11.6467,University Hospitals Case Western Reserve University,0.021
+0.6,0.8108,11.6467,Oregon Health and Science University (Therapy),0.0204
+0.6,0.8108,11.6467,University of Pennsylvania (Therapy) 2 years,0.02
+0.6,0.8108,11.6467,University of Toronto- Sunnybrook-Odette Cancer Centre,0.0199
+0.6,0.8108,11.6467,Dartmouth-Hitchcock Medical Center (Therapy),0.0167
+0.6,0.8108,11.6467,University of Iowa,0.0165
+0.6,0.8108,11.6467,Rhode Island Hospital,0.0165
+0.6,0.8108,11.6467,University of Alabama at Birmingham (Therapy),0.0162
+0.6,0.8108,11.6467,Juravinski Cancer Center,0.0133
+0.6,0.8108,11.6467,Mayo Clinic (MN) (Therapy),0.0132
+0.6,0.8108,11.6467,Yale School of Medicine-Yale New Haven Hospital (Imaging),0.0127
+0.6,0.8108,11.6467,Henry Ford Health System (Therapy),0.0127
+0.6,0.8108,11.6467,Baylor Scott & White,0.0126
+0.6,0.8108,11.6467,Keck School of Medicine of USC,0.0117
+0.6,0.8108,11.6467,Emory University School of Medicine (3 years),0.0115
+0.6,0.8108,11.6467,University of California at San Francisco,0.0111
+0.6,0.8108,11.6467,The Ottawa Hospital Cancer Center,0.0105
+0.6,0.8108,11.6467,Loma Linda University Medical Center,0.0104
+0.6,0.8108,11.6467,University of Wisconsin (Therapy),0.0099
+0.6,0.8108,11.6467,Indiana University School of Medicine,0.0099
+0.6,0.8108,11.6467,University of California Davis- UC Davis Health,0.0099
+0.6,0.8108,11.6467,Medical College of Wisconsin (Therapy),0.0098
+0.6,0.8108,11.6467,University of Minnesota Medical School,0.0096
+0.6,0.8108,11.6467,University of Utah Huntsman Cancer Institute,0.0093
+0.6,0.8108,11.6467,Duke University Medical Center (Therapy) (2 years),0.0091
+0.6,0.8108,11.6467,Cedars-Sinai Medical Center,0.0089
+0.6,0.8108,11.6467,Allegheny Health Network (Therapy),0.0086
+0.6,0.8108,11.6467,Stanford University,0.0084
+0.6,0.8108,11.6467,Northwell Health,0.0078
+0.6,0.8108,11.6467,University of California Davis- Sutter Health,0.0078
+0.6,0.8108,11.6467,University of Calgary,0.0075
+0.6,0.8108,11.6467,Harvard Medical Physics Residency Program,0.0072
+0.6,0.8108,11.6467,Cleveland Clinic (Therapy),0.0072
+0.6,0.8108,11.6467,Johns Hopkins University,0.0068
+0.6,0.8108,11.6467,Indiana University,0.0067
+0.6,0.8108,11.6467,New York University Langone Medical Center,0.0065
+0.6,0.8108,11.6467,University of Florida (Therapy),0.0065
+0.6,0.8108,11.6467,UPMC Hillman Cancer Center,0.0061
+0.6,0.8108,11.6467,Mount Sinai Health System,0.0058
+0.6,0.8108,11.6467,INOVA Health System,0.0056
+0.6,0.8108,11.6467,University of Toronto- Princess Margaret Cancer Centre,0.0054
+0.6,0.8108,11.6467,University of Michigan,0.0053
+0.6,0.8108,11.6467,University of California San Diego,0.0052
+0.6,0.8108,11.6467,University of Texas McGovern Medical School,0.0051
+0.6,0.8108,11.6467,University of Oklahoma (Therapy),0.0049
+0.6,0.8108,11.6467,SUNY Upstate Medical University,0.0048
+0.6,0.8108,11.6467,CancerCare Manitoba,0.0045
+0.6,0.8108,11.6467,Karmanos Cancer Center,0.0037
+0.6,0.8108,11.6467,New York Presbyterian - Columbia University and Cornell University,0.0034
+0.6,0.8108,11.6467,City of Hope Comprehensive Cancer Center,0.0029
+0.6,0.8108,11.6467,Northwestern University Memorial Hospital,0.0028
+0.6,0.8108,11.6467,Duke University Medical Center (Therapy) (4 years),0.0019
+0.6,0.8108,11.6467,University of Texas M.D. Anderson (Imaging),0.0018
+0.6,0.8108,11.6467,University of Wisconsin (Imaging),0.0017
+0.6,0.8108,11.6467,University of Pennsylvania (Imaging),0.0014
+0.6,0.8108,11.6467,Mayo Clinic (MN) (Imaging),0.001
+0.6,0.8108,11.6467,University of Texas Southwestern Medical Center (Imaging),0.0008
+0.6,0.8108,11.6467,University of Chicago Medical Center (Imaging),0.0007
+0.6,0.8108,11.6467,Duke University Medical Center (Imaging),0.0006
+0.6,0.8108,11.6467,Boston Children's Hospital and Harvard Medical School,0.0006
+0.6,0.8108,11.6467,Emory University (Imaging),0.0002
+0.65,0.911,14.6576,The Ohio State University (Therapy),0.0692
+0.65,0.911,14.6576,Yale-New Haven Hospital & Yale Medical School (Therapy),0.0655
+0.65,0.911,14.6576,Rutgers Cancer Institute,0.0558
+0.65,0.911,14.6576,University of Pennsylvania (Therapy) 2 years,0.0304
+0.65,0.911,14.6576,Mayo Clinic Arizona (Therapy),0.0284
+0.65,0.911,14.6576,University of Rochester,0.0277
+0.65,0.911,14.6576,University of Miami,0.0276
+0.65,0.911,14.6576,University of North Carolina at Chapel Hill,0.0272
+0.65,0.911,14.6576,Dartmouth-Hitchcock Medical Center (Therapy),0.0261
+0.65,0.911,14.6576,Rhode Island Hospital,0.0256
+0.65,0.911,14.6576,University of Washington (Therapy),0.0241
+0.65,0.911,14.6576,University of Toronto- Sunnybrook-Odette Cancer Centre,0.0229
+0.65,0.911,14.6576,University Hospitals Case Western Reserve University,0.022
+0.65,0.911,14.6576,Oregon Health and Science University (Therapy),0.0173
+0.65,0.911,14.6576,Montefiore Medical Center,0.0172
+0.65,0.911,14.6576,Mayo Clinic (MN) (Therapy),0.017
+0.65,0.911,14.6576,Emory University School of Medicine (3 years),0.016
+0.65,0.911,14.6576,Medical College of Wisconsin (Therapy),0.0152
+0.65,0.911,14.6576,University of Wisconsin (Therapy),0.0151
+0.65,0.911,14.6576,University of Alabama at Birmingham (Therapy),0.0151
+0.65,0.911,14.6576,University of California at San Francisco,0.0143
+0.65,0.911,14.6576,Keck School of Medicine of USC,0.0132
+0.65,0.911,14.6576,University of Minnesota Medical School,0.0121
+0.65,0.911,14.6576,Harvard Medical Physics Residency Program,0.0117
+0.65,0.911,14.6576,New York University Langone Medical Center,0.0115
+0.65,0.911,14.6576,Stanford University,0.0114
+0.65,0.911,14.6576,Henry Ford Health System (Therapy),0.0113
+0.65,0.911,14.6576,Duke University Medical Center (Therapy) (2 years),0.0109
+0.65,0.911,14.6576,University of Iowa,0.0108
+0.65,0.911,14.6576,Cleveland Clinic (Therapy),0.0105
+0.65,0.911,14.6576,Loma Linda University Medical Center,0.0103
+0.65,0.911,14.6576,University of Utah Huntsman Cancer Institute,0.0099
+0.65,0.911,14.6576,Johns Hopkins University,0.0098
+0.65,0.911,14.6576,The Ottawa Hospital Cancer Center,0.0098
+0.65,0.911,14.6576,University of California San Diego,0.0097
+0.65,0.911,14.6576,Cedars-Sinai Medical Center,0.0095
+0.65,0.911,14.6576,Baylor Scott & White,0.0092
+0.65,0.911,14.6576,University of California Davis- Sutter Health,0.0092
+0.65,0.911,14.6576,University of Toronto- Princess Margaret Cancer Centre,0.009
+0.65,0.911,14.6576,University of Michigan,0.009
+0.65,0.911,14.6576,University of Florida (Therapy),0.0089
+0.65,0.911,14.6576,Mount Sinai Health System,0.0089
+0.65,0.911,14.6576,University of California Davis- UC Davis Health,0.0088
+0.65,0.911,14.6576,Allegheny Health Network (Therapy),0.0085
+0.65,0.911,14.6576,University of Calgary,0.0085
+0.65,0.911,14.6576,Yale School of Medicine-Yale New Haven Hospital (Imaging),0.0079
+0.65,0.911,14.6576,Juravinski Cancer Center,0.0075
+0.65,0.911,14.6576,SUNY Upstate Medical University,0.0069
+0.65,0.911,14.6576,Indiana University,0.0067
+0.65,0.911,14.6576,UPMC Hillman Cancer Center,0.006
+0.65,0.911,14.6576,Indiana University School of Medicine,0.0059
+0.65,0.911,14.6576,Northwell Health,0.0057
+0.65,0.911,14.6576,Duke University Medical Center (Therapy) (4 years),0.0052
+0.65,0.911,14.6576,University of Oklahoma (Therapy),0.005
+0.65,0.911,14.6576,New York Presbyterian - Columbia University and Cornell University,0.0048
+0.65,0.911,14.6576,City of Hope Comprehensive Cancer Center,0.0045
+0.65,0.911,14.6576,INOVA Health System,0.0039
+0.65,0.911,14.6576,CancerCare Manitoba,0.0036
+0.65,0.911,14.6576,Karmanos Cancer Center,0.0033
+0.65,0.911,14.6576,Northwestern University Memorial Hospital,0.0032
+0.65,0.911,14.6576,University of Texas McGovern Medical School,0.0026
+0.65,0.911,14.6576,University of Wisconsin (Imaging),0.0014
+0.65,0.911,14.6576,University of Texas M.D. Anderson (Imaging),0.0012
+0.65,0.911,14.6576,University of Chicago Medical Center (Imaging),0.0009
+0.65,0.911,14.6576,Duke University Medical Center (Imaging),0.0007
+0.65,0.911,14.6576,Boston Children's Hospital and Harvard Medical School,0.0007
+0.65,0.911,14.6576,University of Pennsylvania (Imaging),0.0005
+0.65,0.911,14.6576,Emory University (Imaging),0.0004
+0.65,0.911,14.6576,Mayo Clinic (MN) (Imaging),0.0003
+0.65,0.911,14.6576,University of Texas Southwestern Medical Center (Imaging),0.0001
+0.7,0.9687,18.3198,Yale-New Haven Hospital & Yale Medical School (Therapy),0.0853
+0.7,0.9687,18.3198,The Ohio State University (Therapy),0.0687
+0.7,0.9687,18.3198,Rutgers Cancer Institute,0.0619
+0.7,0.9687,18.3198,University of Pennsylvania (Therapy) 2 years,0.0458
+0.7,0.9687,18.3198,Dartmouth-Hitchcock Medical Center (Therapy),0.033
+0.7,0.9687,18.3198,Rhode Island Hospital,0.0322
+0.7,0.9687,18.3198,University of Washington (Therapy),0.0296
+0.7,0.9687,18.3198,Mayo Clinic Arizona (Therapy),0.0287
+0.7,0.9687,18.3198,University of Toronto- Sunnybrook-Odette Cancer Centre,0.0257
+0.7,0.9687,18.3198,University of Rochester,0.0241
+0.7,0.9687,18.3198,University of Miami,0.0236
+0.7,0.9687,18.3198,Mayo Clinic (MN) (Therapy),0.0219
+0.7,0.9687,18.3198,University of North Carolina at Chapel Hill,0.0218
+0.7,0.9687,18.3198,University of California at San Francisco,0.0212
+0.7,0.9687,18.3198,Emory University School of Medicine (3 years),0.0211
+0.7,0.9687,18.3198,Harvard Medical Physics Residency Program,0.0195
+0.7,0.9687,18.3198,University of Wisconsin (Therapy),0.0188
+0.7,0.9687,18.3198,Stanford University,0.0173
+0.7,0.9687,18.3198,Keck School of Medicine of USC,0.0167
+0.7,0.9687,18.3198,New York University Langone Medical Center,0.0159
+0.7,0.9687,18.3198,University Hospitals Case Western Reserve University,0.0156
+0.7,0.9687,18.3198,Montefiore Medical Center,0.0155
+0.7,0.9687,18.3198,Medical College of Wisconsin (Therapy),0.0147
+0.7,0.9687,18.3198,Oregon Health and Science University (Therapy),0.0139
+0.7,0.9687,18.3198,Cleveland Clinic (Therapy),0.0134
+0.7,0.9687,18.3198,Duke University Medical Center (Therapy) (2 years),0.0132
+0.7,0.9687,18.3198,University of Michigan,0.0129
+0.7,0.9687,18.3198,University of California San Diego,0.0124
+0.7,0.9687,18.3198,Mount Sinai Health System,0.0122
+0.7,0.9687,18.3198,University of Minnesota Medical School,0.0119
+0.7,0.9687,18.3198,Johns Hopkins University,0.0117
+0.7,0.9687,18.3198,Cedars-Sinai Medical Center,0.0115
+0.7,0.9687,18.3198,University of Florida (Therapy),0.011
+0.7,0.9687,18.3198,University of Toronto- Princess Margaret Cancer Centre,0.0106
+0.7,0.9687,18.3198,Loma Linda University Medical Center,0.0094
+0.7,0.9687,18.3198,University of Iowa,0.0094
+0.7,0.9687,18.3198,University of Alabama at Birmingham (Therapy),0.0092
+0.7,0.9687,18.3198,Duke University Medical Center (Therapy) (4 years),0.008
+0.7,0.9687,18.3198,University of California Davis- UC Davis Health,0.0079
+0.7,0.9687,18.3198,University of Utah Huntsman Cancer Institute,0.0076
+0.7,0.9687,18.3198,University of California Davis- Sutter Health,0.0074
+0.7,0.9687,18.3198,New York Presbyterian - Columbia University and Cornell University,0.0073
+0.7,0.9687,18.3198,University of Calgary,0.007
+0.7,0.9687,18.3198,Allegheny Health Network (Therapy),0.0068
+0.7,0.9687,18.3198,Henry Ford Health System (Therapy),0.0065
+0.7,0.9687,18.3198,City of Hope Comprehensive Cancer Center,0.0061
+0.7,0.9687,18.3198,Northwestern University Memorial Hospital,0.0058
+0.7,0.9687,18.3198,Northwell Health,0.0057
+0.7,0.9687,18.3198,The Ottawa Hospital Cancer Center,0.0056
+0.7,0.9687,18.3198,Baylor Scott & White,0.0051
+0.7,0.9687,18.3198,Indiana University,0.0046
+0.7,0.9687,18.3198,UPMC Hillman Cancer Center,0.0044
+0.7,0.9687,18.3198,Juravinski Cancer Center,0.0041
+0.7,0.9687,18.3198,Yale School of Medicine-Yale New Haven Hospital (Imaging),0.0041
+0.7,0.9687,18.3198,Indiana University School of Medicine,0.0039
+0.7,0.9687,18.3198,University of Oklahoma (Therapy),0.0032
+0.7,0.9687,18.3198,INOVA Health System,0.0031
+0.7,0.9687,18.3198,SUNY Upstate Medical University,0.0029
+0.7,0.9687,18.3198,Karmanos Cancer Center,0.0022
+0.7,0.9687,18.3198,CancerCare Manitoba,0.0021
+0.7,0.9687,18.3198,University of Texas McGovern Medical School,0.0017
+0.7,0.9687,18.3198,University of Texas M.D. Anderson (Imaging),0.001
+0.7,0.9687,18.3198,University of Wisconsin (Imaging),0.0009
+0.7,0.9687,18.3198,Duke University Medical Center (Imaging),0.0005
+0.7,0.9687,18.3198,Mayo Clinic (MN) (Imaging),0.0004
+0.7,0.9687,18.3198,Emory University (Imaging),0.0004
+0.7,0.9687,18.3198,Boston Children's Hospital and Harvard Medical School,0.0003
+0.7,0.9687,18.3198,University of Pennsylvania (Imaging),0.0003
+0.7,0.9687,18.3198,University of Chicago Medical Center (Imaging),0.0003
+0.7,0.9687,18.3198,University of Texas Southwestern Medical Center (Imaging),0.0002
+0.75,0.99,22.357,Yale-New Haven Hospital & Yale Medical School (Therapy),0.1054
+0.75,0.99,22.357,University of Pennsylvania (Therapy) 2 years,0.0622
+0.75,0.99,22.357,The Ohio State University (Therapy),0.0604
+0.75,0.99,22.357,Rutgers Cancer Institute,0.0591
+0.75,0.99,22.357,Dartmouth-Hitchcock Medical Center (Therapy),0.0444
+0.75,0.99,22.357,Rhode Island Hospital,0.0434
+0.75,0.99,22.357,Mayo Clinic (MN) (Therapy),0.0306
+0.75,0.99,22.357,Harvard Medical Physics Residency Program,0.0285
+0.75,0.99,22.357,Stanford University,0.0276
+0.75,0.99,22.357,Mayo Clinic Arizona (Therapy),0.0264
+0.75,0.99,22.357,University of Washington (Therapy),0.0252
+0.75,0.99,22.357,Emory University School of Medicine (3 years),0.0235
+0.75,0.99,22.357,University of Wisconsin (Therapy),0.0212
+0.75,0.99,22.357,University of California at San Francisco,0.0212
+0.75,0.99,22.357,University of Toronto- Sunnybrook-Odette Cancer Centre,0.0203
+0.75,0.99,22.357,University of Rochester,0.02
+0.75,0.99,22.357,New York University Langone Medical Center,0.0199
+0.75,0.99,22.357,Duke University Medical Center (Therapy) (2 years),0.0191
+0.75,0.99,22.357,University of California San Diego,0.0177
+0.75,0.99,22.357,Cleveland Clinic (Therapy),0.0172
+0.75,0.99,22.357,Mount Sinai Health System,0.0172
+0.75,0.99,22.357,Johns Hopkins University,0.0167
+0.75,0.99,22.357,University of Miami,0.0159
+0.75,0.99,22.357,Keck School of Medicine of USC,0.0159
+0.75,0.99,22.357,University of North Carolina at Chapel Hill,0.0144
+0.75,0.99,22.357,University of Michigan,0.0143
+0.75,0.99,22.357,Duke University Medical Center (Therapy) (4 years),0.013
+0.75,0.99,22.357,University of Toronto- Princess Margaret Cancer Centre,0.0124
+0.75,0.99,22.357,University of Florida (Therapy),0.0122
+0.75,0.99,22.357,Medical College of Wisconsin (Therapy),0.0121
+0.75,0.99,22.357,Cedars-Sinai Medical Center,0.0119
+0.75,0.99,22.357,University Hospitals Case Western Reserve University,0.0114
+0.75,0.99,22.357,New York Presbyterian - Columbia University and Cornell University,0.0112
+0.75,0.99,22.357,Oregon Health and Science University (Therapy),0.0099
+0.75,0.99,22.357,University of Minnesota Medical School,0.0094
+0.75,0.99,22.357,Montefiore Medical Center,0.0093
+0.75,0.99,22.357,Northwestern University Memorial Hospital,0.0091
+0.75,0.99,22.357,City of Hope Comprehensive Cancer Center,0.0076
+0.75,0.99,22.357,University of California Davis- Sutter Health,0.0073
+0.75,0.99,22.357,Loma Linda University Medical Center,0.0069
+0.75,0.99,22.357,University of California Davis- UC Davis Health,0.0064
+0.75,0.99,22.357,University of Iowa,0.0046
+0.75,0.99,22.357,UPMC Hillman Cancer Center,0.0042
+0.75,0.99,22.357,Allegheny Health Network (Therapy),0.0039
+0.75,0.99,22.357,University of Alabama at Birmingham (Therapy),0.0037
+0.75,0.99,22.357,University of Utah Huntsman Cancer Institute,0.0035
+0.75,0.99,22.357,University of Calgary,0.0029
+0.75,0.99,22.357,Northwell Health,0.0028
+0.75,0.99,22.357,SUNY Upstate Medical University,0.0028
+0.75,0.99,22.357,Baylor Scott & White,0.0028
+0.75,0.99,22.357,Henry Ford Health System (Therapy),0.0028
+0.75,0.99,22.357,Indiana University,0.0025
+0.75,0.99,22.357,The Ottawa Hospital Cancer Center,0.0024
+0.75,0.99,22.357,Juravinski Cancer Center,0.0022
+0.75,0.99,22.357,Indiana University School of Medicine,0.0021
+0.75,0.99,22.357,CancerCare Manitoba,0.0018
+0.75,0.99,22.357,INOVA Health System,0.0015
+0.75,0.99,22.357,Yale School of Medicine-Yale New Haven Hospital (Imaging),0.0015
+0.75,0.99,22.357,University of Oklahoma (Therapy),0.0015
+0.75,0.99,22.357,Karmanos Cancer Center,0.0006
+0.75,0.99,22.357,University of Chicago Medical Center (Imaging),0.0006
+0.75,0.99,22.357,University of Texas McGovern Medical School,0.0005
+0.75,0.99,22.357,University of Wisconsin (Imaging),0.0004
+0.75,0.99,22.357,University of Texas M.D. Anderson (Imaging),0.0003
+0.75,0.99,22.357,University of Pennsylvania (Imaging),0.0002
+0.75,0.99,22.357,Emory University (Imaging),0.0001
+0.8,0.9982,26.6449,Yale-New Haven Hospital & Yale Medical School (Therapy),0.1214
+0.8,0.9982,26.6449,University of Pennsylvania (Therapy) 2 years,0.0775
+0.8,0.9982,26.6449,Dartmouth-Hitchcock Medical Center (Therapy),0.057
+0.8,0.9982,26.6449,Rhode Island Hospital,0.0547
+0.8,0.9982,26.6449,The Ohio State University (Therapy),0.0502
+0.8,0.9982,26.6449,Rutgers Cancer Institute,0.0469
+0.8,0.9982,26.6449,Harvard Medical Physics Residency Program,0.0406
+0.8,0.9982,26.6449,Mayo Clinic (MN) (Therapy),0.0383
+0.8,0.9982,26.6449,Stanford University,0.0367
+0.8,0.9982,26.6449,New York University Langone Medical Center,0.0261
+0.8,0.9982,26.6449,Cleveland Clinic (Therapy),0.0257
+0.8,0.9982,26.6449,University of California at San Francisco,0.0248
+0.8,0.9982,26.6449,Emory University School of Medicine (3 years),0.0246
+0.8,0.9982,26.6449,Johns Hopkins University,0.0233
+0.8,0.9982,26.6449,Duke University Medical Center (Therapy) (4 years),0.022
+0.8,0.9982,26.6449,University of Wisconsin (Therapy),0.0208
+0.8,0.9982,26.6449,University of California San Diego,0.0207
+0.8,0.9982,26.6449,Mount Sinai Health System,0.02
+0.8,0.9982,26.6449,New York Presbyterian - Columbia University and Cornell University,0.0197
+0.8,0.9982,26.6449,Duke University Medical Center (Therapy) (2 years),0.0174
+0.8,0.9982,26.6449,University of Washington (Therapy),0.0162
+0.8,0.9982,26.6449,University of Toronto- Sunnybrook-Odette Cancer Centre,0.0156
+0.8,0.9982,26.6449,University of Michigan,0.0139
+0.8,0.9982,26.6449,Mayo Clinic Arizona (Therapy),0.0138
+0.8,0.9982,26.6449,University of Rochester,0.0135
+0.8,0.9982,26.6449,University of Toronto- Princess Margaret Cancer Centre,0.0133
+0.8,0.9982,26.6449,Cedars-Sinai Medical Center,0.0117
+0.8,0.9982,26.6449,Keck School of Medicine of USC,0.0116
+0.8,0.9982,26.6449,University of Miami,0.0111
+0.8,0.9982,26.6449,University of Florida (Therapy),0.011
+0.8,0.9982,26.6449,University of North Carolina at Chapel Hill,0.0103
+0.8,0.9982,26.6449,Northwestern University Memorial Hospital,0.0096
+0.8,0.9982,26.6449,Medical College of Wisconsin (Therapy),0.0093
+0.8,0.9982,26.6449,City of Hope Comprehensive Cancer Center,0.0089
+0.8,0.9982,26.6449,University of Minnesota Medical School,0.0087
+0.8,0.9982,26.6449,University Hospitals Case Western Reserve University,0.0066
+0.8,0.9982,26.6449,Montefiore Medical Center,0.006
+0.8,0.9982,26.6449,Loma Linda University Medical Center,0.004
+0.8,0.9982,26.6449,Oregon Health and Science University (Therapy),0.0038
+0.8,0.9982,26.6449,University of California Davis- UC Davis Health,0.0037
+0.8,0.9982,26.6449,University of California Davis- Sutter Health,0.0035
+0.8,0.9982,26.6449,Northwell Health,0.0023
+0.8,0.9982,26.6449,University of Alabama at Birmingham (Therapy),0.0022
+0.8,0.9982,26.6449,UPMC Hillman Cancer Center,0.0022
+0.8,0.9982,26.6449,University of Utah Huntsman Cancer Institute,0.0019
+0.8,0.9982,26.6449,University of Iowa,0.0018
+0.8,0.9982,26.6449,The Ottawa Hospital Cancer Center,0.0014
+0.8,0.9982,26.6449,University of Calgary,0.0013
+0.8,0.9982,26.6449,University of Oklahoma (Therapy),0.0013
+0.8,0.9982,26.6449,Baylor Scott & White,0.0012
+0.8,0.9982,26.6449,Indiana University,0.0012
+0.8,0.9982,26.6449,Allegheny Health Network (Therapy),0.0012
+0.8,0.9982,26.6449,SUNY Upstate Medical University,0.0012
+0.8,0.9982,26.6449,CancerCare Manitoba,0.0007
+0.8,0.9982,26.6449,INOVA Health System,0.0007
+0.8,0.9982,26.6449,Juravinski Cancer Center,0.0006
+0.8,0.9982,26.6449,Yale School of Medicine-Yale New Haven Hospital (Imaging),0.0005
+0.8,0.9982,26.6449,Henry Ford Health System (Therapy),0.0004
+0.8,0.9982,26.6449,Karmanos Cancer Center,0.0004
+0.8,0.9982,26.6449,University of Texas McGovern Medical School,0.0004
+0.8,0.9982,26.6449,Boston Children's Hospital and Harvard Medical School,0.0003
+0.8,0.9982,26.6449,Emory University (Imaging),0.0001
+0.8,0.9982,26.6449,University of Texas M.D. Anderson (Imaging),0.0001
+0.8,0.9982,26.6449,Mayo Clinic (MN) (Imaging),0.0001
+0.8,0.9982,26.6449,University of Texas Southwestern Medical Center (Imaging),0.0001
+0.8,0.9982,26.6449,Indiana University School of Medicine,0.0001

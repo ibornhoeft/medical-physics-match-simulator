@@ -1,0 +1,16 @@
+parameter,value
+timestamp,2026-11-05T16:58:59.770294
+simulator_version,0.1.0
+runtime_seconds,2464.0870159000624
+num_programs,140
+num_applicants,250
+positions_per_program,1
+interviews_per_program,12
+programs_applied_to,25
+avg_applications_per_applicant,10
+applicant_strength,0.5
+screening_noise_std,0.4
+ranking_noise_std,0.2
+applications_min,1
+applications_max,40
+trials,100
