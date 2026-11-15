@@ -14,6 +14,9 @@ from pathlib import Path
 
 from src.program import Program
 
+from src.data.set_year import (
+    get_year_values,
+)
 
 PROGRAM_DATABASE = (
     Path("data/programs/programs.json")
@@ -45,6 +48,7 @@ def compute_desirability(
 
 def determine_positions(
     entry,
+    year,
 ):
     """
     Convert JSON position information
@@ -62,18 +66,21 @@ def determine_positions(
     with a more sophisticated strategy.
     """
 
-    positions = entry.get(
-        "positions_this_year"
+    values = get_year_values(
+        entry,
+        year,
     )
 
-    if positions is None:
+    positions = values[
+        "positions"
+    ]
 
+    if positions is None:
         return 0
 
     return int(
         positions
     )
-
 
 def load_programs(
     match_only=False,
@@ -100,6 +107,12 @@ def load_programs(
 
     for entry in data:
 
+        if program_id < 10:
+            print(
+                entry.get("program_name"),
+                entry.get("positions_2027"),
+            )
+
         if match_only:
 
             if not entry["match_program"]:
@@ -107,7 +120,8 @@ def load_programs(
                 continue
 
         positions = determine_positions(
-            entry
+            entry,
+            2027,
         )
 
         # Ignore programs that
@@ -152,6 +166,41 @@ def load_programs(
             "match_code"
         ]
 
+        for year in range(2020, 2028):
+
+            setattr(
+                program,
+                f"positions_{year}",
+                entry.get(
+                    f"positions_{year}"
+                ),
+            )
+
+            setattr(
+                program,
+                f"applications_received_{year}",
+                entry.get(
+                    f"applications_received_{year}"
+                ),
+            )
+
+            setattr(
+                program,
+                f"match_program_{year}",
+                entry.get(
+                    f"match_program_{year}",
+                    False,
+                ),
+            )
+
+            setattr(
+                program,
+                f"match_code_{year}",
+                entry.get(
+                    f"match_code_{year}"
+                ),
+            )
+
         program.prestige = entry[
             "prestige"
         ]
@@ -183,5 +232,9 @@ def load_programs(
     # )
 
     # print()
+
+    print(
+        f"Loaded {len(programs)} programs."
+    )
 
     return programs

@@ -93,7 +93,6 @@ def save_results_csv(
     )
     print()
 
-
 def save_metadata_csv(
     config,
     filename,

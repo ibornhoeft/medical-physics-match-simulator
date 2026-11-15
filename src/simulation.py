@@ -2,7 +2,7 @@
 Primary simulation driver.
 """
 
-import random, time
+import random, time, math
 
 from src.applicant import Applicant
 from src.program import Program
@@ -33,32 +33,33 @@ from src.applicant_loader import (
     load_applicant_preferences,
 )
 
+from src.analysis.calibration_metrics import (
+    compute_calibration_metrics,
+)
+
 def submit_personal_applications(
     applicants,
     programs,
     preferences,
 ):
     """
-    Applicant 0 uses the applications
-    listed in ian_preferences.json.
+    Applicant 0 applies to every
+    program present in the ranking list.
     """
 
     applicant = applicants[0]
 
-    #
-    # Remove Applicant 0 from
-    # any simulated applications.
-    #
-
     for program in programs.values():
-
         if applicant.id in program.applicants:
-
             program.applicants.remove(
                 applicant.id
             )
 
     ranking = []
+
+    ranked_names = preferences[
+        "ranking"
+    ]
 
     for (
         program_id,
@@ -67,11 +68,8 @@ def submit_personal_applications(
 
         if (
             program.name
-            in preferences[
-                "applications"
-            ]
+            in ranked_names
         ):
-
             ranking.append(
                 program_id
             )
@@ -85,7 +83,6 @@ def submit_personal_applications(
     )
 
     for program_id in ranking:
-
         programs[
             program_id
         ].applicants.append(
@@ -234,17 +231,33 @@ def submit_applications(
         # number of applications.
         #
 
-        if applicant.id == 0:
+        sigma = (
+            config.application_count_lognorm_sigma
+        )
 
-            number_to_apply = (
-                config.programs_applied_to
-            )
-
-        else:
-
-            number_to_apply = (
+        mu = (
+            math.log(
                 config.avg_applications_per_applicant
             )
+            - sigma**2 / 2
+        )
+
+        number_to_apply = round(
+            random.lognormvariate(
+                mu,
+                sigma,
+            )
+        )
+
+        number_to_apply = max(
+            1,
+            number_to_apply,
+        )
+
+        number_to_apply = min(
+            len(programs),
+            number_to_apply,
+        )
 
         #
         # Rank all programs by preference.
@@ -291,7 +304,9 @@ def create_applicants(
     applicants[0] = Applicant(
         id=0,
         strength=config.applicant_strength,
-        preference_noise_std=0.3,
+        preference_noise_std=(
+            0.30
+        ),
     )
 
     for applicant_id in range(
@@ -304,8 +319,8 @@ def create_applicants(
             strength=generate_strength(),
 
             preference_noise_std=random.uniform(
-                0.1,
-                0.6,
+                config.preference_noise_min,
+                config.preference_noise_max,
             ),
         )
 
@@ -342,6 +357,33 @@ def remove_unranked_programs(
         applicant.ranked_programs = (
             valid_programs
         )
+
+def get_matched_rank(
+    matched_program_name,
+    preferences,
+):
+    """
+    Returns 1-based rank of the
+    matched program in the user's
+    ranking list.
+    """
+
+    if (
+        matched_program_name is None
+        or preferences is None
+    ):
+        return None
+
+    try:
+        return (
+            preferences["ranking"]
+            .index(
+                matched_program_name
+            )
+            + 1
+        )
+    except ValueError:
+        return None
 
 def run_single_simulation(
     config,
@@ -451,6 +493,34 @@ def run_single_simulation(
             preferences,
         )
 
+    if diagnostics and personalized:
+
+        print()
+        print(
+            "Personalized Ranking Length:",
+            len(
+                preferences["ranking"]
+            )
+        )
+
+        print(
+            "Applied Programs:",
+            len(
+                applicants[0]
+                .applied_programs
+            )
+        )
+
+        print(
+            "Interviewed Programs:",
+            len(
+                applicants[0]
+                .ranked_programs
+            )
+        )
+
+        print()
+
     timings["remove_unranked_programs"] = (
         time.perf_counter() - start
     )
@@ -460,6 +530,31 @@ def run_single_simulation(
     run_matching(
         applicants,
         programs,
+    )
+
+    print()
+    print(
+        "Applicants:",
+        len(applicants)
+    )
+
+    print(
+        "Programs:",
+        len(programs)
+    )
+
+    print(
+        "Sample program keys:",
+        list(programs.keys())[:5]
+    )
+
+    print()
+
+    calibration_metrics = (
+        compute_calibration_metrics(
+            applicants,
+            programs,
+        )
     )
 
     timings["run_matching"] = (
@@ -507,19 +602,30 @@ def run_single_simulation(
             ].name
         )
 
-    return {
+    matched_rank = None
 
+    if personalized:
+        matched_rank = (
+            get_matched_rank(
+                matched_program_name,
+                preferences,
+            )
+        )
+
+    return {
         "matched": (
             applicants[0].matched_program
             is not None
         ),
-
         "matched_program":
             matched_program_name,
-
+        "matched_rank":
+            matched_rank,
         "interviews":
             count_interviews_received(
                 0,
                 programs,
             ),
+        "calibration_metrics":
+            calibration_metrics,
     }

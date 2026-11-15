@@ -1,0 +1,571 @@
+{
+    "Cleveland Clinic (Imaging)": {
+        "applicants": {
+            "2017": 43,
+            "2018": 35,
+            "2019": 40,
+            "2020": 30,
+            "2021": 29,
+            "2022": 17
+        },
+        "ranked": {
+            "2017": 8,
+            "2018": 12,
+            "2019": 10,
+            "2020": 10,
+            "2021": 12,
+            "2022": 4
+        }
+    },
+    "Duke University Medical Center (Imaging)": {
+        "applicants": {
+            "2015": {
+                "total": 11,
+                "PhD": 4,
+                "MS": 7,
+                "Certificate": 0,
+                "other_field": 0,
+                "male": null,
+                "female": null,
+                "sex_not_reported": null
+            },
+            "2016": {
+                "total": 1,
+                "PhD": 0,
+                "MS": 1,
+                "Certificate": 0,
+                "other_field": 0,
+                "male": null,
+                "female": null,
+                "sex_not_reported": null
+            },
+            "2017": {
+                "total": 38,
+                "PhD": 10,
+                "MS": 13,
+                "Certificate": 12,
+                "other_field": 3,
+                "male": null,
+                "female": null,
+                "sex_not_reported": 38
+            },
+            "2018": {
+                "total": 26,
+                "PhD": 12,
+                "MS": 6,
+                "Certificate": 6,
+                "other_field": 2,
+                "male": null,
+                "female": null,
+                "sex_not_reported": 26
+            },
+            "2019": {
+                "total": 39,
+                "PhD": 6,
+                "MS": 21,
+                "Certificate": 10,
+                "other_field": 2,
+                "male": null,
+                "female": null,
+                "sex_not_reported": 39
+            },
+            "2020": {
+                "total": 40,
+                "PhD": 13,
+                "MS": 23,
+                "Certificate": 4,
+                "other_field": 0,
+                "male": null,
+                "female": null,
+                "sex_not_reported": 40
+            },
+            "2021": {
+                "total": 41,
+                "PhD": 11,
+                "MS": 21,
+                "Certificate": 3,
+                "other_field": 6,
+                "male": 29,
+                "female": 10,
+                "sex_not_reported": 2
+            },
+            "2022": {
+                "total": 40,
+                "PhD": 11,
+                "MS": 18,
+                "Certificate": 5,
+                "other_field": 6,
+                "male": 20,
+                "female": 20,
+                "sex_not_reported": 0
+            },
+            "2023": {
+                "total": 44,
+                "PhD": 13,
+                "MS": 25,
+                "Certificate": 6,
+                "other_field": 0,
+                "male": 26,
+                "female": 18,
+                "sex_not_reported": 0
+            },
+            "2024": {
+                "total": 39,
+                "PhD": 12,
+                "MS": 21,
+                "Certificate": 3,
+                "other_field": 3,
+                "male": 32,
+                "female": 7,
+                "sex_not_reported": 0
+            },
+            "2025": {
+                "total": 40,
+                "PhD": 10,
+                "MS": 17,
+                "Certificate": 12,
+                "other_field": 1,
+                "male": 25,
+                "female": 15,
+                "sex_not_reported": 0
+            },
+            "2026": {
+                "total": 47,
+                "PhD": 17,
+                "MS": 19,
+                "Certificate": 11,
+                "other_field": 0,
+                "male": 32,
+                "female": 14,
+                "sex_not_reported": 1
+            }
+        },
+        "ranked": {
+            "2015": {
+                "total": null,
+                "PhD": 0,
+                "MS": 1,
+                "Certificate": 0,
+                "other_field": 0,
+                "male": null,
+                "female": null,
+                "sex_not_reported": null
+            },
+            "2016": {
+                "total": null,
+                "PhD": 0,
+                "MS": 1,
+                "Certificate": 0,
+                "other_field": 0,
+                "male": null,
+                "female": null,
+                "sex_not_reported": null
+            },
+            "2017": {
+                "total": 7,
+                "PhD": 4,
+                "MS": 2,
+                "Certificate": 1,
+                "other_field": 0,
+                "male": null,
+                "female": null,
+                "sex_not_reported": 7
+            },
+            "2018": {
+                "total": 5,
+                "PhD": 3,
+                "MS": 2,
+                "Certificate": 0,
+                "other_field": 0,
+                "male": null,
+                "female": null,
+                "sex_not_reported": 5
+            },
+            "2019": {
+                "total": 6,
+                "PhD": 3,
+                "MS": 3,
+                "Certificate": 1,
+                "other_field": 0,
+                "male": null,
+                "female": null,
+                "sex_not_reported": 6
+            },
+            "2020": {
+                "total": 7,
+                "PhD": 5,
+                "MS": 1,
+                "Certificate": 1,
+                "other_field": 0,
+                "male": null,
+                "female": null,
+                "sex_not_reported": 7
+            },
+            "2021": {
+                "total": 9,
+                "PhD": 5,
+                "MS": 4,
+                "Certificate": 0,
+                "other_field": 0,
+                "male": 5,
+                "female": 4,
+                "sex_not_reported": 0
+            },
+            "2022": {
+                "total": 9,
+                "PhD": 6,
+                "MS": 2,
+                "Certificate": 1,
+                "other_field": 0,
+                "male": 5,
+                "female": 4,
+                "sex_not_reported": 0
+            },
+            "2023": {
+                "total": 12,
+                "PhD": 6,
+                "MS": 5,
+                "Certificate": 1,
+                "other_field": 0,
+                "male": 4,
+                "female": 8,
+                "sex_not_reported": 0
+            },
+            "2024": {
+                "total": 12,
+                "PhD": 6,
+                "MS": 6,
+                "Certificate": 0,
+                "other_field": 0,
+                "male": 10,
+                "female": 2,
+                "sex_not_reported": 0
+            },
+            "2025": {
+                "total": 11,
+                "PhD": 6,
+                "MS": 4,
+                "Certificate": 1,
+                "other_field": 0,
+                "male": 5,
+                "female": 6,
+                "sex_not_reported": 0
+            },
+            "2026": {
+                "total": 15,
+                "PhD": 10,
+                "MS": 0,
+                "Certificate": 5,
+                "other_field": 0,
+                "male": 9,
+                "female": 6,
+                "sex_not_reported": 0
+            }
+        },
+        "matched": {
+            "2010": {
+                "total": 1,
+                "PhD": 1,
+                "MS": 0,
+                "Certificate": 0,
+                "other_field": 0
+            },
+            "2011": {
+                "total": 1,
+                "PhD": 1,
+                "MS": 0,
+                "Certificate": 0,
+                "other_field": 0
+            },
+            "2012": {
+                "total": 0,
+                "PhD": 0,
+                "MS": 0,
+                "Certificate": 0,
+                "other_field": 0
+            },
+            "2013": {
+                "total": 1,
+                "PhD": 0,
+                "MS": 1,
+                "Certificate": 0,
+                "other_field": 0
+            },
+            "2014": {
+                "total": 0,
+                "PhD": 0,
+                "MS": 0,
+                "Certificate": 0,
+                "other_field": 0
+            },
+            "2015": {
+                "total": 1,
+                "PhD": 0,
+                "MS": 1,
+                "Certificate": 0,
+                "other_field": 0
+            },
+            "2016": {
+                "total": 0,
+                "PhD": 0,
+                "MS": 0,
+                "Certificate": 0,
+                "other_field": 0
+            },
+            "2017": {
+                "total": 3,
+                "PhD": 1,
+                "MS": 2,
+                "Certificate": 0,
+                "other_field": 0
+            },
+            "2018": {
+                "total": 0,
+                "PhD": 0,
+                "MS": 0,
+                "Certificate": 0,
+                "other_field": 0
+            },
+            "2019": {
+                "total": 1,
+                "PhD": 0,
+                "MS": 0,
+                "Certificate": 1,
+                "other_field": 0
+            },
+            "2020": {
+                "total": 1,
+                "PhD": 0,
+                "MS": 1,
+                "Certificate": 0,
+                "other_field": 0
+            },
+            "2021": {
+                "total": 1,
+                "PhD": 0,
+                "MS": 1,
+                "Certificate": 0,
+                "other_field": 0
+            },
+            "2022": {
+                "total": 1,
+                "PhD": 1,
+                "MS": 0,
+                "Certificate": 0,
+                "other_field": 0
+            },
+            "2023": {
+                "total": 1,
+                "PhD": 0,
+                "MS": 1,
+                "Certificate": 0,
+                "other_field": 0
+            },
+            "2024": {
+                "total": 1,
+                "PhD": 0,
+                "MS": 1,
+                "Certificate": 0,
+                "other_field": 0
+            },
+            "2025": {
+                "total": 1,
+                "PhD": 0,
+                "MS": 1,
+                "Certificate": 0,
+                "other_field": 0
+            },
+            "2026": {
+                "total": 1,
+                "PhD": 1,
+                "MS": 0,
+                "Certificate": 0,
+                "other_field": 0
+            }
+        }
+    },
+    "Hackensack University Medical Center": {
+        "applicants": {
+            "2021": 15,
+            "2022": 72,
+            "2023": 82,
+            "2024": 103,
+            "2025": 92,
+            "2026": 128
+        },
+        "interviewed": {
+            "2021": 10,
+            "2022": 17,
+            "2023": 20,
+            "2024": 20,
+            "2025": 20,
+            "2026": 21
+        }
+    },
+    "University of Alabama at Birmingham (Therapy)": {
+        "applicants": {
+            "2011": 12,
+            "2012": 72,
+            "2013": 100,
+            "2014": 122,
+            "2015": 72,
+            "2016": 34,
+            "2017": 33,
+            "2018": 35,
+            "2019": 25,
+            "2020": 23,
+            "2021": 30,
+            "2022": 36,
+            "2023": 41,
+            "2024": 43,
+            "2025": 73
+        },
+        "interviewed": {
+            "2011": null,
+            "2012": null,
+            "2013": null,
+            "2014": null,
+            "2015": null,
+            "2016": 14,
+            "2017": 16,
+            "2018": 15,
+            "2019": 17,
+            "2020": 13,
+            "2021": 14,
+            "2022": 13,
+            "2023": 12,
+            "2024": 12,
+            "2025": 16
+        }
+    },
+    "University of Miami": {
+        "applicants": {
+            "2013": 11,
+            "2014": 66,
+            "2015": 88,
+            "2016": 53,
+            "2017": 48,
+            "2018": 42,
+            "2019": 43,
+            "2020": 41,
+            "2021": 30,
+            "2022": 33,
+            "2023": 37,
+            "2024": 37,
+            "2025": 37,
+            "2026": 69
+        },
+        "interviewed": {
+            "2013": 5,
+            "2014": 66,
+            "2015": 16,
+            "2016": 17,
+            "2017": 16,
+            "2018": 15,
+            "2019": 15,
+            "2020": 12,
+            "2021": 15,
+            "2022": 11,
+            "2023": 20,
+            "2024": 20,
+            "2025": 19,
+            "2026": 20
+        }
+    },
+        "University of Oklahoma Health Science Center": {
+            "applicants": {
+                "2011": 12,
+                "2012": 18,
+                "2013": 22,
+                "2014": 18,
+                "2015": 41,
+                "2016": 29,
+                "2017": 27,
+                "2018": 24,
+                "2019": 37,
+                "2020": 31,
+                "2021": 28,
+                "2022": 22,
+                "2023": null,
+                "2024": null,
+                "2025": 29,
+                "2026": 42
+            },
+            "interviewed": {
+                "2011": 7,
+                "2012": 8,
+                "2013": 10,
+                "2014": 7,
+                "2015": 8,
+                "2016": 13,
+                "2017": 14,
+                "2018": 15,
+                "2019": 17,
+                "2020": 19,
+                "2021": 19,
+                "2022": 22,
+                "2023": 11,
+                "2024": 18,
+                "2025": 18,
+                "2026": 36
+            },
+            "visit": {
+                "2011": 2,
+                "2012": 4,
+                "2013": 2,
+                "2014": 3,
+                "2015": 3,
+                "2016": 8,
+                "2017": 8,
+                "2018": 8,
+                "2019": 8,
+                "2020": 8,
+                "2021": 8,
+                "2022": 8,
+                "2023": 7,
+                "2024": 7,
+                "2025": 8,
+                "2026": 10
+            },
+            "ranked": {
+                "2011": 1,
+                "2012": 1,
+                "2013": 1,
+                "2014": 1,
+                "2015": 1,
+                "2016": 1,
+                "2017": 1,
+                "2018": 1,
+                "2019": 1,
+                "2020": 1,
+                "2021": 1,
+                "2022": 1,
+                "2023": 1,
+                "2024": 1,
+                "2025": 1,
+                "2026": 7
+            }
+        },
+        "Yale School of Medicine-Yale New Haven Hospital (Imaging)": {
+            "applicants": {
+                "2019": 50,
+                "2020": 11,
+                "2021": 35,
+                "2022": 33,
+                "2023": 34,
+                "2024": 5,
+                "2025": 32,
+                "2026": 30
+            },
+            "interviewed": {
+                "2019": 13,
+                "2020": 5,
+                "2021": 13,
+                "2022": 11,
+                "2023": 12,
+                "2024": 5,
+                "2025": 11,
+                "2026": 14
+            }
+        }
+}

@@ -1,0 +1,352 @@
+"""
+calibration_metrics.py
+
+Market-wide calibration statistics.
+"""
+
+from statistics import mean
+
+from src.analysis.program_demand_metrics import (
+    compute_program_demand_metrics,
+)
+
+from src.analysis.program_demand_validation import (
+    build_program_demand_validation,
+)
+
+def compute_calibration_metrics(
+    applicants,
+    programs,
+    exclude_applicant_zero=True,
+):
+    if exclude_applicant_zero:
+
+        applicant_pool = {
+            applicant_id: applicant
+            for applicant_id, applicant
+            in applicants.items()
+            if applicant_id != 0
+        }
+
+    else:
+
+        applicant_pool = applicants
+
+    application_counts = [
+        len(
+            applicant.applied_programs
+        )
+        for applicant
+        in applicant_pool.values()
+    ]
+
+    interview_counts = []
+
+    ranked_program_counts = []
+
+    matched_count = 0
+
+    total_positions = sum(
+        program.positions
+        for program
+        in programs.values()
+    )
+
+    filled_positions = 0
+
+    for applicant in applicant_pool.values():
+
+        interview_count = sum(
+            1
+            for program
+            in programs.values()
+            if applicant.id
+            in program.interviewees
+        )
+
+        interview_counts.append(
+            interview_count
+        )
+
+        ranked_program_counts.append(
+            len(
+                applicant.ranked_programs
+            )
+        )
+
+        if (
+            applicant.matched_program
+            is not None
+        ):
+            matched_count += 1
+
+    for program in programs.values():
+
+        filled_positions += len(
+            program.matched_applicants
+        )
+
+    nonzero_rankings = [
+        count
+        for count in ranked_program_counts
+        if count > 0
+    ]
+
+    acceptable_applicants = sum(
+                        1
+                        for applicant
+                        in applicant_pool.values()
+                        if len(
+                            applicant.ranked_programs
+                        ) > 0
+                    )
+
+    applicant_rank_counts = [
+        len(
+            applicant.ranked_programs
+        )
+        for applicant
+        in applicant_pool.values()
+    ]
+
+    applicants_with_rank_lists = [
+        applicant
+        for applicant
+        in applicant_pool.values()
+        if len(
+            applicant.ranked_programs
+        ) > 0
+    ]
+
+    matched_ranked_applicants = sum(
+        1
+        for applicant
+        in applicants_with_rank_lists
+        if applicant.matched_program
+        is not None
+    )
+
+    applications_per_program = {
+        program.name: len(
+            program.applicants
+        )
+        for program
+        in programs.values()
+    }
+
+    program_demand = (
+        compute_program_demand_metrics(
+            programs
+        )
+    )
+
+    demand_validation = (
+        build_program_demand_validation(
+            programs
+        )
+    )
+
+    return {
+        "num_applicants":
+            len(applicant_pool),
+
+        "num_programs":
+            len(programs),
+
+        "applications_avg":
+            mean(
+                application_counts
+            ),
+
+        "applications_min":
+            min(
+                application_counts
+            ),
+
+        "applications_max":
+            max(
+                application_counts
+            ),
+
+        "interviews_avg":
+            mean(
+                interview_counts
+            ),
+
+        "interviews_min":
+            min(interview_counts),
+
+        "interviews_max":
+            max(interview_counts),
+
+        "ranked_programs_avg":
+            mean(
+                ranked_program_counts
+            ),
+
+        "ranked_programs_avg_acceptable":
+            mean(
+                nonzero_rankings
+            )
+            if len(nonzero_rankings) >0
+            else 0,
+
+        "ranked_programs_min":
+            min(ranked_program_counts),
+
+        "ranked_programs_max":
+            max(ranked_program_counts),
+
+        "match_rate":
+            matched_count
+            / len(applicant_pool),
+
+        "match_rate_acceptable":
+            (
+                matched_count
+                / acceptable_applicants
+                if acceptable_applicants > 0
+                else None
+            ),
+
+        "match_rate_ranked_applicants":
+            (
+                matched_ranked_applicants
+                / len(
+                    applicants_with_rank_lists
+                )
+                if applicants_with_rank_lists
+                else None
+            ),
+
+        "positions_filled":
+            filled_positions,
+
+        "positions_total":
+            total_positions,
+
+        "position_fill_rate":
+            (
+                filled_positions
+                / total_positions
+                if total_positions > 0
+                else None
+            ),
+
+        "acceptable_applicants":
+            acceptable_applicants,
+
+        "unique_acceptable_applicants_per_position":
+            (
+                sum(
+                    1
+                    for applicant
+                    in applicant_pool.values()
+                    if len(
+                        applicant.ranked_programs
+                    ) > 0
+                )
+                / total_positions
+                if total_positions > 0
+                else None
+            ),
+
+        "interviews_per_position":
+            (
+                sum(
+                    interview_counts
+                )
+                / total_positions
+                if total_positions > 0
+                else None
+            ),
+
+        "rankings_per_position":
+            (
+                sum(
+                    ranked_program_counts
+                )
+                / total_positions
+                if total_positions > 0
+                else None                
+            ),
+
+        "applicants_ranked_per_position":
+            (
+                sum(
+                    len(
+                        program.ranked_applicants
+                    )
+                    for program
+                    in programs.values()
+                )
+                / total_positions
+                if total_positions > 0
+                else None
+            ),
+
+        "applicant_rankings_avg":
+            mean(
+                applicant_rank_counts
+            ),
+
+        "applicant_rankings_min":
+            min(
+                applicant_rank_counts
+            ),
+
+        "applicant_rankings_max":
+            max(
+                applicant_rank_counts
+            ),
+
+        "application_counts":
+            application_counts,
+
+        "interview_counts":
+            interview_counts,
+
+        "ranked_program_counts":
+            ranked_program_counts,
+
+        "matched_flags":
+            [
+                1
+                if applicant.matched_program
+                is not None
+                else 0
+                for applicant
+                in applicant_pool.values()
+            ],
+
+        "applications_per_program":
+            applications_per_program,
+
+        "applications_received_per_position":
+            (
+                sum(
+                    len(program.applicants)
+                    for program in programs.values()
+                )
+                /
+                total_positions
+                if total_positions > 0
+                else None
+            ),
+
+        "program_applications":
+            program_demand[
+                "program_applications"
+            ],
+
+        "program_demand_df":
+            demand_validation[
+                "program_demand_df"
+            ],
+
+        "program_demand_2020_df":
+            demand_validation[
+                "program_demand_2020_df"
+            ],
+            
+    }

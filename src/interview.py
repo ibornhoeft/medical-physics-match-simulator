@@ -92,6 +92,11 @@ def build_program_rank_list(
 
     for applicant_id in program.interviewees:
 
+        if random.random() > (
+            config.program_rank_rate
+        ):
+            continue
+
         strength = applicants[
             applicant_id
         ].strength

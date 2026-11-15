@@ -11,6 +11,10 @@ class Applicant:
         default_factory=list
     )
 
+    program_affinity: dict[int, float] = field(
+        default_factory=dict
+    )
+
     ranked_programs: list[int] = field(default_factory=list)
 
     current_proposal_index: int = 0

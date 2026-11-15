@@ -1,33 +1,27 @@
 program,probability
-The Ohio State University (Therapy),0.04
-Yale-New Haven Hospital & Yale Medical School (Therapy),0.02
-Keck School of Medicine of USC,0.01
-Indiana University School of Medicine,0.02
-Oregon Health and Science University (Therapy),0.02
-University of Toronto- Sunnybrook-Odette Cancer Centre,0.02
-Baylor Scott & White,0.03
-University of Rochester,0.02
-Emory University School of Medicine (3 years),0.01
-University of North Carolina at Chapel Hill,0.01
-University of Texas McGovern Medical School,0.02
-Medical College of Wisconsin (Therapy),0.02
-University of Alabama at Birmingham (Therapy),0.01
-Mayo Clinic Arizona (Therapy),0.02
-University Hospitals Case Western Reserve University,0.02
-Rhode Island Hospital,0.01
-INOVA Health System,0.01
-SUNY Upstate Medical University,0.01
-University of California San Diego,0.01
-Loma Linda University Medical Center,0.01
-The Ottawa Hospital Cancer Center,0.01
-University of Iowa,0.02
-Montefiore Medical Center,0.02
-University of California at San Francisco,0.01
-UPMC Hillman Cancer Center,0.01
-University of Utah Huntsman Cancer Institute,0.01
-Karmanos Cancer Center,0.01
-Juravinski Cancer Center,0.01
-University of Miami,0.01
+City of Hope-Phoenix,0.01
+Hackensack University Medical Center,0.01
+University of Texas Health Science Center at San Antonio,0.02
+Indiana University School of Medicine,0.01
 Yale School of Medicine-Yale New Haven Hospital (Imaging),0.01
-University of Florida (Therapy),0.01
-University of Wisconsin (Therapy),0.01
+Geisinger Health System,0.01
+Duke University Medical Center (Imaging),0.01
+Piedmont HealthCare,0.02
+University of Utah Huntsman Cancer Institute,0.01
+University of Maryland,0.01
+University of Texas McGovern Medical School,0.01
+CARTI,0.01
+Northwell Health,0.01
+Texas Oncology- North Dallas,0.01
+University of Virginia (Therapy),0.02
+Northwest Medical Physics Center,0.01
+Baylor Scott & White,0.01
+Texas Oncology- Dallas,0.01
+University of California at San Francisco,0.01
+BC Cancer- Abbotsford,0.01
+University of Rochester,0.01
+BC Cancer- Kelowna,0.01
+University of North Carolina at Chapel Hill,0.01
+University Hospitals Case Western Reserve University,0.01
+Rutgers Cancer Institute,0.01
+University of Oklahoma Health Science Center,0.01

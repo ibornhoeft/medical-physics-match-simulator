@@ -34,12 +34,18 @@ def summarize_programs(programs):
                 len(program.interviewees)
                 /
                 len(program.applicants)
+                if len(program.applicants) > 0
+                else None
             )
 
     print(
         "Average interview rate:",
         round(
-            mean(interview_rate),
+            (
+            mean(interview_rate)
+            if len(interview_rate) > 0
+            else None
+            ),
             3,
         )
     )
@@ -96,6 +102,8 @@ def summarize_programs(programs):
     print(
         "Average applications/program:",
         total_applications / len(programs)
+        if len(programs) > 0
+        else None
     )
 
     interview_rates = []
@@ -108,12 +116,18 @@ def summarize_programs(programs):
                 len(program.interviewees)
                 /
                 len(program.applicants)
+                if len(program.applicants) > 0
+                else None
             )
 
     print(
         "Average interview rate:",
         round(
-            mean(interview_rates),
+            (
+                mean(interview_rates)
+                if len(interview_rates) > 0
+                else None
+            ),
             3,
         )
     )

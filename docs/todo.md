@@ -12,6 +12,17 @@ Ranking Editor Improvements
 
 ## High Priority
 
+- Fully implement year-aware simulation
+  - Add config.year support throughout data loading
+  - Replace match_program, match_code, and positions_this_year usage
+  - Use positions_YEAR, match_program_YEAR, and match_code_YEAR everywhere
+  - Enable historical replay (2020-2027)
+  - Enable validation against historical Match cycles
+- src/data/preferences_repository.py:
+    - add_program()
+    - remove_program()
+    - add_program()
+    - remove_program()
 - Refactor source tree
 - Improve simulation history
 - Add ranking hash

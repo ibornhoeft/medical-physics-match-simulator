@@ -29,36 +29,6 @@ OUTPUT_FILE = (
     "data/programs/programs.json"
 )
 
-
-def clean_match_value(value):
-    """
-    Convert Match? column into:
-
-    match_program
-    match_code
-    """
-
-    if pd.isna(value):
-        return {
-            "match_program": False,
-            "match_code": None,
-        }
-
-    value = str(value).strip()
-
-    if value.lower() == "no":
-
-        return {
-            "match_program": False,
-            "match_code": None,
-        }
-
-    return {
-        "match_program": True,
-        "match_code": value,
-    }
-
-
 def parse_positions(value):
     """
     Preserve uncertain information.
@@ -101,6 +71,37 @@ def parse_positions(value):
             "positions_raw": text,
         }
 
+def clean_integer(value):
+
+    if pd.isna(value):
+        return None
+
+    try:
+        return int(value)
+
+    except (ValueError, TypeError):
+        return None
+
+def clean_match_year(value):
+
+    if pd.isna(value):
+        return {
+            "match_program": False,
+            "match_code": None,
+        }
+
+    value = str(value).strip()
+
+    if value.lower() == "no":
+        return {
+            "match_program": False,
+            "match_code": None,
+        }
+
+    return {
+        "match_program": True,
+        "match_code": value,
+    }
 
 def main():
 
@@ -151,11 +152,49 @@ def main():
             )
         )
 
-        match_info = clean_match_value(
+        match_info = clean_match_year(
             row.get(
                 "Match?"
             )
         )
+
+        historical_data = {}
+
+        for year in range(2020, 2028):
+
+            historical_data[
+                f"positions_{year}"
+            ] = clean_integer(
+                row.get(
+                    f"Positions in {year}"
+                )
+            )
+
+            historical_data[
+                f"applications_received_{year}"
+            ] = clean_integer(
+                row.get(
+                    f"Applications Received in {year}"
+                )
+            )
+
+            match_info = clean_match_year(
+                row.get(
+                    f"Match {year}"
+                )
+            )
+
+            historical_data[
+                f"match_program_{year}"
+            ] = match_info[
+                "match_program"
+            ]
+
+            historical_data[
+                f"match_code_{year}"
+            ] = match_info[
+                "match_code"
+            ]
 
         program = {
 
@@ -180,6 +219,8 @@ def main():
                 if pd.isna(research)
                 else int(research)
             ),
+
+            **historical_data,
 
             **match_info,
 

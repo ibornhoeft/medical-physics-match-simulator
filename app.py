@@ -25,6 +25,26 @@ from src.ui.preferences_editor import (
     render_preferences_editor,
 )
 
+from src.ui.calibration_dashboard import (
+    render_calibration_dashboard,
+)
+
+from src.analysis.calibration_metrics import (
+    compute_calibration_metrics,
+)
+
+from src.ui.program_demand_dashboard import (
+    render_program_demand_dashboard,
+)
+
+from src.ui.program_demand_validation_dashboard import (
+    render_program_demand_validation_dashboard
+)
+
+from src.data.program_repository import (
+    get_program_names, 
+)
+
 st.set_page_config(
     page_title="Medical Physics Match Simulator",
     layout="wide",
@@ -34,12 +54,15 @@ st.set_page_config(
 #     "Medical Physics Residency Match Simulator"
 # )
 
-tab1, tab2, tab3, tab4 = st.tabs(
+tab1, tab2, tab3, tab4, tab5, tab6, tab7 = st.tabs(
     [
         "Personalized Simulation",
         "Program Explorer",
         "Simulation History",
         "My Ranking List",
+        "Calibration Diagnostics",
+        "Program Demand",
+        "2020 Validation"
     ]
 )
 
@@ -64,6 +87,12 @@ with tab1:
     # Sidebar
     #
 
+    program_names = get_program_names()
+
+    max_applications = len(
+        program_names
+    )
+
     st.sidebar.header(
         "Simulation Parameters"
     )
@@ -80,15 +109,21 @@ with tab1:
         "Applicants",
         min_value=100,
         max_value=1000,
-        value=450,
+        value=441,
+        step=1,
     )
 
     avg_applications_per_applicant = (
         st.sidebar.number_input(
             "Avg Applications / Applicant",
-            min_value=1,
-            max_value=100,
-            value=26,
+            min_value=1.0,
+            max_value=float(max_applications),
+            value=25.3,
+            step=0.1,
+            help=(
+                "Average number of applications "
+                "submitted by each applicant."
+            )
         )
     )
 
@@ -97,8 +132,18 @@ with tab1:
             "Interviews Per Position",
             min_value=2.0,
             max_value=20.0,
-            value=8.0,
-            step=0.5,
+            value=15.25,
+            step=0.25,
+        )
+    )
+
+    program_rank_rate = (
+        st.sidebar.slider(
+            "Program Rank Rate",
+            min_value=0.50,
+            max_value=1.00,
+            value=0.85,
+            step=0.01,
         )
     )
 
@@ -132,12 +177,42 @@ with tab1:
         )
     )
 
+    preference_noise_range = (
+        st.sidebar.slider(
+            "Applicant Preference Noise Range",
+            min_value=0.0,
+            max_value=1.0,
+            value=(0.10, 0.60),
+            step=0.05,
+        )
+    )
+
+    preference_noise_min = (
+        preference_noise_range[0]
+    )
+
+    preference_noise_max = (
+        preference_noise_range[1]
+    )
+
     trials = st.sidebar.number_input(
         "Trials",
         min_value=10,
         max_value=10000,
         value=100,
         step=10,
+    )
+
+    calibration_mode = (
+        st.sidebar.checkbox(
+            "Calibration Mode",
+            value=False,
+            help=(
+                "Replace the personalized "
+                "applicant with an average "
+                "synthetic applicant."
+            ),
+        )
     )
 
     # match_only = st.sidebar.checkbox(
@@ -175,6 +250,10 @@ with tab1:
             interviews_per_position
         )
 
+        config.program_rank_rate = (
+            program_rank_rate
+        )
+
         config.screening_noise_std = (
             screening_noise_std
         )
@@ -187,6 +266,14 @@ with tab1:
             ranking_noise_std
         )
 
+        config.preference_noise_min = (
+            preference_noise_min
+        )
+
+        config.preference_noise_max = (
+            preference_noise_max
+        )
+
         config.trials = trials
 
         # config.match_only = (
@@ -194,8 +281,9 @@ with tab1:
         # )
 
         matches = 0
-
         total_interviews = 0
+        total_matched_rank = 0
+        ranked_matches = 0
 
         matched_programs = Counter()
 
@@ -211,7 +299,9 @@ with tab1:
 
             result = run_single_simulation(
                 config,
-                personalized=True,
+                personalized=(
+                    not calibration_mode
+                ),
             )
 
             total_interviews += (
@@ -226,10 +316,18 @@ with tab1:
                     result["matched_program"]
                     is not None
                 ):
-
                     matched_programs[
                         result["matched_program"]
                     ] += 1
+
+                if (
+                    result["matched_rank"]
+                    is not None
+                ):
+                    total_matched_rank += (
+                        result["matched_rank"]
+                    )
+                    ranked_matches += 1
 
             progress_bar.progress(
                 (trial + 1) / trials
@@ -243,6 +341,35 @@ with tab1:
             total_interviews / trials
         )
 
+        average_matched_rank = None
+
+        if ranked_matches > 0:
+            average_matched_rank = (
+                total_matched_rank
+                / ranked_matches
+            )
+
+        st.session_state[
+            "latest_calibration"
+        ] = {
+            "match_probability":
+                match_probability,
+            "average_interviews":
+                average_interviews,
+            "average_matched_rank":
+                average_matched_rank,
+            "num_applicants":
+                num_applicants,
+            "avg_applications":
+                avg_applications_per_applicant,
+        }
+
+        st.session_state[
+            "latest_calibration_metrics"
+        ] = result[
+            "calibration_metrics"
+        ]
+
         elapsed = (
             time.perf_counter()
             - start_time
@@ -252,7 +379,9 @@ with tab1:
         # Summary Metrics
         #
 
-        col1, col2, col3 = st.columns(3)
+        col1, col2, col3, col4 = (
+            st.columns(4)
+        )
 
         st.write(
             f"Matches: {matches}"
@@ -274,6 +403,21 @@ with tab1:
 
         with col3:
 
+            if (
+                average_matched_rank
+                is not None
+            ):
+                st.metric(
+                    "Avg Match Rank",
+                    f"{average_matched_rank:.2f}"
+                )
+            else:
+                st.metric(
+                    "Avg Match Rank",
+                    "N/A"
+                )
+
+        with col4:
             st.metric(
                 "Runtime (seconds)",
                 f"{elapsed:.1f}"
@@ -461,3 +605,27 @@ with tab3:
 with tab4:
 
     render_preferences_editor()
+
+#
+# Tab 5
+#
+
+with tab5:
+
+    render_calibration_dashboard()
+
+#
+# Tab 6
+#
+
+with tab6:
+
+    render_program_demand_dashboard()
+
+#
+# Tab 7
+#
+
+with tab7:
+    
+    render_program_demand_validation_dashboard()

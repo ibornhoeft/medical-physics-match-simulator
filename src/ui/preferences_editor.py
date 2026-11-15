@@ -1,251 +1,263 @@
 """
 preferences_editor.py
 
-Editable ranking/application UI.
+Editable ranking UI using
+move up/down controls.
+
+Ranking is the single source of truth.
 """
 
 from pathlib import Path
 import json
 
-import pandas as pd
 import streamlit as st
 
 from src.data.program_repository import (
     get_program_names,
 )
 
-PREFERENCES_FILE = (
-    Path(
-        "data/applicants/ian_preferences.json"
-    )
+PREFERENCES_FILE = Path(
+    "data/applicants/ian_preferences.json"
 )
 
-def build_rank_dataframe(
-    ranking,
-):
 
-    rows = []
-
-    for idx, program in enumerate(
-        ranking,
-        start=1,
-    ):
-
-        rows.append(
-            {
-                "Rank": idx,
-                "Program": program,
-            }
-        )
-
-    return pd.DataFrame(
-        rows
-    )
-
-def render_preferences_editor():
-
+def load_preferences():
     with open(
         PREFERENCES_FILE,
         "r",
         encoding="utf-8",
     ) as f:
+        return json.load(f)
 
-        preferences = json.load(
-            f
+
+def save_preferences(preferences):
+    with open(
+        PREFERENCES_FILE,
+        "w",
+        encoding="utf-8",
+    ) as f:
+        json.dump(
+            preferences,
+            f,
+            indent=4,
         )
+
+
+def initialize_session_state():
+    if "ranking" not in st.session_state:
+        preferences = load_preferences()
+
+        st.session_state["ranking"] = (
+            list(
+                preferences.get(
+                    "ranking",
+                    [],
+                )
+            )
+        )
+
+
+def move_up(index):
+    ranking = st.session_state["ranking"]
+
+    if index > 0:
+        ranking[index - 1], ranking[index] = (
+            ranking[index],
+            ranking[index - 1],
+        )
+
+
+def move_down(index):
+    ranking = st.session_state["ranking"]
+
+    if index < len(ranking) - 1:
+        ranking[index + 1], ranking[index] = (
+            ranking[index],
+            ranking[index + 1],
+        )
+
+
+def remove_program(index):
+    ranking = st.session_state["ranking"]
+
+    if 0 <= index < len(ranking):
+        ranking.pop(index)
+
+
+def persist_current_ranking():
+    preferences = load_preferences()
+
+    preferences["ranking"] = (
+        st.session_state["ranking"]
+    )
+
+    save_preferences(
+        preferences
+    )
+
+
+def render_preferences_editor():
+    initialize_session_state()
+
+    ranking = st.session_state[
+        "ranking"
+    ]
 
     st.subheader(
         "My Ranking List"
     )
 
-    # applications = (
-    #     preferences[
-    #         "applications"
-    #     ]
-    # )
-
-    rankings = (
-        preferences[
-            "ranking"
-        ]
-    )
-
-    # st.metric(
-    #     "Applications",
-    #     len(
-    #         applications
-    #     )
-    # )
-
     st.metric(
         "Ranked Programs",
-        len(
-            rankings
-        )
+        len(ranking),
     )
 
-    # st.subheader(
-    #     "Applications"
-    # )
-
-    # applications_df = (
-    #     pd.DataFrame(
-    #         {
-    #             "Program":
-    #             preferences[
-    #                 "applications"
-    #             ]
-    #         }
-    #     )
-    # )
-
-    # edited_applications = (
-    #     st.data_editor(
-    #         applications_df,
-    #         width="stretch",
-    #         num_rows="dynamic",
-    #     )
-    # )
-
-    st.subheader(
-        "Ranked Programs"
-    )
-
-    st.info(
-        "Edit the Rank column to reorder programs."
-    )
-
-    ranking_df = (
-        build_rank_dataframe(
-            preferences["ranking"]
-        )
-    )
-
-    edited_rankings = st.data_editor(
-        ranking_df,
-        width="stretch",
-        num_rows="dynamic",
-    )
-
+    st.divider()
+    
     st.subheader(
         "Modify Ranking"
     )
 
-    available_programs = [
-
-        p
-
-        for p in get_program_names()
-
-        if p not in preferences["ranking"]
-    ]
-
-    new_program = st.selectbox(
-        "Program To Add",
-        available_programs,
+    st.markdown(
+        (
+            "Use the arrow buttons "
+            "to reorder programs."
+        )
     )
 
-    if st.button(
-        "Add To Ranking"
-    ):
+    st.divider()
 
-        if (
-            new_program
-            not in preferences["ranking"]
-        ):
-
-            preferences["ranking"].append(
-                new_program
-            )
-
-            st.success(
-                f"Added {new_program}"
-            )
-
-    remove_program = st.selectbox(
-        "Program To Remove",
-        preferences["ranking"],
+    st.subheader(
+        "Current Ranking"
     )
 
-    if st.button(
-        "Remove From Ranking"
-    ):
+    if not ranking:
 
-        preferences["ranking"] = [
-
-            p
-
-            for p in preferences["ranking"]
-
-            if p != remove_program
-        ]
-
-        st.success(
-            f"Removed {remove_program}"
+        st.warning(
+            "No ranked programs."
         )
 
-    if st.button(
-            "Save Preferences"
+    else:
+
+        for index, program in enumerate(
+            ranking
         ):
-    
-            # preferences[
-            #     "applications"
-            # ] = edited_applications[
-            #     "Program"
-            # ].tolist()
-    
-            edited_rankings = (
-                edited_rankings
-                .sort_values(
-                    "Rank"
+
+            rank_number = index + 1
+
+            col1, col2, col3, col4, col5 = (
+                st.columns(
+                    [1, 8, 1, 1, 2]
                 )
             )
-    
-            preferences["ranking"] = (
-                edited_rankings[
-                    "Program"
-                ]
-                .tolist()
-            )
-    
-            with open(
-                PREFERENCES_FILE,
-                "w",
-                encoding="utf-8",
-            ) as f:
-    
-                json.dump(
-                    preferences,
-                    f,
-                    indent=4,
+
+            with col1:
+                st.write(
+                    f"**{rank_number}**"
                 )
-    
-            st.success(
-                "Preferences saved."
-            )
-    
-            all_programs = (
-                get_program_names()
-            )
-        
-            program_to_add = (
-                st.selectbox(
-                    "Add Program",
-                    all_programs,
+
+            with col2:
+                st.write(
+                    program
                 )
-            )
-        
-            if st.button(
-                "Add To Ranking"
-            ):
-        
-                preferences[
-                    "ranking"
-                ].append(
-                    program_to_add
-                )
-        
-            new_program = st.selectbox(
+
+            with col3:
+                if st.button(
+                    "↑",
+                    key=f"up_{index}",
+                    disabled=(
+                        index == 0
+                    ),
+                ):
+                    move_up(
+                        index
+                    )
+
+                    persist_current_ranking()
+
+                    st.rerun()
+
+            with col4:
+                if st.button(
+                    "↓",
+                    key=f"down_{index}",
+                    disabled=(
+                        index
+                        == len(ranking) - 1
+                    ),
+                ):
+                    move_down(
+                        index
+                    )
+
+                    persist_current_ranking()
+
+                    st.rerun()
+
+            with col5:
+                if st.button(
+                    "Remove",
+                    key=f"remove_{index}",
+                ):
+                    removed_program = (
+                        program
+                    )
+
+                    remove_program(
+                        index
+                    )
+
+                    persist_current_ranking()
+
+                    st.success(
+                        f"Removed "
+                        f"{removed_program}"
+                    )
+
+                    st.rerun()
+
+    st.divider()
+
+    available_programs = [
+        p
+        for p in get_program_names()
+        if p not in ranking
+    ]
+
+    if available_programs:
+
+        program_to_add = (
+            st.selectbox(
                 "Program To Add",
-                get_program_names(),
+                available_programs,
             )
+        )
+
+        if st.button(
+            "Add Program",
+            use_container_width=True,
+        ):
+            ranking.append(
+                program_to_add
+            )
+
+            persist_current_ranking()
+
+            st.success(
+                f"Added {program_to_add}"
+            )
+
+            st.rerun()
+
+        st.divider()
+
+    if st.button(
+        "Save Preferences",
+        type="primary",
+        use_container_width=True,
+    ):
+        persist_current_ranking()
+
+        st.success(
+            "Preferences saved."
+        )
