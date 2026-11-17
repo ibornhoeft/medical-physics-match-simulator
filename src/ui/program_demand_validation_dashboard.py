@@ -42,6 +42,54 @@ def render_program_demand_validation_dashboard():
     )
 
     st.subheader(
+        "Validation Error Summary"
+    )
+
+    error_summary = (
+        calibration[
+            "error_summary"
+        ]
+    )
+
+    overall_error = (
+        calibration[
+            "overall_error"
+        ]
+    )
+
+    error_rows = [
+        {
+            "Reliability":
+                "Overall",
+            "Average Absolute Error":
+                overall_error,
+        }
+    ]
+
+    for (
+        reliability,
+        error,
+    ) in error_summary.items():
+
+        error_rows.append(
+            {
+                "Reliability":
+                    reliability,
+                "Average Absolute Error":
+                    error,
+            }
+        )
+
+    error_df = pd.DataFrame(
+        error_rows
+    )
+
+    st.dataframe(
+        error_df,
+        width="stretch",
+    )
+
+    st.subheader(
         "Most Applied-To Programs"
     )
 

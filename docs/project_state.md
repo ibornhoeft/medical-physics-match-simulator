@@ -20,13 +20,14 @@ match probabilities under both:
 data/programs/programs.json
 
 Contains:
-
-- Program name
-- Track
-- Prestige
-- Research activity
-- Match status
-- Positions
+- Program metadata
+- Historical positions (2020-2027)
+- Historical applications (2020-2026)
+- Historical Match participation
+- Historical applicant ratios
+- Historical desirability
+- Historical sample size
+- Historical reliability
 
 ---
 

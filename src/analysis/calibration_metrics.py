@@ -348,5 +348,15 @@ def compute_calibration_metrics(
             demand_validation[
                 "program_demand_2020_df"
             ],
+
+        "error_summary":
+            demand_validation[
+                "error_summary"
+            ],
+
+        "overall_error":
+            demand_validation[
+                "overall_error"
+            ],
             
     }

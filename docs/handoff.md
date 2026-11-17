@@ -34,9 +34,22 @@ Streamlit frontend:
 
 app.py
 
+Major recent change:
+
+Program desirability is no longer driven primarily by prestige and research scores.
+
+Historical applicant-ratio data from 2020-2026 Match cycles is now the primary desirability signal.
+
 ## Major Findings
 
-Synthetic model:
+### Historical desirability model implemented.
+
+Desirability is now based primarily on
+observed applicant behavior from
+2020-2026 Match data rather than
+prestige/research estimates.
+
+### Synthetic model:
 
 20-30 lower-desirability applications
 appeared sufficient for high match probability.

@@ -51,6 +51,27 @@ def build_program_demand_validation(
 
                 "Participated 2020":
                     match_program_2020,
+
+                "Historical Desirability":
+                    getattr(
+                        program,
+                        "historical_desirability",
+                        None,
+                    ),
+
+                "Historical Sample Size":
+                    getattr(
+                        program,
+                        "historical_sample_size",
+                        0,
+                    ),
+
+                "Historical Reliability":
+                    getattr(
+                        program,
+                        "historical_reliability",
+                        "Missing",
+                    ),
             }
         )
 
@@ -79,6 +100,39 @@ def build_program_demand_validation(
         == True
     ].copy()
 
+    validation_df[
+        "Simulated Applicant Ratio"
+    ] = (
+        validation_df[
+            "Simulated Applications"
+        ]
+        / validation_df[
+            "Simulated Applications"
+        ].sum()
+    )
+
+    validation_df[
+        "Historical Applicant Ratio"
+    ] = (
+        validation_df[
+            "2020 Applications"
+        ]
+        / validation_df[
+            "2020 Applications"
+        ].sum()
+    )
+
+    validation_df[
+        "Absolute Error"
+    ] = (
+        validation_df[
+            "Simulated Applicant Ratio"
+        ]
+        - validation_df[
+            "Historical Applicant Ratio"
+        ]
+    ).abs()
+
     # temporary
 
     # if df.empty:
@@ -99,6 +153,24 @@ def build_program_demand_validation(
 
     # end of temporary
 
+    error_summary = (
+        validation_df
+        .groupby(
+            "Historical Reliability"
+        )[
+            "Absolute Error"
+        ]
+        .mean()
+    )
+
+    overall_error = (
+        validation_df[
+            "Absolute Error"
+        ]
+        .mean()
+    )
+
+
     validation_df = validation_df.dropna(
         subset=[
             "2020 Applications"
@@ -111,10 +183,49 @@ def build_program_demand_validation(
         ]
     )
 
+    validation_df.to_csv(
+        "data/outputs/program_validation.csv",
+        index=False,
+    )
+
+    error_summary_df = pd.DataFrame(
+        [
+            {
+                "Reliability": "Overall",
+                "Average Absolute Error":
+                    overall_error,
+            },
+            *[
+                {
+                    "Reliability":
+                        reliability,
+                    "Average Absolute Error":
+                        error,
+                }
+                for (
+                    reliability,
+                    error,
+                )
+                in error_summary.items()
+            ],
+        ]
+    )
+
+    error_summary_df.to_csv(
+        "data/outputs/program_validation_summary.csv",
+        index=False,
+    )
+
     return {
         "program_demand_df":
             df,
 
         "program_demand_2020_df":
             validation_df,
+
+        "error_summary":
+            error_summary.to_dict(),
+
+        "overall_error":
+            overall_error,
     }

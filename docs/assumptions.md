@@ -32,14 +32,21 @@ Strength influences:
 
 ## Program Desirability
 
-Programs are assigned a desirability value.
+Programs are assigned a historical desirability score derived from observed applicant behavior.
 
-Current baseline:
+Applicant Ratio =
+Applications Received /
+Participating Applicants
 
-- minimum: 0.00
-- maximum: 0.25
+Historical desirability is computed from 2020-2026 Match data using only years for which:
 
-This intentionally models lower-desirability programs.
+- applications data exist
+- positions data exist
+- a valid match code exists
+
+Historical desirability is normalized to a 0–1 scale.
+
+Prestige and research activity scores are retained only as fallback metadata and are no longer the primary desirability signal.
 
 ---
 

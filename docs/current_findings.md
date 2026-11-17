@@ -47,6 +47,28 @@ Future work should focus on calibrating applicant strength to real-world residen
 
 ---
 
+## Historical Calibration Findings
+
+The simulator now uses historical applicant-ratio data
+from 2020-2026 as the primary desirability metric.
+
+This substantially improved alignment between:
+
+- historical demand rankings
+- simulated demand rankings
+
+Top simulated programs now closely resemble
+historically popular Match programs.
+
+Current work focuses on:
+
+- validation
+- historical program grouping
+- reliability-weighted error analysis
+- year-aware simulation
+
+---
+
 ## Planned Improvements
 
 1. Real residency program database.

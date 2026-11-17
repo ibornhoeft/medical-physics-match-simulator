@@ -223,6 +223,26 @@ def load_programs(
             ]
         )
 
+        program.historical_desirability = (
+            entry.get(
+                "historical_desirability"
+            )
+        )
+
+        program.historical_sample_size = (
+            entry.get(
+                "historical_sample_size",
+                0,
+            )
+        )
+
+        program.historical_reliability = (
+            entry.get(
+                "historical_reliability",
+                "Missing",
+            )
+        )
+
         programs[
             program_id
         ] = program

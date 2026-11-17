@@ -82,10 +82,25 @@ HISTORICAL_GROUPS = {
         "University of Toronto- Sunnybrook-Odette Cancer Centre",
     ],
 
-    "uc_davis": [
-        "University of California Davis- UC Davis Health",
-        "University of California Davis- Sutter Health",
-    ]
+    # "uc_davis": [
+    #     "University of California Davis- UC Davis Health",
+    #     "University of California Davis- Sutter Health",
+    # ],
+
+    "varian": [
+        "City of Hope-Atlanta",
+        "City of Hope-Chicago",
+        "City of Hope-Phoenix",
+        "Memorial Hermann Health System",
+        "Missouri Baptist Medical Center",
+    ],
+
+    "thomas_jefferson": [
+        "Thomas Jefferson University Hospital- Christiana Affiliate Residency",
+        "Thomas Jefferson University Hospital- Jefferson Asplundh",
+        "Thomas Jefferson University Hospital- Jefferson City",
+        "Thomas Jefferson University Hospital- Jefferson Lehigh",
+    ],
 }
 
 def parse_positions(value):
@@ -358,6 +373,36 @@ def main():
                 match_statistics,
             )
         )
+
+        sample_size = (
+            historical_metrics[
+                "historical_sample_size"
+            ]
+        )
+
+        if sample_size >= 5:
+
+            historical_metrics[
+                "historical_reliability"
+            ] = "High"
+
+        elif sample_size >= 3:
+
+            historical_metrics[
+                "historical_reliability"
+            ] = "Medium"
+
+        elif sample_size >= 1:
+
+            historical_metrics[
+                "historical_reliability"
+            ] = "Low"
+
+        else:
+
+            historical_metrics[
+                "historical_reliability"
+            ] = "Missing"
 
         historical_group = None
 
