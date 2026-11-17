@@ -35,6 +35,9 @@ Ranking Editor Improvements
 
 ## Medium Priority
 
+- Remove match_program_YEAR fields
+- Derive participation directly from match_code_YEAR
+- Migrate all code to use match_code_YEAR != None
 - Match-code support
 - Therapy-only mode
 - Imaging-only mode

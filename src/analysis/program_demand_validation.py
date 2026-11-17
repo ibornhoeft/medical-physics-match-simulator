@@ -72,24 +72,6 @@ def build_program_demand_validation(
         list(df.columns)
     )
 
-    # validation_df = df[
-    #     df[
-    #         "Participated 2020"
-    #     ]
-    #     == True
-    # ].copy()
-
-    # temporary
-
-    if df.empty:
-
-        return {
-            "program_demand_df":
-                pd.DataFrame(),
-            "program_demand_2020_df":
-                pd.DataFrame(),
-        }
-
     validation_df = df[
         df[
             "Participated 2020"
@@ -97,11 +79,35 @@ def build_program_demand_validation(
         == True
     ].copy()
 
+    # temporary
+
+    # if df.empty:
+
+    #     return {
+    #         "program_demand_df":
+    #             pd.DataFrame(),
+    #         "program_demand_2020_df":
+    #             pd.DataFrame(),
+    #     }
+
+    # validation_df = df[
+    #     df[
+    #         "Participated 2020"
+    #     ]
+    #     == True
+    # ].copy()
+
     # end of temporary
 
     validation_df = validation_df.dropna(
         subset=[
             "2020 Applications"
+        ]
+    )
+
+    validation_df = validation_df.drop(
+        columns=[
+            "Participated 2020"
         ]
     )
 

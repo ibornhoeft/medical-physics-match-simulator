@@ -20,14 +20,73 @@ import math
 
 import pandas as pd
 
+from statistics import (
+    mean,
+    pstdev,
+)
+
 
 INPUT_FILE = (
     "data/raw/Medical_Physics_Residency_Tracker_Expanded_CityState.xlsx"
 )
 
+MATCH_STATISTICS_FILE = (
+    "data/match_statistics/match_statistics.json"
+)
+
 OUTPUT_FILE = (
     "data/programs/programs.json"
 )
+
+HISTORICAL_GROUPS = {
+    "duke_therapy": [
+        "Duke University Medical Center (Therapy) (2 years)",
+        "Duke University Medical Center (Therapy) (4 years)",
+    ],
+
+    "penn_therapy": [
+        "University of Pennsylvania (Therapy) 2 years",
+        "University of Pennsylvania (Therapy) 3 years",
+    ],
+
+    "bc_cancer": [
+        "BC Cancer- Vancouver",
+        "BC Cancer- Surrey",
+        "BC Cancer- Victoria",
+        "BC Cancer- Abbotsford",
+        "BC Cancer- Kelowna",
+        "BC Cancer- Prince George",
+    ],
+
+    "texas_oncology": [
+        "Texas Oncology- Austin",
+        "Texas Oncology- Dallas",
+        "Texas Oncology- Ft. Worth",
+        "Texas Oncology- Houston",
+        "Texas Oncology- North Dallas",
+    ],
+
+    "mary_bird": [
+        "Mary Bird Perkins Cancer Center",
+        "University of Mississippi",
+        "Willis Knighton Cancer Center",
+    ],
+
+    "wake_forest": [
+        "Atrium Health Wake Forest Baptist- Charlotte Region",
+        "Atrium Health Wake Forest Baptist- Winston-Salem Region",
+    ],
+
+    "toronto": [
+        "University of Toronto- Princess Margaret Cancer Centre",
+        "University of Toronto- Sunnybrook-Odette Cancer Centre",
+    ],
+
+    "uc_davis": [
+        "University of California Davis- UC Davis Health",
+        "University of California Davis- Sutter Health",
+    ]
+}
 
 def parse_positions(value):
     """
@@ -103,6 +162,93 @@ def clean_match_year(value):
         "match_code": value,
     }
 
+def compute_historical_metrics(
+    historical_data,
+    match_statistics,
+):
+    ratios = []
+
+    for year in range(
+        2020,
+        2027,
+    ):
+
+        applications = (
+            historical_data.get(
+                f"applications_received_{year}"
+            )
+        )
+
+        participated = (
+            historical_data.get(
+                f"match_program_{year}"
+            )
+        )
+
+        applicants = (
+            match_statistics
+            .get(
+                str(year),
+                {},
+            )
+            .get(
+                "participating_applicants"
+            )
+        )
+
+        positions = (
+            historical_data.get(
+                f"positions_{year}"
+            )
+        )
+
+        match_code = (
+            historical_data.get(
+                f"match_code_{year}"
+            )
+        )
+
+        if (
+            applications is None
+            or applicants is None
+            or positions is None
+            or match_code is None
+        ):
+            continue
+
+        ratios.append(
+            applications
+            / applicants
+        )
+
+    if not ratios:
+
+        return {
+            "historical_applicant_ratio_mean":
+                None,
+
+            "historical_applicant_ratio_std":
+                None,
+
+            "historical_sample_size":
+                0,
+        }
+
+    return {
+        "historical_applicant_ratio_mean":
+            mean(ratios),
+
+        "historical_applicant_ratio_std":
+            (
+                pstdev(ratios)
+                if len(ratios) > 1
+                else 0
+            ),
+
+        "historical_sample_size":
+            len(ratios),
+    }
+
 def main():
 
     input_path = Path(INPUT_FILE)
@@ -122,6 +268,16 @@ def main():
         sheet_name="Residency Programs",
         engine="openpyxl",
     )
+
+    with open(
+        MATCH_STATISTICS_FILE,
+        "r",
+        encoding="utf-8",
+    ) as f:
+
+        match_statistics = (
+            json.load(f)
+        )
 
     programs = []
 
@@ -196,6 +352,28 @@ def main():
                 "match_code"
             ]
 
+        historical_metrics = (
+            compute_historical_metrics(
+                historical_data,
+                match_statistics,
+            )
+        )
+
+        historical_group = None
+
+        for (
+            group_name,
+            members,
+        ) in HISTORICAL_GROUPS.items():
+
+            if program_name in members:
+
+                historical_group = (
+                    group_name
+                )
+
+                break
+
         program = {
 
             "program_name": str(
@@ -220,6 +398,11 @@ def main():
                 else int(research)
             ),
 
+            "historical_group":
+                historical_group,
+
+            **historical_metrics,
+
             **historical_data,
 
             **match_info,
@@ -230,6 +413,107 @@ def main():
         programs.append(
             program
         )
+
+    all_ratios = [
+        p[
+            "historical_applicant_ratio_mean"
+        ]
+        for p in programs
+        if p[
+            "historical_applicant_ratio_mean"
+        ]
+        is not None
+    ]
+
+    max_ratio = (
+        max(all_ratios)
+        if all_ratios
+        else 1.0
+    )
+
+    for program in programs:
+
+        ratio = program.get(
+            "historical_applicant_ratio_mean"
+        )
+
+        if ratio is None:
+
+            program[
+                "historical_desirability"
+            ] = None
+
+        else:
+
+            program[
+                "historical_desirability"
+            ] = (
+                ratio
+                / max_ratio
+            )
+
+    groups = {}
+
+    for program in programs:
+
+        group = program.get(
+            "historical_group"
+        )
+
+        if group is None:
+            continue
+
+        groups.setdefault(
+            group,
+            [],
+        ).append(
+            program
+        )
+
+    for (
+        group_name,
+        members,
+    ) in groups.items():
+
+        group_score = max(
+            (
+                p.get(
+                    "historical_desirability"
+                )
+                or 0
+            )
+            for p in members
+        )
+
+        total_positions = sum(
+            (
+                p.get(
+                    "positions_2027"
+                )
+                or 0
+            )
+            for p in members
+        )
+
+        if total_positions <= 0:
+            continue
+
+        for program in members:
+
+            positions = (
+                program.get(
+                    "positions_2027"
+                )
+                or 0
+            )
+
+            program[
+                "historical_desirability"
+            ] = (
+                group_score
+                * positions
+                / total_positions
+            )
 
     output_path = Path(
         OUTPUT_FILE

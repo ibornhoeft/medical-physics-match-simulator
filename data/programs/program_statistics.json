@@ -567,5 +567,17 @@
                 "2025": 11,
                 "2026": 14
             }
+        },
+        "University of California Irvine Medical Center": {
+            "applicants": {
+                "2024": 28,
+                "2025": 43,
+                "2026": 56
+            },
+            "interviewed": {
+                "2024": 4,
+                "2025": 5,
+                "2026": 9
+            }
         }
 }

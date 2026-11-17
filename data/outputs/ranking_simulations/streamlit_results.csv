@@ -1,27 +1,58 @@
 program,probability
-City of Hope-Phoenix,0.01
-Hackensack University Medical Center,0.01
-University of Texas Health Science Center at San Antonio,0.02
-Indiana University School of Medicine,0.01
-Yale School of Medicine-Yale New Haven Hospital (Imaging),0.01
-Geisinger Health System,0.01
-Duke University Medical Center (Imaging),0.01
-Piedmont HealthCare,0.02
-University of Utah Huntsman Cancer Institute,0.01
 University of Maryland,0.01
-University of Texas McGovern Medical School,0.01
-CARTI,0.01
-Northwell Health,0.01
-Texas Oncology- North Dallas,0.01
-University of Virginia (Therapy),0.02
-Northwest Medical Physics Center,0.01
-Baylor Scott & White,0.01
-Texas Oncology- Dallas,0.01
-University of California at San Francisco,0.01
-BC Cancer- Abbotsford,0.01
-University of Rochester,0.01
-BC Cancer- Kelowna,0.01
+University of Texas Health Science Center at San Antonio,0.01
+University of California at San Francisco,0.02
+Emory University School of Medicine (3 years),0.05
+East Carolina University,0.02
+New York University Langone Medical Center,0.02
+City of Hope Comprehensive Cancer Center,0.01
+Karmanos Cancer Center,0.01
+University of Wisconsin (Imaging),0.02
+Atrium Health Wake Forest Baptist- Charlotte Region,0.01
+University of Minnesota Medical School,0.02
+Rhode Island Hospital,0.01
+AdventHealth Orlando,0.01
+University of Calgary,0.03
+Henry Ford Health Hospital (Imaging),0.01
+University of Toronto- Sunnybrook-Odette Cancer Centre,0.01
+Upstate Medical Physics,0.01
+Novant Health Cancer Institute- Wilmington,0.02
+University of Virginia (Therapy),0.01
+University of Washington (Therapy),0.02
+University of Nebraska Medical Center,0.01
+Mount Sinai Health System,0.02
+UPMC Hillman Cancer Center,0.01
+Northwell Health,0.02
+Northwest Medical Physics Center,0.02
+Atrium Health Wake Forest Baptist- Winston-Salem Region,0.01
+Loyola University Medical Center,0.01
+Mayo Clinic (MN) (Therapy),0.04
+Department of Radiation Oncology at Orlando Health Cancer Institute,0.02
+Duke University Medical Center (Therapy) (2 years),0.01
+Mary Bird Perkins Cancer Center,0.03
+Montefiore Medical Center,0.01
+University of Iowa,0.03
+Harvard Medical Physics Residency Program,0.01
+BC Cancer- Vancouver,0.01
 University of North Carolina at Chapel Hill,0.01
+Duke University Medical Center (Therapy) (4 years),0.01
+Indiana University,0.01
+Hackensack University Medical Center,0.02
+University of Colorado,0.01
+Cedars-Sinai Medical Center,0.01
+University of Alabama at Birmingham (Imaging),0.01
+Texas Oncology- Austin,0.01
+University of Rochester,0.01
+Yale-New Haven Hospital & Yale Medical School (Therapy),0.03
+Indiana University School of Medicine,0.01
+Cancer Centre of Southeastern Ontario,0.01
+University of California Davis- UC Davis Health,0.02
+University of Michigan,0.03
+The Ohio State University (Therapy),0.01
+University of Miami,0.01
+CARTI,0.01
+University of Mississippi,0.01
+Johns Hopkins University,0.02
 University Hospitals Case Western Reserve University,0.01
-Rutgers Cancer Institute,0.01
-University of Oklahoma Health Science Center,0.01
+Willis Knighton Cancer Center,0.01
+Mayo Clinic (MN) (Imaging),0.01

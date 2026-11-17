@@ -130,14 +130,20 @@ def load_programs(
         if positions == 0:
             continue
 
-        desirability = (
-            compute_desirability(
-                entry["prestige"],
-                entry[
-                    "research_activity"
-                ],
-            )
+        desirability = entry.get(
+            "historical_desirability"
         )
+
+        if desirability is None:
+
+            desirability = (
+                compute_desirability(
+                    entry["prestige"],
+                    entry[
+                        "research_activity"
+                    ],
+                )
+            )
 
         program = Program(
             id=program_id,

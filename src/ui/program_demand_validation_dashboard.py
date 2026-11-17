@@ -71,7 +71,7 @@ def render_program_demand_validation_dashboard():
     )
 
     st.subheader(
-        "2020 Application Distribution"
+        "Distribution of Applications Received By Programs in the 2020 Match"
     )
 
     st.bar_chart(
@@ -83,7 +83,7 @@ def render_program_demand_validation_dashboard():
     )
 
     st.subheader(
-        "Simulated Application Distribution"
+        "Distribution of Applications Received By Programs in the Simulation"
     )
 
     st.bar_chart(
