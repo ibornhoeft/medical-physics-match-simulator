@@ -83,6 +83,7 @@ def determine_positions(
     )
 
 def load_programs(
+    year=2027,
     match_only=False,
 ):
     """
@@ -107,21 +108,19 @@ def load_programs(
 
     for entry in data:
 
-        if program_id < 10:
-            print(
-                entry.get("program_name"),
-                entry.get("positions_2027"),
-            )
+        year_match_code = entry.get(
+            f"match_code_{year}"
+        )
 
         if match_only:
 
-            if not entry["match_program"]:
+            if year_match_code is None:
 
                 continue
 
         positions = determine_positions(
             entry,
-            2027,
+            year,
         )
 
         # Ignore programs that
@@ -151,11 +150,6 @@ def load_programs(
             positions=positions,
         )
 
-        #
-        # Preserve original information
-        # for future use.
-        #
-
         program.name = entry[
             "program_name"
         ]
@@ -164,13 +158,25 @@ def load_programs(
             "track"
         ]
 
-        program.match_program = entry[
-            "match_program"
-        ]
+        program.match_program = (
+            year_match_code is not None
+        )
 
-        program.match_code = entry[
-            "match_code"
-        ]
+        program.match_code = (
+            year_match_code
+        )
+
+        program.phd_required = entry.get(
+            f"phd_{year}",
+            False,
+        )
+
+        program.historical_group = (
+            entry.get(
+                "historical_group"
+            )
+        )
+
 
         for year in range(2020, 2028):
 
@@ -192,18 +198,18 @@ def load_programs(
 
             setattr(
                 program,
-                f"match_program_{year}",
+                f"match_code_{year}",
                 entry.get(
-                    f"match_program_{year}",
-                    False,
+                    f"match_code_{year}"
                 ),
             )
 
             setattr(
                 program,
-                f"match_code_{year}",
+                f"phd_{year}",
                 entry.get(
-                    f"match_code_{year}"
+                    f"phd_{year}",
+                    False,
                 ),
             )
 

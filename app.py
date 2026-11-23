@@ -41,6 +41,22 @@ from src.ui.program_demand_validation_dashboard import (
     render_program_demand_validation_dashboard
 )
 
+from src.ui.application_distribution_dashboard import (
+    render_application_distribution_dashboard,
+)
+
+from src.ui.historical_distribution_dashboard import (
+    render_historical_distribution_dashboard
+)
+
+from src.analysis.historical_distribution_analysis import (
+    build_historical_distribution_analysis,
+)
+
+from src.ui.distribution_fit_dashboard import (
+    render_distribution_fit_dashboard,
+)
+
 from src.data.program_repository import (
     get_program_names, 
 )
@@ -54,7 +70,7 @@ st.set_page_config(
 #     "Medical Physics Residency Match Simulator"
 # )
 
-tab1, tab2, tab3, tab4, tab5, tab6, tab7 = st.tabs(
+tab1, tab2, tab3, tab4, tab5, tab6, tab7, tab8, tab9, tab10 = st.tabs(
     [
         "Personalized Simulation",
         "Program Explorer",
@@ -62,7 +78,10 @@ tab1, tab2, tab3, tab4, tab5, tab6, tab7 = st.tabs(
         "My Ranking List",
         "Calibration Diagnostics",
         "Program Demand",
-        "2020 Validation"
+        "Historical Demand Validation",
+        "Application Distribution Analysis",
+        "Historical Application Distribution Analysis",
+        "Distribution Fit Analysis"
     ]
 )
 
@@ -203,6 +222,17 @@ with tab1:
         step=10,
     )
 
+    application_distribution = (
+        st.sidebar.selectbox(
+            "Application Distribution",
+            options=[
+                "normal",
+                "negative_binomial",
+            ],
+            index=1,
+        )
+    )
+
     calibration_mode = (
         st.sidebar.checkbox(
             "Calibration Mode",
@@ -272,6 +302,10 @@ with tab1:
 
         config.preference_noise_max = (
             preference_noise_max
+        )
+
+        config.application_distribution = (
+            application_distribution
         )
 
         config.trials = trials
@@ -629,3 +663,24 @@ with tab6:
 with tab7:
     
     render_program_demand_validation_dashboard()
+
+#
+# Tab 8
+#
+
+with tab8:
+    render_application_distribution_dashboard()
+
+#
+# Tab 9
+#
+
+with tab9:
+    render_historical_distribution_dashboard()
+
+#
+# Tab 10
+#
+
+with tab10:
+    render_distribution_fit_dashboard()

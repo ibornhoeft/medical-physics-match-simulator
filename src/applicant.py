@@ -6,6 +6,7 @@ class Applicant:
     id: int
     strength: float
     preference_noise_std: float = 0.0
+    has_phd: bool = False
 
     applied_programs: list[int] = field(
         default_factory=list

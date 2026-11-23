@@ -156,6 +156,25 @@ def clean_integer(value):
     except (ValueError, TypeError):
         return None
 
+def clean_boolean_yn(value):
+    """
+    Convert spreadsheet Y/N values
+    into booleans.
+    """
+
+    if value is None:
+        return False
+
+    if pd.isna(value):
+        return False
+
+    return (
+        str(value)
+        .strip()
+        .upper()
+        == "Y"
+    )
+
 def clean_match_year(value):
 
     if pd.isna(value):
@@ -223,12 +242,18 @@ def compute_historical_metrics(
             )
         )
 
+
+
         if (
             applications is None
             or applicants is None
             or positions is None
             or match_code is None
         ):
+            continue
+
+        # Exclude placeholder/withdrawn years (e.g., 1 application or 0 positions)
+        if applications <= 5 or positions <= 0:
             continue
 
         ratios.append(
@@ -323,11 +348,11 @@ def main():
             )
         )
 
-        match_info = clean_match_year(
-            row.get(
-                "Match?"
-            )
-        )
+        # match_info = clean_match_year(
+        #     row.get(
+        #         "Match?"
+        #     )
+        # )
 
         historical_data = {}
 
@@ -349,23 +374,25 @@ def main():
                 )
             )
 
-            match_info = clean_match_year(
+            year_match_info = clean_match_year(
                 row.get(
                     f"Match {year}"
                 )
             )
 
             historical_data[
-                f"match_program_{year}"
-            ] = match_info[
-                "match_program"
+                f"match_code_{year}"
+            ] = year_match_info[
+                "match_code"
             ]
 
             historical_data[
-                f"match_code_{year}"
-            ] = match_info[
-                "match_code"
-            ]
+                f"phd_{year}"
+            ] = clean_boolean_yn(
+                row.get(
+                    f"PhD {year}"
+                )
+            )
 
         historical_metrics = (
             compute_historical_metrics(
@@ -450,7 +477,7 @@ def main():
 
             **historical_data,
 
-            **match_info,
+            # **match_info,
 
             **positions,
         }

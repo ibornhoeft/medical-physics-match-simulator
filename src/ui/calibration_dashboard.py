@@ -457,12 +457,25 @@ def render_calibration_dashboard():
         ],
     )
 
-    st.bar_chart(
-        applications_submitted_df[
-            "Applications"
-        ].value_counts()
+    counts = (
+        applications_submitted_df["Applications"]
+        .value_counts()
         .sort_index()
     )
+
+    full_range = pd.RangeIndex(
+        start=0,
+        stop=int(
+            counts.index.max()
+        ) + 1,
+    )
+
+    counts = counts.reindex(
+        full_range,
+        fill_value=0,
+    )
+
+    st.bar_chart(counts)
 
     # st.subheader(
     #     "Applications Received Per Program"
@@ -548,12 +561,25 @@ def render_calibration_dashboard():
         ],
     )
 
-    st.bar_chart(
-        interviews_df[
-            "Interviews"
-        ].value_counts()
+    counts = (
+        interviews_df["Interviews"]
+        .value_counts()
         .sort_index()
     )
+
+    full_range = pd.RangeIndex(
+        start=0,
+        stop=int(
+            counts.index.max()
+        ) + 1,
+    )
+
+    counts = counts.reindex(
+        full_range,
+        fill_value=0,
+    )
+
+    st.bar_chart(counts)
 
     st.subheader(
         "Ranked Program Distribution"
@@ -568,12 +594,25 @@ def render_calibration_dashboard():
         ],
     )
 
-    st.bar_chart(
-        rankings_df[
-            "Ranked Programs"
-        ].value_counts()
+    counts = (
+        rankings_df["Ranked Programs"]
+        .value_counts()
         .sort_index()
     )
+
+    full_range = pd.RangeIndex(
+        start=0,
+        stop=int(
+            counts.index.max()
+        ) + 1,
+    )
+
+    counts = counts.reindex(
+        full_range,
+        fill_value=0,
+    )
+
+    st.bar_chart(counts)
 
     st.subheader(
         "Raw Metrics"

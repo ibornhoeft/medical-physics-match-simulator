@@ -29,7 +29,6 @@
         "Cedars-Sinai Medical Center",
         "University of Washington (Therapy)",
         "Keck School of Medicine of USC",
-        "University of Toronto- Sunnybrook-Odette Cancer Centre",
         "Medical College of Wisconsin (Therapy)",
         "Mayo Clinic Arizona (Therapy)",
         "University of Minnesota Medical School",
@@ -50,14 +49,9 @@
         "University of Alabama at Birmingham (Therapy)",
         "University of Iowa",
         "SUNY Upstate Medical University",
-        "University of Calgary",
         "Henry Ford Health System (Therapy)",
         "University of Oklahoma (Therapy)",
         "INOVA Health System",
-        "CancerCare Manitoba",
-        "Baylor Scott & White",
-        "The Ottawa Hospital Cancer Center",
-        "Karmanos Cancer Center",
         "Juravinski Cancer Center",
         "University of Texas M.D. Anderson (Imaging)",
         "Boston Children's Hospital and Harvard Medical School",
@@ -78,10 +72,6 @@
         "University of Arkansas",
         "Houston Methodist Hospital",
         "University of Louisville School of Medicine",
-        "Indiana University School of Medicine",
-        "One Physics - West Ohio",
-        "One Physics - Missouri/Illinois",
-        "One Physics - North Dakota",
-        "Upstate Medical Physics"
+        "Indiana University School of Medicine"
     ]
 }

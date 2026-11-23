@@ -122,25 +122,49 @@ def render_program_demand_validation_dashboard():
         "Distribution of Applications Received By Programs in the 2020 Match"
     )
 
-    st.bar_chart(
-        validation_df[
-            "2020 Applications"
-        ]
+    counts = (
+        validation_df["2020 Applications"]
         .value_counts()
         .sort_index()
     )
+
+    full_range = pd.RangeIndex(
+        start=0,
+        stop=int(
+            counts.index.max()
+        ) + 1,
+    )
+
+    counts = counts.reindex(
+        full_range,
+        fill_value=0,
+    )
+
+    st.bar_chart(counts)
 
     st.subheader(
         "Distribution of Applications Received By Programs in the Simulation"
     )
 
-    st.bar_chart(
-        validation_df[
-            "Simulated Applications"
-        ]
+    counts = (
+        validation_df["Simulated Applications"]
         .value_counts()
         .sort_index()
     )
+
+    full_range = pd.RangeIndex(
+        start=0,
+        stop=int(
+            counts.index.max()
+        ) + 1,
+    )
+
+    counts = counts.reindex(
+        full_range,
+        fill_value=0,
+    )
+
+    st.bar_chart(counts)
 
     st.subheader(
         "Full Comparison Table"
@@ -149,6 +173,22 @@ def render_program_demand_validation_dashboard():
     st.dataframe(
         validation_df.sort_values(
             "2020 Applications",
+            ascending=False,
+        ),
+        width="stretch",
+    )
+
+    st.subheader(
+        "Historical Group Validation"
+    )
+
+    group_df = calibration[
+        "group_validation_df"
+    ]
+
+    st.dataframe(
+        group_df.sort_values(
+            "Absolute Error",
             ascending=False,
         ),
         width="stretch",

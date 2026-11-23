@@ -10,21 +10,22 @@ import pandas as pd
 
 def build_program_demand_validation(
     programs,
+    year=2026,
 ):
     records = []
 
     for program in programs.values():
 
-        apps_2020 = getattr(
+        apps_hist = getattr(
             program,
-            "applications_received_2020",
+            f"applications_received_{year}",
             None,
         )
 
-        match_program_2020 = getattr(
+        match_code_hist = getattr(
             program,
-            "match_program_2020",
-            False,
+            f"match_code_{year}",
+            None,
         )
 
         simulated_apps = len(
@@ -46,11 +47,11 @@ def build_program_demand_validation(
                 "Simulated Applications":
                     simulated_apps,
 
-                "2020 Applications":
-                    apps_2020,
+                "Historical Applications":
+                    apps_hist,
 
-                "Participated 2020":
-                    match_program_2020,
+                "Participated":
+                    match_code_hist is not None,
 
                 "Historical Desirability":
                     getattr(
@@ -72,65 +73,47 @@ def build_program_demand_validation(
                         "historical_reliability",
                         "Missing",
                     ),
+
+                "Historical Group":
+                    getattr(
+                        program,
+                        "historical_group",
+                        None,
+                    ),
             }
         )
 
-    print()
-    print(
-        "Programs received by validation:",
-        len(programs)
-    )
-    print(
-        "Records generated:",
-        len(records)
-    )
-    print()
-
     df = pd.DataFrame(records)
 
-    print(
-        "DataFrame columns:",
-        list(df.columns)
-    )
-
+    # Only compare programs that participated in the Match AND have valid data (> 5 apps)
     validation_df = df[
-        df[
-            "Participated 2020"
-        ]
-        == True
+        (df["Participated"] == True)
+        & (df["Historical Applications"].notna())
+        & (df["Historical Applications"] > 5)
     ].copy()
 
-    validation_df[
-        "Simulated Applicant Ratio"
-    ] = (
-        validation_df[
-            "Simulated Applications"
-        ]
-        / validation_df[
-            "Simulated Applications"
-        ].sum()
+    # Scale-invariant market shares (automatically comparable across years regardless of total applicants)
+    sim_total = validation_df["Simulated Applications"].sum()
+    hist_total = validation_df["Historical Applications"].sum()
+
+    validation_df["Simulated Applicant Ratio"] = (
+        validation_df["Simulated Applications"] / sim_total
+        if sim_total > 0 else 0.0
     )
 
-    validation_df[
-        "Historical Applicant Ratio"
-    ] = (
-        validation_df[
-            "2020 Applications"
-        ]
-        / validation_df[
-            "2020 Applications"
-        ].sum()
+    validation_df["Historical Applicant Ratio"] = (
+        validation_df["Historical Applications"] / hist_total
+        if hist_total > 0 else 0.0
     )
 
-    validation_df[
-        "Absolute Error"
-    ] = (
-        validation_df[
-            "Simulated Applicant Ratio"
-        ]
-        - validation_df[
-            "Historical Applicant Ratio"
-        ]
+    # Also compute expected applications scaled to historical volume for intuitive comparison
+    validation_df["Scaled Simulated Applications"] = (
+        validation_df["Simulated Applicant Ratio"] * hist_total
+    )
+
+    validation_df["Absolute Error"] = (
+        validation_df["Simulated Applicant Ratio"]
+        - validation_df["Historical Applicant Ratio"]
     ).abs()
 
     # temporary
@@ -146,7 +129,7 @@ def build_program_demand_validation(
 
     # validation_df = df[
     #     df[
-    #         "Participated 2020"
+    #         "Participated"
     #     ]
     #     == True
     # ].copy()
@@ -173,13 +156,13 @@ def build_program_demand_validation(
 
     validation_df = validation_df.dropna(
         subset=[
-            "2020 Applications"
+            "Historical Applications"
         ]
     )
 
     validation_df = validation_df.drop(
         columns=[
-            "Participated 2020"
+            "Participated"
         ]
     )
 
@@ -216,6 +199,74 @@ def build_program_demand_validation(
         index=False,
     )
 
+    group_records = []
+
+    grouped = (
+        validation_df
+        .groupby(
+            "Historical Group"
+        )
+    )
+
+    for (
+        group_name,
+        group_df,
+    ) in grouped:
+
+        if (
+            group_name is None
+            or pd.isna(
+                group_name
+            )
+        ):
+            continue
+
+        simulated_apps = (
+            group_df[
+                "Simulated Applications"
+            ]
+            .sum()
+        )
+
+        historical_apps = (
+            group_df[
+                "Historical Applications"
+            ]
+            .max()
+        )
+
+        error = abs(
+            simulated_apps
+            - historical_apps
+        )
+
+        group_records.append(
+            {
+                "Historical Group":
+                    group_name,
+
+                "Simulated Applications":
+                    simulated_apps,
+
+                "Historical Applications":
+                    historical_apps,
+
+                "Absolute Error":
+                    error,
+            }
+        )
+
+    group_validation_df = (
+        pd.DataFrame(
+            group_records
+        )
+    )
+
+    group_validation_df.to_csv(
+        "data/outputs/group_validation.csv",
+        index=False,
+    )
+
     return {
         "program_demand_df":
             df,
@@ -228,4 +279,7 @@ def build_program_demand_validation(
 
         "overall_error":
             overall_error,
+
+        "group_validation_df":
+            group_validation_df,
     }

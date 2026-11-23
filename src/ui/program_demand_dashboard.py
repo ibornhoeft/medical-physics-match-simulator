@@ -64,31 +64,46 @@ def render_program_demand_dashboard():
         "Applications Per Program"
     )
 
-    histogram_data = (
-        program_df[
-            "Applications"
-        ]
+    counts = (
+        program_df["Applications"]
         .value_counts()
         .sort_index()
     )
 
-    st.bar_chart(
-        histogram_data
+    full_range = pd.RangeIndex(
+        start=0,
+        stop=int(
+            counts.index.max()
+        ) + 1,
     )
+
+    counts = counts.reindex(
+        full_range,
+        fill_value=0,
+    )
+
+    st.bar_chart(counts)
 
     st.subheader(
         "Applications Per Position"
     )
 
-    histogram_data = (
-        program_df[
-            "Applications Per Position"
-        ]
-        .round()
+    counts = (
+        program_df["Applications Per Position"]
         .value_counts()
         .sort_index()
     )
 
-    st.bar_chart(
-        histogram_data
+    full_range = pd.RangeIndex(
+        start=0,
+        stop=int(
+            counts.index.max()
+        ) + 1,
     )
+
+    counts = counts.reindex(
+        full_range,
+        fill_value=0,
+    )
+
+    st.bar_chart(counts)

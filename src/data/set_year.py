@@ -17,6 +17,10 @@ def get_year_values(
         year = 2027
     """
 
+    match_code = entry.get(
+        f"match_code_{year}"
+    )
+
     return {
         "positions":
             entry.get(
@@ -24,15 +28,10 @@ def get_year_values(
             ),
 
         "match_program":
-            entry.get(
-                f"match_program_{year}",
-                False,
-            ),
+            match_code is not None,
 
         "match_code":
-            entry.get(
-                f"match_code_{year}"
-            ),
+            match_code,
 
         "applications_received":
             entry.get(

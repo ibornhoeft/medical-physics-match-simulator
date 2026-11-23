@@ -3,6 +3,7 @@ Primary simulation driver.
 """
 
 import random, time, math
+import numpy as np
 
 from src.applicant import Applicant
 from src.program import Program
@@ -186,6 +187,12 @@ def applicant_program_preferences(
 
     for program in programs.values():
 
+        if (
+            getattr(program, "phd_required", False)
+            and not applicant.has_phd
+        ):
+            continue
+
         score = (
             program.desirability
             + random.gauss(
@@ -242,11 +249,62 @@ def submit_applications(
             - sigma**2 / 2
         )
 
-        number_to_apply = round(
-            random.lognormvariate(
-                mu,
-                sigma,
+        # number_to_apply = round(
+        #     random.lognormvariate(
+        #         mu,
+        #         sigma,
+        #     )
+        # )
+
+        if (
+            config.application_distribution
+            == "normal"
+        ):
+
+            number_to_apply = round(
+                random.gauss(
+                    config.avg_applications_per_applicant,
+                    config.application_count_std,
+                )
             )
+
+        elif (
+            config.application_distribution
+            == "negative_binomial"
+        ):
+
+            mean_val = (
+                config.avg_applications_per_applicant
+            )
+
+            dispersion = (
+                config.application_dispersion
+            )
+
+            p = (
+                dispersion
+                / (dispersion + mean_val)
+            )
+
+            number_to_apply = np.random.negative_binomial(
+                dispersion,
+                p,
+            )
+
+        else:
+
+            raise ValueError(
+                "Unknown application distribution."
+            )
+
+        number_to_apply = max(
+            1,
+            number_to_apply,
+        )
+
+        number_to_apply = min(
+            len(programs),
+            number_to_apply,
         )
 
         number_to_apply = max(
@@ -307,6 +365,7 @@ def create_applicants(
         preference_noise_std=(
             0.30
         ),
+        has_phd=True,
     )
 
     for applicant_id in range(
@@ -317,10 +376,13 @@ def create_applicants(
         applicants[applicant_id] = Applicant(
             id=applicant_id,
             strength=generate_strength(),
-
             preference_noise_std=random.uniform(
                 config.preference_noise_min,
                 config.preference_noise_max,
+            ),
+            has_phd=(
+                random.random()
+                < config.phd_applicant_rate
             ),
         )
 
@@ -401,7 +463,8 @@ def run_single_simulation(
     # )
 
     programs = load_programs(
-        match_only=config.match_only
+        year=config.year,
+        match_only=config.match_only,
     )
 
     timings["generate_programs"] = (
@@ -413,8 +476,6 @@ def run_single_simulation(
     applicants = create_applicants(
         config
     )
-
-    preferences = None
 
     if personalized:
 
@@ -554,6 +615,7 @@ def run_single_simulation(
         compute_calibration_metrics(
             applicants,
             programs,
+            year=config.year,
         )
     )
 
