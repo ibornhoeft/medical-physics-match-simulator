@@ -242,8 +242,6 @@ def compute_historical_metrics(
             )
         )
 
-
-
         if (
             applications is None
             or applicants is None
@@ -332,14 +330,6 @@ def main():
 
         track = row.get(
             "Track"
-        )
-
-        prestige = row.get(
-            "Prestige (1-5)"
-        )
-
-        research = row.get(
-            "Research Activity (1-5)"
         )
 
         positions = parse_positions(
@@ -458,17 +448,7 @@ def main():
                 else str(track).strip()
             ),
 
-            "prestige": (
-                None
-                if pd.isna(prestige)
-                else int(prestige)
-            ),
-
-            "research_activity": (
-                None
-                if pd.isna(research)
-                else int(research)
-            ),
+            "historical_desirability_std": None,
 
             "historical_group":
                 historical_group,
@@ -524,6 +504,19 @@ def main():
                 / max_ratio
             )
 
+    ratio_mean = program.get("historical_applicant_ratio_mean")
+    ratio_std = program.get("historical_applicant_ratio_std")
+
+    if ratio_mean is not None and max_ratio > 0:
+        program["historical_desirability"] = ratio_mean / max_ratio
+    else:
+        program["historical_desirability"] = None
+
+    if ratio_std is not None and ratio_std > 0 and max_ratio > 0:
+        program["historical_desirability_std"] = ratio_std / max_ratio
+    else:
+        program["historical_desirability_std"] = None
+
     groups = {}
 
     for program in programs:
@@ -549,43 +542,45 @@ def main():
 
         group_score = max(
             (
-                p.get(
-                    "historical_desirability"
-                )
+                p.get("historical_desirability")
                 or 0
             )
             for p in members
         )
 
-        total_positions = sum(
+        group_std = max(
             (
-                p.get(
-                    "positions_2027"
-                )
+                p.get("historical_desirability_std")
                 or 0
             )
             for p in members
         )
 
-        if total_positions <= 0:
+        active_members = [
+            p for p in members
+            if (p.get("positions_2027") or 0) > 0
+        ]
+
+        if not active_members:
             continue
 
+        site_scale = 1.0 / (len(active_members) ** 0.35)
+
         for program in members:
+            positions = program.get("positions_2027") or 0
 
-            positions = (
-                program.get(
-                    "positions_2027"
+            if positions > 0:
+                program["historical_desirability"] = (
+                    group_score * site_scale
                 )
-                or 0
-            )
-
-            program[
-                "historical_desirability"
-            ] = (
-                group_score
-                * positions
-                / total_positions
-            )
+                program["historical_desirability_std"] = (
+                    group_std * site_scale
+                    if group_std > 0
+                    else None
+                )
+            else:
+                program["historical_desirability"] = 0.0
+                program["historical_desirability_std"] = None
 
     output_path = Path(
         OUTPUT_FILE

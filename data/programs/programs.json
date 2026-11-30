@@ -2,8 +2,7 @@
     {
         "program_name": "University of Texas Southwestern Medical Center (Therapy)",
         "track": "Therapy",
-        "prestige": 5,
-        "research_activity": 5,
+        "historical_desirability_std": null,
         "historical_group": null,
         "historical_applicant_ratio_mean": null,
         "historical_applicant_ratio_std": null,
@@ -48,8 +47,7 @@
     {
         "program_name": "Virginia Commonwealth University",
         "track": "Therapy",
-        "prestige": 3,
-        "research_activity": 2,
+        "historical_desirability_std": null,
         "historical_group": null,
         "historical_applicant_ratio_mean": null,
         "historical_applicant_ratio_std": null,
@@ -94,8 +92,7 @@
     {
         "program_name": "University of Texas M.D. Anderson Cancer Center",
         "track": "Therapy",
-        "prestige": 5,
-        "research_activity": 5,
+        "historical_desirability_std": null,
         "historical_group": null,
         "historical_applicant_ratio_mean": null,
         "historical_applicant_ratio_std": null,
@@ -140,8 +137,7 @@
     {
         "program_name": "Washington University School of Medicine",
         "track": "Therapy",
-        "prestige": 5,
-        "research_activity": 5,
+        "historical_desirability_std": null,
         "historical_group": null,
         "historical_applicant_ratio_mean": null,
         "historical_applicant_ratio_std": null,
@@ -186,8 +182,7 @@
     {
         "program_name": "Vanderbilt University Medical Center",
         "track": "Therapy",
-        "prestige": 5,
-        "research_activity": 5,
+        "historical_desirability_std": null,
         "historical_group": null,
         "historical_applicant_ratio_mean": null,
         "historical_applicant_ratio_std": null,
@@ -232,8 +227,7 @@
     {
         "program_name": "MedStar Georgetown University Hospital",
         "track": "Therapy",
-        "prestige": 4,
-        "research_activity": 4,
+        "historical_desirability_std": null,
         "historical_group": null,
         "historical_applicant_ratio_mean": null,
         "historical_applicant_ratio_std": null,
@@ -278,8 +272,7 @@
     {
         "program_name": "University of California Irvine Medical Center",
         "track": "Therapy",
-        "prestige": 4,
-        "research_activity": 4,
+        "historical_desirability_std": null,
         "historical_group": null,
         "historical_applicant_ratio_mean": null,
         "historical_applicant_ratio_std": null,
@@ -324,8 +317,7 @@
     {
         "program_name": "University of Washington (Imaging)",
         "track": "Imaging",
-        "prestige": 4,
-        "research_activity": 4,
+        "historical_desirability_std": null,
         "historical_group": null,
         "historical_applicant_ratio_mean": null,
         "historical_applicant_ratio_std": null,
@@ -370,8 +362,7 @@
     {
         "program_name": "University Hospitals Cleveland Medical Center",
         "track": "Imaging",
-        "prestige": 3,
-        "research_activity": 4,
+        "historical_desirability_std": null,
         "historical_group": null,
         "historical_applicant_ratio_mean": 0.11367358557879112,
         "historical_applicant_ratio_std": 0.024098901614006164,
@@ -416,8 +407,7 @@
     {
         "program_name": "Harvard Medical Physics Residency Program",
         "track": "Therapy",
-        "prestige": 5,
-        "research_activity": 5,
+        "historical_desirability_std": null,
         "historical_group": null,
         "historical_applicant_ratio_mean": 0.2676420925747711,
         "historical_applicant_ratio_std": 0.019023238828506372,
@@ -462,8 +452,7 @@
     {
         "program_name": "University of California at San Francisco",
         "track": "Therapy",
-        "prestige": 5,
-        "research_activity": 5,
+        "historical_desirability_std": null,
         "historical_group": null,
         "historical_applicant_ratio_mean": 0.37615147088070067,
         "historical_applicant_ratio_std": 0.09134230049014898,
@@ -508,8 +497,7 @@
     {
         "program_name": "University of California San Diego",
         "track": "Therapy",
-        "prestige": 5,
-        "research_activity": 5,
+        "historical_desirability_std": null,
         "historical_group": null,
         "historical_applicant_ratio_mean": 0.2521689608756927,
         "historical_applicant_ratio_std": 0.0263898197869308,
@@ -554,8 +542,7 @@
     {
         "program_name": "Stanford University",
         "track": "Therapy",
-        "prestige": 5,
-        "research_activity": 5,
+        "historical_desirability_std": null,
         "historical_group": null,
         "historical_applicant_ratio_mean": 0.27731034630375456,
         "historical_applicant_ratio_std": 0.032952351310708325,
@@ -600,8 +587,7 @@
     {
         "program_name": "St Luke's University Health Network",
         "track": "Therapy",
-        "prestige": 2,
-        "research_activity": 2,
+        "historical_desirability_std": null,
         "historical_group": null,
         "historical_applicant_ratio_mean": null,
         "historical_applicant_ratio_std": null,
@@ -646,8 +632,7 @@
     {
         "program_name": "University of Rochester",
         "track": "Therapy",
-        "prestige": 4,
-        "research_activity": 4,
+        "historical_desirability_std": null,
         "historical_group": null,
         "historical_applicant_ratio_mean": 0.4005459017026099,
         "historical_applicant_ratio_std": 0.0757489533004486,
@@ -692,8 +677,7 @@
     {
         "program_name": "East Carolina University",
         "track": "Therapy",
-        "prestige": 2,
-        "research_activity": 2,
+        "historical_desirability_std": null,
         "historical_group": null,
         "historical_applicant_ratio_mean": 0.2592199411997909,
         "historical_applicant_ratio_std": 0.05443337804121994,
@@ -738,8 +722,7 @@
     {
         "program_name": "Oregon Health and Science University (Therapy)",
         "track": "Therapy",
-        "prestige": 4,
-        "research_activity": 4,
+        "historical_desirability_std": null,
         "historical_group": null,
         "historical_applicant_ratio_mean": 0.37512117901863706,
         "historical_applicant_ratio_std": 0.06777162198222894,
@@ -784,8 +767,7 @@
     {
         "program_name": "University of Wisconsin (Therapy)",
         "track": "Therapy",
-        "prestige": 5,
-        "research_activity": 5,
+        "historical_desirability_std": null,
         "historical_group": null,
         "historical_applicant_ratio_mean": 0.43967391210644474,
         "historical_applicant_ratio_std": 0.049803802256738666,
@@ -830,8 +812,7 @@
     {
         "program_name": "Geisinger Health System",
         "track": "Therapy",
-        "prestige": 2,
-        "research_activity": 2,
+        "historical_desirability_std": null,
         "historical_group": null,
         "historical_applicant_ratio_mean": 0.34517129244699246,
         "historical_applicant_ratio_std": 0.05716261720023084,
@@ -876,8 +857,7 @@
     {
         "program_name": "University of California Davis- Sutter Health",
         "track": "Therapy",
-        "prestige": 4,
-        "research_activity": 4,
+        "historical_desirability_std": null,
         "historical_group": null,
         "historical_applicant_ratio_mean": 0.2674742924503478,
         "historical_applicant_ratio_std": 0.032817252739156505,
@@ -922,8 +902,7 @@
     {
         "program_name": "University of California Davis- UC Davis Health",
         "track": "Therapy",
-        "prestige": 4,
-        "research_activity": 4,
+        "historical_desirability_std": null,
         "historical_group": null,
         "historical_applicant_ratio_mean": 0.3166422032591839,
         "historical_applicant_ratio_std": 0.06965952928234759,
@@ -968,8 +947,7 @@
     {
         "program_name": "Duke University Medical Center (Therapy) (4 years)",
         "track": "Therapy",
-        "prestige": 5,
-        "research_activity": 5,
+        "historical_desirability_std": null,
         "historical_group": "duke_therapy",
         "historical_applicant_ratio_mean": null,
         "historical_applicant_ratio_std": null,
@@ -1009,13 +987,12 @@
         "phd_2027": true,
         "positions_this_year": null,
         "positions_raw": null,
-        "historical_desirability": 0.30816635773871914
+        "historical_desirability": 0.7253472713656809
     },
     {
         "program_name": "Oregon Health and Science University (Imaging)",
         "track": "Imaging",
-        "prestige": 4,
-        "research_activity": 4,
+        "historical_desirability_std": null,
         "historical_group": null,
         "historical_applicant_ratio_mean": 0.0986947347895879,
         "historical_applicant_ratio_std": 0.015149202453077078,
@@ -1060,8 +1037,7 @@
     {
         "program_name": "Houston Methodist Hospital",
         "track": "Therapy",
-        "prestige": 3,
-        "research_activity": 4,
+        "historical_desirability_std": null,
         "historical_group": null,
         "historical_applicant_ratio_mean": 0.34431800571226684,
         "historical_applicant_ratio_std": 0.07749595099377127,
@@ -1106,8 +1082,7 @@
     {
         "program_name": "Duke University Medical Center (Therapy) (2 years)",
         "track": "Therapy",
-        "prestige": 5,
-        "research_activity": 4,
+        "historical_desirability_std": null,
         "historical_group": "duke_therapy",
         "historical_applicant_ratio_mean": 0.5017054202261901,
         "historical_applicant_ratio_std": 0.09754517689706962,
@@ -1147,13 +1122,12 @@
         "phd_2027": false,
         "positions_this_year": null,
         "positions_raw": null,
-        "historical_desirability": 0.6163327154774383
+        "historical_desirability": 0.7253472713656809
     },
     {
         "program_name": "University of Iowa",
         "track": "Therapy",
-        "prestige": 4,
-        "research_activity": 4,
+        "historical_desirability_std": null,
         "historical_group": null,
         "historical_applicant_ratio_mean": 0.319986781850729,
         "historical_applicant_ratio_std": 0.05787519102804251,
@@ -1198,8 +1172,7 @@
     {
         "program_name": "Northwell Health",
         "track": "Therapy",
-        "prestige": 4,
-        "research_activity": 4,
+        "historical_desirability_std": null,
         "historical_group": null,
         "historical_applicant_ratio_mean": 0.283593554947283,
         "historical_applicant_ratio_std": 0.035567690674323284,
@@ -1244,8 +1217,7 @@
     {
         "program_name": "University of Louisville School of Medicine",
         "track": "Therapy",
-        "prestige": 3,
-        "research_activity": 3,
+        "historical_desirability_std": null,
         "historical_group": null,
         "historical_applicant_ratio_mean": 0.25809315342922556,
         "historical_applicant_ratio_std": 0.0385702332747554,
@@ -1290,8 +1262,7 @@
     {
         "program_name": "University of Pennsylvania (Therapy) 2 years",
         "track": "Therapy",
-        "prestige": 5,
-        "research_activity": 5,
+        "historical_desirability_std": null,
         "historical_group": "penn_therapy",
         "historical_applicant_ratio_mean": 0.5171627373501225,
         "historical_applicant_ratio_std": 0.06945933029986891,
@@ -1331,13 +1302,12 @@
         "phd_2027": false,
         "positions_this_year": null,
         "positions_raw": null,
-        "historical_desirability": 0.7623859772797577
+        "historical_desirability": 0.7476948927914642
     },
     {
         "program_name": "Colorado Associates in Medical Physics (CAMP) (Imaging)",
         "track": "Imaging",
-        "prestige": 2,
-        "research_activity": 2,
+        "historical_desirability_std": null,
         "historical_group": null,
         "historical_applicant_ratio_mean": null,
         "historical_applicant_ratio_std": null,
@@ -1382,8 +1352,7 @@
     {
         "program_name": "Colorado Associates in Medical Physics (CAMP) (Therapy)",
         "track": "Therapy",
-        "prestige": 2,
-        "research_activity": 2,
+        "historical_desirability_std": null,
         "historical_group": null,
         "historical_applicant_ratio_mean": 0.239067055393586,
         "historical_applicant_ratio_std": 0,
@@ -1428,8 +1397,7 @@
     {
         "program_name": "Loma Linda University Medical Center",
         "track": "Therapy",
-        "prestige": 4,
-        "research_activity": 4,
+        "historical_desirability_std": null,
         "historical_group": null,
         "historical_applicant_ratio_mean": 0.23868534520564286,
         "historical_applicant_ratio_std": 0.023453581772016886,
@@ -1474,8 +1442,7 @@
     {
         "program_name": "University of Cincinnati",
         "track": "Therapy",
-        "prestige": 4,
-        "research_activity": 4,
+        "historical_desirability_std": null,
         "historical_group": null,
         "historical_applicant_ratio_mean": null,
         "historical_applicant_ratio_std": null,
@@ -1520,8 +1487,7 @@
     {
         "program_name": "University of Virginia (Imaging)",
         "track": "Imaging",
-        "prestige": 4,
-        "research_activity": 3,
+        "historical_desirability_std": null,
         "historical_group": null,
         "historical_applicant_ratio_mean": null,
         "historical_applicant_ratio_std": null,
@@ -1566,8 +1532,7 @@
     {
         "program_name": "Baptist Health Wertheim Cancer Institute",
         "track": "Therapy",
-        "prestige": 2,
-        "research_activity": 2,
+        "historical_desirability_std": null,
         "historical_group": null,
         "historical_applicant_ratio_mean": null,
         "historical_applicant_ratio_std": null,
@@ -1612,8 +1577,7 @@
     {
         "program_name": "Banner MD Anderson Cancer Center",
         "track": "Therapy",
-        "prestige": 3,
-        "research_activity": 3,
+        "historical_desirability_std": null,
         "historical_group": null,
         "historical_applicant_ratio_mean": 0.3200998628680354,
         "historical_applicant_ratio_std": 0.04819878044405498,
@@ -1658,8 +1622,7 @@
     {
         "program_name": "University of Maryland",
         "track": "Therapy",
-        "prestige": 4,
-        "research_activity": 3,
+        "historical_desirability_std": null,
         "historical_group": null,
         "historical_applicant_ratio_mean": 0.2694202258521885,
         "historical_applicant_ratio_std": 0.022153991538968257,
@@ -1704,8 +1667,7 @@
     {
         "program_name": "University of Miami",
         "track": "Therapy",
-        "prestige": 4,
-        "research_activity": 4,
+        "historical_desirability_std": null,
         "historical_group": null,
         "historical_applicant_ratio_mean": 0.15583728101177965,
         "historical_applicant_ratio_std": 0.03019365813029887,
@@ -1750,8 +1712,7 @@
     {
         "program_name": "University of Mississippi",
         "track": "Therapy",
-        "prestige": 2,
-        "research_activity": 2,
+        "historical_desirability_std": null,
         "historical_group": "mary_bird",
         "historical_applicant_ratio_mean": null,
         "historical_applicant_ratio_std": null,
@@ -1791,13 +1752,12 @@
         "phd_2027": false,
         "positions_this_year": null,
         "positions_raw": null,
-        "historical_desirability": 0.15803132655095992
+        "historical_desirability": 0.4303390312389724
     },
     {
         "program_name": "Willis Knighton Cancer Center",
         "track": "Therapy",
-        "prestige": 2,
-        "research_activity": 2,
+        "historical_desirability_std": null,
         "historical_group": "mary_bird",
         "historical_applicant_ratio_mean": null,
         "historical_applicant_ratio_std": null,
@@ -1837,13 +1797,12 @@
         "phd_2027": false,
         "positions_this_year": null,
         "positions_raw": null,
-        "historical_desirability": 0.15803132655095992
+        "historical_desirability": 0.4303390312389724
     },
     {
         "program_name": "Thomas Jefferson University Hospital- Jefferson Lehigh",
         "track": "Therapy",
-        "prestige": 3,
-        "research_activity": 4,
+        "historical_desirability_std": null,
         "historical_group": "thomas_jefferson",
         "historical_applicant_ratio_mean": null,
         "historical_applicant_ratio_std": null,
@@ -1883,13 +1842,12 @@
         "phd_2027": false,
         "positions_this_year": null,
         "positions_raw": null,
-        "historical_desirability": 0.2371930400870807
+        "historical_desirability": 0.6459062599514769
     },
     {
         "program_name": "Thomas Jefferson University Hospital- Christiana Affiliate Residency",
         "track": "Therapy",
-        "prestige": 3,
-        "research_activity": 4,
+        "historical_desirability_std": null,
         "historical_group": "thomas_jefferson",
         "historical_applicant_ratio_mean": null,
         "historical_applicant_ratio_std": null,
@@ -1929,13 +1887,12 @@
         "phd_2027": false,
         "positions_this_year": null,
         "positions_raw": null,
-        "historical_desirability": 0.2371930400870807
+        "historical_desirability": 0.6459062599514769
     },
     {
         "program_name": "Thomas Jefferson University Hospital- Jefferson City",
         "track": "Therapy",
-        "prestige": 3,
-        "research_activity": 4,
+        "historical_desirability_std": null,
         "historical_group": "thomas_jefferson",
         "historical_applicant_ratio_mean": 0.5148778935500035,
         "historical_applicant_ratio_std": 0.053443629212161115,
@@ -1975,13 +1932,12 @@
         "phd_2027": false,
         "positions_this_year": null,
         "positions_raw": null,
-        "historical_desirability": 0.4743860801741614
+        "historical_desirability": 0.6459062599514769
     },
     {
         "program_name": "Mary Bird Perkins Cancer Center",
         "track": "Therapy",
-        "prestige": 2,
-        "research_activity": 2,
+        "historical_desirability_std": null,
         "historical_group": "mary_bird",
         "historical_applicant_ratio_mean": 0.3430405736171633,
         "historical_applicant_ratio_std": 0.038984917812382766,
@@ -2021,13 +1977,12 @@
         "phd_2027": false,
         "positions_this_year": null,
         "positions_raw": null,
-        "historical_desirability": 0.31606265310191983
+        "historical_desirability": 0.4303390312389724
     },
     {
         "program_name": "Mayo Clinic Arizona (Therapy)",
         "track": "Therapy",
-        "prestige": 4,
-        "research_activity": 4,
+        "historical_desirability_std": null,
         "historical_group": null,
         "historical_applicant_ratio_mean": 0.37964558833651973,
         "historical_applicant_ratio_std": 0.08178205856382517,
@@ -2072,8 +2027,7 @@
     {
         "program_name": "University of Michigan",
         "track": "Therapy",
-        "prestige": 5,
-        "research_activity": 5,
+        "historical_desirability_std": null,
         "historical_group": null,
         "historical_applicant_ratio_mean": 0.22689988925293686,
         "historical_applicant_ratio_std": 0.04424167109940309,
@@ -2118,8 +2072,7 @@
     {
         "program_name": "University of Virginia (Therapy)",
         "track": "Therapy",
-        "prestige": 4,
-        "research_activity": 3,
+        "historical_desirability_std": null,
         "historical_group": null,
         "historical_applicant_ratio_mean": 0.19601348050188436,
         "historical_applicant_ratio_std": 0.07078525474602303,
@@ -2164,8 +2117,7 @@
     {
         "program_name": "Dartmouth-Hitchcock Medical Center (Therapy)",
         "track": "Therapy",
-        "prestige": 4,
-        "research_activity": 4,
+        "historical_desirability_std": null,
         "historical_group": null,
         "historical_applicant_ratio_mean": 0.09329446064139942,
         "historical_applicant_ratio_std": 0,
@@ -2210,8 +2162,7 @@
     {
         "program_name": "Mayo Clinic (MN) (Therapy)",
         "track": "Therapy",
-        "prestige": 5,
-        "research_activity": 5,
+        "historical_desirability_std": null,
         "historical_group": null,
         "historical_applicant_ratio_mean": 0.2902198969845466,
         "historical_applicant_ratio_std": 0.017705320269640026,
@@ -2256,8 +2207,7 @@
     {
         "program_name": "University of Alabama at Birmingham (Therapy)",
         "track": "Therapy",
-        "prestige": 4,
-        "research_activity": 4,
+        "historical_desirability_std": null,
         "historical_group": null,
         "historical_applicant_ratio_mean": 0.16487465115483743,
         "historical_applicant_ratio_std": 0.05209330784950283,
@@ -2302,8 +2252,7 @@
     {
         "program_name": "Dartmouth-Hitchcock Medical Center (Imaging)",
         "track": "Imaging",
-        "prestige": 4,
-        "research_activity": 4,
+        "historical_desirability_std": null,
         "historical_group": null,
         "historical_applicant_ratio_mean": null,
         "historical_applicant_ratio_std": null,
@@ -2348,8 +2297,7 @@
     {
         "program_name": "AdventHealth RMR",
         "track": "Therapy",
-        "prestige": 2,
-        "research_activity": 2,
+        "historical_desirability_std": null,
         "historical_group": null,
         "historical_applicant_ratio_mean": null,
         "historical_applicant_ratio_std": null,
@@ -2394,8 +2342,7 @@
     {
         "program_name": "Keck School of Medicine of USC",
         "track": "Therapy",
-        "prestige": 4,
-        "research_activity": 4,
+        "historical_desirability_std": null,
         "historical_group": null,
         "historical_applicant_ratio_mean": 0.3507856984980686,
         "historical_applicant_ratio_std": 0.06798686467882667,
@@ -2440,8 +2387,7 @@
     {
         "program_name": "AdventHealth Orlando",
         "track": "Therapy",
-        "prestige": 2,
-        "research_activity": 2,
+        "historical_desirability_std": null,
         "historical_group": null,
         "historical_applicant_ratio_mean": 0.3654208460073044,
         "historical_applicant_ratio_std": 0.1127132647798676,
@@ -2486,8 +2432,7 @@
     {
         "program_name": "City of Hope Comprehensive Cancer Center",
         "track": "Therapy",
-        "prestige": 5,
-        "research_activity": 5,
+        "historical_desirability_std": null,
         "historical_group": null,
         "historical_applicant_ratio_mean": 0.3650292246862644,
         "historical_applicant_ratio_std": 0.004018394361354649,
@@ -2532,8 +2477,7 @@
     {
         "program_name": "Novant Health Cancer Institute- Wilmington",
         "track": "Therapy",
-        "prestige": 2,
-        "research_activity": 2,
+        "historical_desirability_std": null,
         "historical_group": null,
         "historical_applicant_ratio_mean": null,
         "historical_applicant_ratio_std": null,
@@ -2578,8 +2522,7 @@
     {
         "program_name": "Novant Health Cancer Institute- Charlotte",
         "track": "Therapy",
-        "prestige": 2,
-        "research_activity": 2,
+        "historical_desirability_std": null,
         "historical_group": null,
         "historical_applicant_ratio_mean": 0.3396928065249365,
         "historical_applicant_ratio_std": 0.03485133854106247,
@@ -2624,8 +2567,7 @@
     {
         "program_name": "Cedars-Sinai Medical Center",
         "track": "Therapy",
-        "prestige": 4,
-        "research_activity": 5,
+        "historical_desirability_std": null,
         "historical_group": null,
         "historical_applicant_ratio_mean": 0.3792139418944473,
         "historical_applicant_ratio_std": 0.03550172935078254,
@@ -2670,8 +2612,7 @@
     {
         "program_name": "MD Anderson at Cooper",
         "track": "Therapy",
-        "prestige": 2,
-        "research_activity": 3,
+        "historical_desirability_std": null,
         "historical_group": null,
         "historical_applicant_ratio_mean": 0.39777287726157917,
         "historical_applicant_ratio_std": 0.05717632372965576,
@@ -2716,8 +2657,7 @@
     {
         "program_name": "Loyola University Medical Center",
         "track": "Therapy",
-        "prestige": 4,
-        "research_activity": 3,
+        "historical_desirability_std": null,
         "historical_group": null,
         "historical_applicant_ratio_mean": 0.3199087533497819,
         "historical_applicant_ratio_std": 0.018985848338351246,
@@ -2762,8 +2702,7 @@
     {
         "program_name": "UPMC Hillman Cancer Center",
         "track": "Therapy",
-        "prestige": 4,
-        "research_activity": 4,
+        "historical_desirability_std": null,
         "historical_group": null,
         "historical_applicant_ratio_mean": 0.32475794035938393,
         "historical_applicant_ratio_std": 0.03896051644694879,
@@ -2808,8 +2747,7 @@
     {
         "program_name": "Texas Oncology- North Dallas",
         "track": "Therapy",
-        "prestige": 2,
-        "research_activity": 2,
+        "historical_desirability_std": null,
         "historical_group": "texas_oncology",
         "historical_applicant_ratio_mean": null,
         "historical_applicant_ratio_std": null,
@@ -2849,13 +2787,12 @@
         "phd_2027": false,
         "positions_this_year": null,
         "positions_raw": null,
-        "historical_desirability": 0.11744667508858016
+        "historical_desirability": 0.3343268290511403
     },
     {
         "program_name": "Texas Oncology- Ft. Worth",
         "track": "Therapy",
-        "prestige": 2,
-        "research_activity": 2,
+        "historical_desirability_std": null,
         "historical_group": "texas_oncology",
         "historical_applicant_ratio_mean": null,
         "historical_applicant_ratio_std": null,
@@ -2895,13 +2832,12 @@
         "phd_2027": false,
         "positions_this_year": null,
         "positions_raw": null,
-        "historical_desirability": 0.11744667508858016
+        "historical_desirability": 0.3343268290511403
     },
     {
         "program_name": "Texas Oncology- Dallas",
         "track": "Therapy",
-        "prestige": 2,
-        "research_activity": 2,
+        "historical_desirability_std": null,
         "historical_group": "texas_oncology",
         "historical_applicant_ratio_mean": 0.3186787049688473,
         "historical_applicant_ratio_std": 0.05664448719313484,
@@ -2941,13 +2877,12 @@
         "phd_2027": false,
         "positions_this_year": null,
         "positions_raw": null,
-        "historical_desirability": 0.11744667508858016
+        "historical_desirability": 0.3343268290511403
     },
     {
         "program_name": "Texas Oncology- Houston",
         "track": "Therapy",
-        "prestige": 2,
-        "research_activity": 2,
+        "historical_desirability_std": null,
         "historical_group": "texas_oncology",
         "historical_applicant_ratio_mean": null,
         "historical_applicant_ratio_std": null,
@@ -2987,13 +2922,12 @@
         "phd_2027": false,
         "positions_this_year": null,
         "positions_raw": null,
-        "historical_desirability": 0.11744667508858016
+        "historical_desirability": 0.3343268290511403
     },
     {
         "program_name": "Texas Oncology- Austin",
         "track": "Therapy",
-        "prestige": 2,
-        "research_activity": 2,
+        "historical_desirability_std": null,
         "historical_group": "texas_oncology",
         "historical_applicant_ratio_mean": null,
         "historical_applicant_ratio_std": null,
@@ -3033,13 +2967,12 @@
         "phd_2027": false,
         "positions_this_year": null,
         "positions_raw": null,
-        "historical_desirability": 0.11744667508858016
+        "historical_desirability": 0.3343268290511403
     },
     {
         "program_name": "Rhode Island Hospital",
         "track": "Therapy",
-        "prestige": 4,
-        "research_activity": 4,
+        "historical_desirability_std": null,
         "historical_group": null,
         "historical_applicant_ratio_mean": 0.41880261133036656,
         "historical_applicant_ratio_std": 0.04148357652320484,
@@ -3084,8 +3017,7 @@
     {
         "program_name": "The Ohio State University (Therapy)",
         "track": "Therapy",
-        "prestige": 4,
-        "research_activity": 4,
+        "historical_desirability_std": null,
         "historical_group": null,
         "historical_applicant_ratio_mean": 0.47693448624527346,
         "historical_applicant_ratio_std": 0.06837018811381576,
@@ -3130,8 +3062,7 @@
     {
         "program_name": "University of North Carolina at Chapel Hill",
         "track": "Therapy",
-        "prestige": 4,
-        "research_activity": 4,
+        "historical_desirability_std": null,
         "historical_group": null,
         "historical_applicant_ratio_mean": 0.4016341682950288,
         "historical_applicant_ratio_std": 0.05787798024260067,
@@ -3176,8 +3107,7 @@
     {
         "program_name": "Department of Radiation Oncology at Orlando Health Cancer Institute",
         "track": "Therapy",
-        "prestige": 2,
-        "research_activity": 2,
+        "historical_desirability_std": null,
         "historical_group": null,
         "historical_applicant_ratio_mean": 0.33767335597686354,
         "historical_applicant_ratio_std": 0.027106176872963888,
@@ -3222,8 +3152,7 @@
     {
         "program_name": "University of Kansas Cancer Center",
         "track": "Therapy",
-        "prestige": 3,
-        "research_activity": 3,
+        "historical_desirability_std": null,
         "historical_group": null,
         "historical_applicant_ratio_mean": 0.3177570093457944,
         "historical_applicant_ratio_std": 0,
@@ -3268,8 +3197,7 @@
     {
         "program_name": "US Oncology",
         "track": "Therapy",
-        "prestige": 2,
-        "research_activity": 2,
+        "historical_desirability_std": null,
         "historical_group": null,
         "historical_applicant_ratio_mean": null,
         "historical_applicant_ratio_std": null,
@@ -3314,8 +3242,7 @@
     {
         "program_name": "Henry Ford Health System (Therapy)",
         "track": "Therapy",
-        "prestige": 4,
-        "research_activity": 4,
+        "historical_desirability_std": null,
         "historical_group": null,
         "historical_applicant_ratio_mean": 0.4531971236945465,
         "historical_applicant_ratio_std": 0.04790466470518618,
@@ -3360,8 +3287,7 @@
     {
         "program_name": "Jaeger Corporation",
         "track": "Therapy",
-        "prestige": 1,
-        "research_activity": 1,
+        "historical_desirability_std": null,
         "historical_group": null,
         "historical_applicant_ratio_mean": null,
         "historical_applicant_ratio_std": null,
@@ -3406,8 +3332,7 @@
     {
         "program_name": "Medical & Radiation Physics Inc.",
         "track": "Imaging",
-        "prestige": 1,
-        "research_activity": 1,
+        "historical_desirability_std": null,
         "historical_group": null,
         "historical_applicant_ratio_mean": 0.06434058069024594,
         "historical_applicant_ratio_std": 0.007275199871630117,
@@ -3452,8 +3377,7 @@
     {
         "program_name": "University of Minnesota Medical School",
         "track": "Therapy",
-        "prestige": 4,
-        "research_activity": 4,
+        "historical_desirability_std": null,
         "historical_group": null,
         "historical_applicant_ratio_mean": 0.2925621295303635,
         "historical_applicant_ratio_std": 0.04508587529535233,
@@ -3498,8 +3422,7 @@
     {
         "program_name": "Emory University School of Medicine (3 years)",
         "track": "Therapy",
-        "prestige": 5,
-        "research_activity": 5,
+        "historical_desirability_std": null,
         "historical_group": null,
         "historical_applicant_ratio_mean": 0.33937425210708094,
         "historical_applicant_ratio_std": 0.11962397956766947,
@@ -3544,8 +3467,7 @@
     {
         "program_name": "Yale School of Medicine-Yale New Haven Hospital (Imaging)",
         "track": "Imaging",
-        "prestige": 4,
-        "research_activity": 4,
+        "historical_desirability_std": null,
         "historical_group": null,
         "historical_applicant_ratio_mean": 0.11269901963754175,
         "historical_applicant_ratio_std": 0.034320527610159184,
@@ -3590,8 +3512,7 @@
     {
         "program_name": "University Hospitals Case Western Reserve University",
         "track": "Therapy",
-        "prestige": 4,
-        "research_activity": 4,
+        "historical_desirability_std": null,
         "historical_group": null,
         "historical_applicant_ratio_mean": 0.36971021563379586,
         "historical_applicant_ratio_std": 0.07118034774287389,
@@ -3636,8 +3557,7 @@
     {
         "program_name": "New York University Langone Medical Center",
         "track": "Therapy",
-        "prestige": 5,
-        "research_activity": 5,
+        "historical_desirability_std": null,
         "historical_group": null,
         "historical_applicant_ratio_mean": 0.3575825471152817,
         "historical_applicant_ratio_std": 0.03324819870965063,
@@ -3682,8 +3602,7 @@
     {
         "program_name": "University of Oklahoma (Therapy)",
         "track": "Therapy",
-        "prestige": 4,
-        "research_activity": 4,
+        "historical_desirability_std": null,
         "historical_group": null,
         "historical_applicant_ratio_mean": 0.31934921639186875,
         "historical_applicant_ratio_std": 0.05299926205930962,
@@ -3728,8 +3647,7 @@
     {
         "program_name": "Atrium Health Wake Forest Baptist- Charlotte Region",
         "track": "Therapy",
-        "prestige": 4,
-        "research_activity": 3,
+        "historical_desirability_std": null,
         "historical_group": "wake_forest",
         "historical_applicant_ratio_mean": null,
         "historical_applicant_ratio_std": null,
@@ -3769,13 +3687,12 @@
         "phd_2027": false,
         "positions_this_year": null,
         "positions_raw": null,
-        "historical_desirability": 0.3554667503325981
+        "historical_desirability": 0.557787119283982
     },
     {
         "program_name": "Atrium Health Wake Forest Baptist- Winston-Salem Region",
         "track": "Therapy",
-        "prestige": 4,
-        "research_activity": 3,
+        "historical_desirability_std": null,
         "historical_group": "wake_forest",
         "historical_applicant_ratio_mean": 0.38580805653302525,
         "historical_applicant_ratio_std": 0.03667360732799472,
@@ -3815,13 +3732,12 @@
         "phd_2027": false,
         "positions_this_year": null,
         "positions_raw": null,
-        "historical_desirability": 0.3554667503325981
+        "historical_desirability": 0.557787119283982
     },
     {
         "program_name": "University of Pittsburgh",
         "track": "Imaging",
-        "prestige": 4,
-        "research_activity": 4,
+        "historical_desirability_std": null,
         "historical_group": null,
         "historical_applicant_ratio_mean": 0.11743377082653587,
         "historical_applicant_ratio_std": 0.034502925824796124,
@@ -3866,8 +3782,7 @@
     {
         "program_name": "Indiana University School of Medicine",
         "track": "Imaging",
-        "prestige": 4,
-        "research_activity": 4,
+        "historical_desirability_std": null,
         "historical_group": null,
         "historical_applicant_ratio_mean": 0.09685291437306252,
         "historical_applicant_ratio_std": 0.025604267076960226,
@@ -3912,8 +3827,7 @@
     {
         "program_name": "University of Calgary",
         "track": "Therapy",
-        "prestige": 4,
-        "research_activity": 5,
+        "historical_desirability_std": null,
         "historical_group": null,
         "historical_applicant_ratio_mean": 0.09925671828560209,
         "historical_applicant_ratio_std": 0.030574178749389072,
@@ -3958,8 +3872,7 @@
     {
         "program_name": "Medical College of Wisconsin (Therapy)",
         "track": "Therapy",
-        "prestige": 4,
-        "research_activity": 4,
+        "historical_desirability_std": null,
         "historical_group": null,
         "historical_applicant_ratio_mean": null,
         "historical_applicant_ratio_std": null,
@@ -4004,8 +3917,7 @@
     {
         "program_name": "University of Texas M.D. Anderson (Imaging)",
         "track": "Imaging",
-        "prestige": 5,
-        "research_activity": 5,
+        "historical_desirability_std": null,
         "historical_group": null,
         "historical_applicant_ratio_mean": 0.08153778435973946,
         "historical_applicant_ratio_std": 0.020010380969478103,
@@ -4050,8 +3962,7 @@
     {
         "program_name": "Mayo Clinic (MN) (Imaging)",
         "track": "Imaging",
-        "prestige": 5,
-        "research_activity": 5,
+        "historical_desirability_std": null,
         "historical_group": null,
         "historical_applicant_ratio_mean": 0.11003626846131268,
         "historical_applicant_ratio_std": 0.01965357069224468,
@@ -4096,8 +4007,7 @@
     {
         "program_name": "Johns Hopkins University",
         "track": "Therapy",
-        "prestige": 5,
-        "research_activity": 5,
+        "historical_desirability_std": null,
         "historical_group": null,
         "historical_applicant_ratio_mean": 0.28709800098060334,
         "historical_applicant_ratio_std": 0.0386094763915103,
@@ -4142,8 +4052,7 @@
     {
         "program_name": "University of Florida (Therapy)",
         "track": "Therapy",
-        "prestige": 4,
-        "research_activity": 5,
+        "historical_desirability_std": null,
         "historical_group": null,
         "historical_applicant_ratio_mean": 0.16951130037511108,
         "historical_applicant_ratio_std": 0.040648218104353755,
@@ -4188,8 +4097,7 @@
     {
         "program_name": "Covenant Health Therapy",
         "track": "Therapy",
-        "prestige": 2,
-        "research_activity": 2,
+        "historical_desirability_std": null,
         "historical_group": null,
         "historical_applicant_ratio_mean": null,
         "historical_applicant_ratio_std": null,
@@ -4234,8 +4142,7 @@
     {
         "program_name": "The University of Tennessee Medical Center",
         "track": "Therapy",
-        "prestige": 2,
-        "research_activity": 2,
+        "historical_desirability_std": null,
         "historical_group": null,
         "historical_applicant_ratio_mean": null,
         "historical_applicant_ratio_std": null,
@@ -4280,8 +4187,7 @@
     {
         "program_name": "University of Colorado",
         "track": "Imaging",
-        "prestige": 4,
-        "research_activity": 4,
+        "historical_desirability_std": null,
         "historical_group": null,
         "historical_applicant_ratio_mean": 0.12536443148688048,
         "historical_applicant_ratio_std": 0,
@@ -4326,8 +4232,7 @@
     {
         "program_name": "INOVA Health System",
         "track": "Therapy",
-        "prestige": 4,
-        "research_activity": 4,
+        "historical_desirability_std": null,
         "historical_group": null,
         "historical_applicant_ratio_mean": null,
         "historical_applicant_ratio_std": null,
@@ -4372,8 +4277,7 @@
     {
         "program_name": "University of New Mexico",
         "track": "Imaging",
-        "prestige": 4,
-        "research_activity": 4,
+        "historical_desirability_std": null,
         "historical_group": null,
         "historical_applicant_ratio_mean": 0.10681430271451743,
         "historical_applicant_ratio_std": 0.018691116267458504,
@@ -4418,8 +4322,7 @@
     {
         "program_name": "Boston Children's Hospital and Harvard Medical School",
         "track": "Imaging",
-        "prestige": 5,
-        "research_activity": 5,
+        "historical_desirability_std": null,
         "historical_group": null,
         "historical_applicant_ratio_mean": 0.14802976489245662,
         "historical_applicant_ratio_std": 0.028441529162183496,
@@ -4464,8 +4367,7 @@
     {
         "program_name": "Augusta University",
         "track": "Therapy",
-        "prestige": 2,
-        "research_activity": 2,
+        "historical_desirability_std": null,
         "historical_group": null,
         "historical_applicant_ratio_mean": 0.36792452830188677,
         "historical_applicant_ratio_std": 0,
@@ -4510,8 +4412,7 @@
     {
         "program_name": "University of Alabama at Birmingham (Imaging)",
         "track": "Imaging",
-        "prestige": 4,
-        "research_activity": 4,
+        "historical_desirability_std": null,
         "historical_group": null,
         "historical_applicant_ratio_mean": 0.08038901186458025,
         "historical_applicant_ratio_std": 0.01457155514682347,
@@ -4556,8 +4457,7 @@
     {
         "program_name": "Yale-New Haven Hospital & Yale Medical School (Therapy)",
         "track": "Therapy",
-        "prestige": 4,
-        "research_activity": 4,
+        "historical_desirability_std": null,
         "historical_group": null,
         "historical_applicant_ratio_mean": 0.23929356115856215,
         "historical_applicant_ratio_std": 0.09688875268886073,
@@ -4602,8 +4502,7 @@
     {
         "program_name": "Northwestern University Memorial Hospital",
         "track": "Therapy",
-        "prestige": 5,
-        "research_activity": 5,
+        "historical_desirability_std": null,
         "historical_group": null,
         "historical_applicant_ratio_mean": 0.4802773694521003,
         "historical_applicant_ratio_std": 0.03652255012453153,
@@ -4648,8 +4547,7 @@
     {
         "program_name": "Medical University of South Carolina (Imaging)",
         "track": "Imaging",
-        "prestige": 3,
-        "research_activity": 4,
+        "historical_desirability_std": null,
         "historical_group": null,
         "historical_applicant_ratio_mean": 0.05335510858976563,
         "historical_applicant_ratio_std": 0.004367528925398371,
@@ -4694,8 +4592,7 @@
     {
         "program_name": "Medical University of South Carolina (Therapy)",
         "track": "Therapy",
-        "prestige": 3,
-        "research_activity": 4,
+        "historical_desirability_std": null,
         "historical_group": null,
         "historical_applicant_ratio_mean": 0.3648601569234742,
         "historical_applicant_ratio_std": 0.05033853599011709,
@@ -4740,8 +4637,7 @@
     {
         "program_name": "Cleveland Clinic (Therapy)",
         "track": "Therapy",
-        "prestige": 5,
-        "research_activity": 5,
+        "historical_desirability_std": null,
         "historical_group": null,
         "historical_applicant_ratio_mean": 0.4265288146773276,
         "historical_applicant_ratio_std": 0.15289545441700472,
@@ -4786,8 +4682,7 @@
     {
         "program_name": "New York Presbyterian - Columbia University",
         "track": "Therapy",
-        "prestige": 5,
-        "research_activity": 5,
+        "historical_desirability_std": null,
         "historical_group": null,
         "historical_applicant_ratio_mean": 0.33239227405464905,
         "historical_applicant_ratio_std": 0.11350368871068668,
@@ -4832,8 +4727,7 @@
     {
         "program_name": "University of Nebraska Medical Center",
         "track": "Therapy",
-        "prestige": 3,
-        "research_activity": 3,
+        "historical_desirability_std": null,
         "historical_group": null,
         "historical_applicant_ratio_mean": 0.39661405544913686,
         "historical_applicant_ratio_std": 0.05465198947354797,
@@ -4878,8 +4772,7 @@
     {
         "program_name": "Karmanos Cancer Center",
         "track": "Therapy",
-        "prestige": 4,
-        "research_activity": 4,
+        "historical_desirability_std": null,
         "historical_group": null,
         "historical_applicant_ratio_mean": 0.16030924323956133,
         "historical_applicant_ratio_std": 0.009365847013146245,
@@ -4924,8 +4817,7 @@
     {
         "program_name": "Henry Ford Health Hospital (Imaging)",
         "track": "Imaging",
-        "prestige": 4,
-        "research_activity": 4,
+        "historical_desirability_std": null,
         "historical_group": null,
         "historical_applicant_ratio_mean": 0.12409642436192558,
         "historical_applicant_ratio_std": 0.018038745668242633,
@@ -4970,8 +4862,7 @@
     {
         "program_name": "Missouri Baptist Medical Center",
         "track": "Therapy",
-        "prestige": 2,
-        "research_activity": 2,
+        "historical_desirability_std": null,
         "historical_group": "varian",
         "historical_applicant_ratio_mean": null,
         "historical_applicant_ratio_std": null,
@@ -5011,13 +4902,12 @@
         "phd_2027": false,
         "positions_this_year": null,
         "positions_raw": null,
-        "historical_desirability": 0.1283336303702176
+        "historical_desirability": 0.3653179255175683
     },
     {
         "program_name": "City of Hope-Phoenix",
         "track": "Therapy",
-        "prestige": 2,
-        "research_activity": 2,
+        "historical_desirability_std": null,
         "historical_group": "varian",
         "historical_applicant_ratio_mean": null,
         "historical_applicant_ratio_std": null,
@@ -5057,13 +4947,12 @@
         "phd_2027": false,
         "positions_this_year": null,
         "positions_raw": null,
-        "historical_desirability": 0.1283336303702176
+        "historical_desirability": 0.3653179255175683
     },
     {
         "program_name": "City of Hope-Chicago",
         "track": "Therapy",
-        "prestige": 2,
-        "research_activity": 2,
+        "historical_desirability_std": null,
         "historical_group": "varian",
         "historical_applicant_ratio_mean": null,
         "historical_applicant_ratio_std": null,
@@ -5103,13 +4992,12 @@
         "phd_2027": false,
         "positions_this_year": null,
         "positions_raw": null,
-        "historical_desirability": 0.1283336303702176
+        "historical_desirability": 0.3653179255175683
     },
     {
         "program_name": "City of Hope-Atlanta",
         "track": "Therapy",
-        "prestige": 2,
-        "research_activity": 2,
+        "historical_desirability_std": null,
         "historical_group": "varian",
         "historical_applicant_ratio_mean": 0.34821926716517404,
         "historical_applicant_ratio_std": 0.07211694491376174,
@@ -5149,13 +5037,12 @@
         "phd_2027": false,
         "positions_this_year": null,
         "positions_raw": null,
-        "historical_desirability": 0.1283336303702176
+        "historical_desirability": 0.3653179255175683
     },
     {
         "program_name": "Memorial Hermann Health System",
         "track": "Therapy",
-        "prestige": 2,
-        "research_activity": 2,
+        "historical_desirability_std": null,
         "historical_group": "varian",
         "historical_applicant_ratio_mean": null,
         "historical_applicant_ratio_std": null,
@@ -5195,13 +5082,12 @@
         "phd_2027": false,
         "positions_this_year": null,
         "positions_raw": null,
-        "historical_desirability": 0.1283336303702176
+        "historical_desirability": 0.3653179255175683
     },
     {
         "program_name": "Emory University (Imaging)",
         "track": "Imaging",
-        "prestige": 5,
-        "research_activity": 5,
+        "historical_desirability_std": null,
         "historical_group": null,
         "historical_applicant_ratio_mean": 0.16016058190769414,
         "historical_applicant_ratio_std": 0.024666475018908396,
@@ -5246,8 +5132,7 @@
     {
         "program_name": "CARTI",
         "track": "Therapy",
-        "prestige": 2,
-        "research_activity": 2,
+        "historical_desirability_std": null,
         "historical_group": null,
         "historical_applicant_ratio_mean": 0.2682634798047976,
         "historical_applicant_ratio_std": 0.03826963442765394,
@@ -5292,8 +5177,7 @@
     {
         "program_name": "Mount Sinai Health System",
         "track": "Therapy",
-        "prestige": 5,
-        "research_activity": 5,
+        "historical_desirability_std": null,
         "historical_group": null,
         "historical_applicant_ratio_mean": 0.28851832766028884,
         "historical_applicant_ratio_std": 0.12739853881812851,
@@ -5318,15 +5202,15 @@
         "positions_2024": 2,
         "applications_received_2024": 52,
         "match_code_2024": "25011",
-        "phd_2024": false,
+        "phd_2024": true,
         "positions_2025": 2,
         "applications_received_2025": 58,
         "match_code_2025": "25011",
-        "phd_2025": false,
+        "phd_2025": true,
         "positions_2026": null,
         "applications_received_2026": null,
         "match_code_2026": "25011",
-        "phd_2026": false,
+        "phd_2026": true,
         "positions_2027": 2,
         "applications_received_2027": null,
         "match_code_2027": "25011",
@@ -5338,8 +5222,7 @@
     {
         "program_name": "University of Washington (Therapy)",
         "track": "Therapy",
-        "prestige": 4,
-        "research_activity": 5,
+        "historical_desirability_std": null,
         "historical_group": null,
         "historical_applicant_ratio_mean": 0.28670910691332846,
         "historical_applicant_ratio_std": 0.04441794562638127,
@@ -5384,8 +5267,7 @@
     {
         "program_name": "University of Texas McGovern Medical School",
         "track": "Imaging",
-        "prestige": 4,
-        "research_activity": 4,
+        "historical_desirability_std": null,
         "historical_group": null,
         "historical_applicant_ratio_mean": 0.14189693085363503,
         "historical_applicant_ratio_std": 0.011701570955169808,
@@ -5430,8 +5312,7 @@
     {
         "program_name": "University of Arizona",
         "track": "Therapy",
-        "prestige": 3,
-        "research_activity": 3,
+        "historical_desirability_std": null,
         "historical_group": null,
         "historical_applicant_ratio_mean": 0.27973890557946357,
         "historical_applicant_ratio_std": 0.055357364738298935,
@@ -5476,8 +5357,7 @@
     {
         "program_name": "University of Chicago Medical Center (Imaging)",
         "track": "Imaging",
-        "prestige": 5,
-        "research_activity": 4,
+        "historical_desirability_std": null,
         "historical_group": null,
         "historical_applicant_ratio_mean": 0.09119338557501712,
         "historical_applicant_ratio_std": 0.011308120919058959,
@@ -5522,8 +5402,7 @@
     {
         "program_name": "Upstate Medical Physics",
         "track": "Imaging",
-        "prestige": 1,
-        "research_activity": 1,
+        "historical_desirability_std": null,
         "historical_group": null,
         "historical_applicant_ratio_mean": 0.09926462489912391,
         "historical_applicant_ratio_std": 0.01763328515789801,
@@ -5568,8 +5447,7 @@
     {
         "program_name": "University of Utah Huntsman Cancer Institute",
         "track": "Therapy",
-        "prestige": 4,
-        "research_activity": 3,
+        "historical_desirability_std": null,
         "historical_group": null,
         "historical_applicant_ratio_mean": 0.20743213070792965,
         "historical_applicant_ratio_std": 0.08333331493265243,
@@ -5614,8 +5492,7 @@
     {
         "program_name": "University of Arkansas",
         "track": "Therapy",
-        "prestige": 3,
-        "research_activity": 3,
+        "historical_desirability_std": null,
         "historical_group": null,
         "historical_applicant_ratio_mean": 0.18031071968116635,
         "historical_applicant_ratio_std": 0.03207393039156713,
@@ -5660,8 +5537,7 @@
     {
         "program_name": "University of Pennsylvania (Imaging)",
         "track": "Imaging",
-        "prestige": 5,
-        "research_activity": 5,
+        "historical_desirability_std": null,
         "historical_group": null,
         "historical_applicant_ratio_mean": 0.14846745815396814,
         "historical_applicant_ratio_std": 0.010628787883801245,
@@ -5706,8 +5582,7 @@
     {
         "program_name": "Piedmont HealthCare",
         "track": "Therapy",
-        "prestige": 2,
-        "research_activity": 2,
+        "historical_desirability_std": null,
         "historical_group": null,
         "historical_applicant_ratio_mean": 0.2529412860630656,
         "historical_applicant_ratio_std": 0.10338362438475425,
@@ -5752,8 +5627,7 @@
     {
         "program_name": "University of Wisconsin (Imaging)",
         "track": "Imaging",
-        "prestige": 5,
-        "research_activity": 5,
+        "historical_desirability_std": null,
         "historical_group": null,
         "historical_applicant_ratio_mean": 0.12318978546997646,
         "historical_applicant_ratio_std": 0.01749368448099599,
@@ -5798,8 +5672,7 @@
     {
         "program_name": "Montefiore Medical Center",
         "track": "Therapy",
-        "prestige": 4,
-        "research_activity": 4,
+        "historical_desirability_std": null,
         "historical_group": null,
         "historical_applicant_ratio_mean": 0.36506229671843066,
         "historical_applicant_ratio_std": 0.03793944046223822,
@@ -5844,8 +5717,7 @@
     {
         "program_name": "The Ohio State University (Imaging)",
         "track": "Imaging",
-        "prestige": 4,
-        "research_activity": 4,
+        "historical_desirability_std": null,
         "historical_group": null,
         "historical_applicant_ratio_mean": 0.08664401614808555,
         "historical_applicant_ratio_std": 0.013489625798890353,
@@ -5890,8 +5762,7 @@
     {
         "program_name": "Medical College of Wisconsin (Imaging)",
         "track": "Imaging",
-        "prestige": 4,
-        "research_activity": 4,
+        "historical_desirability_std": null,
         "historical_group": null,
         "historical_applicant_ratio_mean": 0.11873478788200548,
         "historical_applicant_ratio_std": 0.015174046238017163,
@@ -5936,8 +5807,7 @@
     {
         "program_name": "Duke University Medical Center (Imaging)",
         "track": "Imaging",
-        "prestige": 5,
-        "research_activity": 4,
+        "historical_desirability_std": null,
         "historical_group": null,
         "historical_applicant_ratio_mean": 0.16315347820623782,
         "historical_applicant_ratio_std": 0.02066905011886388,
@@ -5982,8 +5852,7 @@
     {
         "program_name": "University of Toronto- Sunnybrook-Odette Cancer Centre",
         "track": "Therapy",
-        "prestige": 4,
-        "research_activity": 5,
+        "historical_desirability_std": null,
         "historical_group": "toronto",
         "historical_applicant_ratio_mean": null,
         "historical_applicant_ratio_std": null,
@@ -6023,13 +5892,12 @@
         "phd_2027": false,
         "positions_this_year": null,
         "positions_raw": null,
-        "historical_desirability": 0.1569741235173913
+        "historical_desirability": 0.24631880218605112
     },
     {
         "program_name": "University of Toronto- Princess Margaret Cancer Centre",
         "track": "Therapy",
-        "prestige": 5,
-        "research_activity": 5,
+        "historical_desirability_std": null,
         "historical_group": "toronto",
         "historical_applicant_ratio_mean": 0.17037284489633447,
         "historical_applicant_ratio_std": 0.04492195151430917,
@@ -6069,13 +5937,12 @@
         "phd_2027": false,
         "positions_this_year": null,
         "positions_raw": null,
-        "historical_desirability": 0.1569741235173913
+        "historical_desirability": 0.24631880218605112
     },
     {
         "program_name": "Mayo Clinic Arizona (Imaging)",
         "track": "Imaging",
-        "prestige": 4,
-        "research_activity": 5,
+        "historical_desirability_std": null,
         "historical_group": null,
         "historical_applicant_ratio_mean": 0.1371841155234657,
         "historical_applicant_ratio_std": 0,
@@ -6120,8 +5987,7 @@
     {
         "program_name": "SUNY Upstate Medical University",
         "track": "Therapy",
-        "prestige": 4,
-        "research_activity": 4,
+        "historical_desirability_std": null,
         "historical_group": null,
         "historical_applicant_ratio_mean": 0.2857142857142857,
         "historical_applicant_ratio_std": 0,
@@ -6166,8 +6032,7 @@
     {
         "program_name": "BC Cancer- Vancouver",
         "track": "Therapy",
-        "prestige": 3,
-        "research_activity": 4,
+        "historical_desirability_std": null,
         "historical_group": "bc_cancer",
         "historical_applicant_ratio_mean": 0.14138193789850906,
         "historical_applicant_ratio_std": 0.03824265999297272,
@@ -6207,13 +6072,12 @@
         "phd_2027": false,
         "positions_this_year": null,
         "positions_raw": null,
-        "historical_desirability": 0.043421054562837375
+        "historical_desirability": 0.13915495642648482
     },
     {
         "program_name": "Vassar Brothers Medical Center",
         "track": "Therapy",
-        "prestige": 2,
-        "research_activity": 2,
+        "historical_desirability_std": null,
         "historical_group": null,
         "historical_applicant_ratio_mean": 0.290233453616141,
         "historical_applicant_ratio_std": 0.06690929284173404,
@@ -6258,8 +6122,7 @@
     {
         "program_name": "CancerCare Manitoba",
         "track": "Therapy",
-        "prestige": 4,
-        "research_activity": 4,
+        "historical_desirability_std": null,
         "historical_group": null,
         "historical_applicant_ratio_mean": 0.13656527879617839,
         "historical_applicant_ratio_std": 0.05038171005085573,
@@ -6304,8 +6167,7 @@
     {
         "program_name": "University of Texas Southwestern Medical Center (Imaging)",
         "track": "Imaging",
-        "prestige": 5,
-        "research_activity": 5,
+        "historical_desirability_std": null,
         "historical_group": null,
         "historical_applicant_ratio_mean": 0.07376761345762303,
         "historical_applicant_ratio_std": 0.024977811154637524,
@@ -6350,8 +6212,7 @@
     {
         "program_name": "Allegheny Health Network (Therapy)",
         "track": "Therapy",
-        "prestige": 4,
-        "research_activity": 4,
+        "historical_desirability_std": null,
         "historical_group": null,
         "historical_applicant_ratio_mean": 0.2483859180341484,
         "historical_applicant_ratio_std": 0.03657830400034808,
@@ -6396,8 +6257,7 @@
     {
         "program_name": "Northwest Medical Physics Center",
         "track": "Therapy",
-        "prestige": 3,
-        "research_activity": 2,
+        "historical_desirability_std": null,
         "historical_group": null,
         "historical_applicant_ratio_mean": 0.2349685093056005,
         "historical_applicant_ratio_std": 0.054194636939785795,
@@ -6442,8 +6302,7 @@
     {
         "program_name": "Hackensack University Medical Center",
         "track": "Therapy",
-        "prestige": 4,
-        "research_activity": 4,
+        "historical_desirability_std": null,
         "historical_group": null,
         "historical_applicant_ratio_mean": 0.3584306459984362,
         "historical_applicant_ratio_std": 0.028994786076218682,
@@ -6488,8 +6347,7 @@
     {
         "program_name": "The Ottawa Hospital Cancer Center",
         "track": "Therapy",
-        "prestige": 4,
-        "research_activity": 4,
+        "historical_desirability_std": null,
         "historical_group": null,
         "historical_applicant_ratio_mean": 0.12537607050910876,
         "historical_applicant_ratio_std": 0.031641246560800924,
@@ -6534,8 +6392,7 @@
     {
         "program_name": "Allegheny Health Network (Imaging)",
         "track": "Imaging",
-        "prestige": 4,
-        "research_activity": 4,
+        "historical_desirability_std": null,
         "historical_group": null,
         "historical_applicant_ratio_mean": null,
         "historical_applicant_ratio_std": null,
@@ -6580,8 +6437,7 @@
     {
         "program_name": "Juravinski Cancer Center",
         "track": "Therapy",
-        "prestige": 4,
-        "research_activity": 4,
+        "historical_desirability_std": null,
         "historical_group": null,
         "historical_applicant_ratio_mean": 0.11291950907132761,
         "historical_applicant_ratio_std": 0.017687774597486917,
@@ -6626,8 +6482,7 @@
     {
         "program_name": "Baylor Scott & White",
         "track": "Therapy",
-        "prestige": 4,
-        "research_activity": 4,
+        "historical_desirability_std": null,
         "historical_group": null,
         "historical_applicant_ratio_mean": 0.4386792452830189,
         "historical_applicant_ratio_std": 0,
@@ -6672,8 +6527,7 @@
     {
         "program_name": "Rutgers Cancer Institute",
         "track": "Therapy",
-        "prestige": 4,
-        "research_activity": 5,
+        "historical_desirability_std": null,
         "historical_group": null,
         "historical_applicant_ratio_mean": 0.5426781213320765,
         "historical_applicant_ratio_std": 0.05986435072081718,
@@ -6718,8 +6572,7 @@
     {
         "program_name": "Indiana University",
         "track": "Therapy",
-        "prestige": 4,
-        "research_activity": 4,
+        "historical_desirability_std": null,
         "historical_group": null,
         "historical_applicant_ratio_mean": 0.18828314518747732,
         "historical_applicant_ratio_std": 0.048597888455423094,
@@ -6764,8 +6617,7 @@
     {
         "program_name": "University of Texas Health Science Center at San Antonio",
         "track": "Therapy",
-        "prestige": 3,
-        "research_activity": 3,
+        "historical_desirability_std": null,
         "historical_group": null,
         "historical_applicant_ratio_mean": 0.239556732570875,
         "historical_applicant_ratio_std": 0.021401208443974685,
@@ -6810,8 +6662,7 @@
     {
         "program_name": "One Physics - Missouri/Illinois",
         "track": "Therapy",
-        "prestige": 1,
-        "research_activity": 1,
+        "historical_desirability_std": null,
         "historical_group": null,
         "historical_applicant_ratio_mean": null,
         "historical_applicant_ratio_std": null,
@@ -6856,8 +6707,7 @@
     {
         "program_name": "One Physics - North Dakota",
         "track": "Therapy",
-        "prestige": 1,
-        "research_activity": 1,
+        "historical_desirability_std": null,
         "historical_group": null,
         "historical_applicant_ratio_mean": null,
         "historical_applicant_ratio_std": null,
@@ -6902,8 +6752,7 @@
     {
         "program_name": "One Physics - West Ohio",
         "track": "Therapy",
-        "prestige": 1,
-        "research_activity": 1,
+        "historical_desirability_std": null,
         "historical_group": null,
         "historical_applicant_ratio_mean": null,
         "historical_applicant_ratio_std": null,
@@ -6948,8 +6797,7 @@
     {
         "program_name": "University of Oklahoma Health Science Center",
         "track": "Imaging",
-        "prestige": 3,
-        "research_activity": 3,
+        "historical_desirability_std": null,
         "historical_group": null,
         "historical_applicant_ratio_mean": 0.10998195290127252,
         "historical_applicant_ratio_std": 0.008849200578091786,
@@ -6994,8 +6842,7 @@
     {
         "program_name": "Cancer Centre of Southeastern Ontario",
         "track": "Therapy",
-        "prestige": 3,
-        "research_activity": 3,
+        "historical_desirability_std": null,
         "historical_group": null,
         "historical_applicant_ratio_mean": 0.07942238267148015,
         "historical_applicant_ratio_std": 0,
@@ -7040,8 +6887,7 @@
     {
         "program_name": "London Regional Cancer Program",
         "track": "Therapy",
-        "prestige": 3,
-        "research_activity": 3,
+        "historical_desirability_std": null,
         "historical_group": null,
         "historical_applicant_ratio_mean": 0.09859531086240406,
         "historical_applicant_ratio_std": 0.01655502522075056,
@@ -7086,8 +6932,7 @@
     {
         "program_name": "Astarita Associates Inc.",
         "track": "Imaging",
-        "prestige": 1,
-        "research_activity": 1,
+        "historical_desirability_std": null,
         "historical_group": null,
         "historical_applicant_ratio_mean": null,
         "historical_applicant_ratio_std": null,
@@ -7132,8 +6977,7 @@
     {
         "program_name": "Medical Radiation Physics Inc.",
         "track": "Therapy",
-        "prestige": 1,
-        "research_activity": 1,
+        "historical_desirability_std": null,
         "historical_group": null,
         "historical_applicant_ratio_mean": null,
         "historical_applicant_ratio_std": null,
@@ -7178,8 +7022,7 @@
     {
         "program_name": "Waterloo Regional Health Network",
         "track": "Therapy",
-        "prestige": 3,
-        "research_activity": 3,
+        "historical_desirability_std": null,
         "historical_group": null,
         "historical_applicant_ratio_mean": null,
         "historical_applicant_ratio_std": null,
@@ -7224,8 +7067,7 @@
     {
         "program_name": "Halifax Radiation Oncology Physics Residency Program",
         "track": "Therapy",
-        "prestige": 3,
-        "research_activity": 3,
+        "historical_desirability_std": null,
         "historical_group": null,
         "historical_applicant_ratio_mean": null,
         "historical_applicant_ratio_std": null,
@@ -7270,8 +7112,7 @@
     {
         "program_name": "University of Florida Health Proton Therapy Institute",
         "track": "Therapy",
-        "prestige": 4,
-        "research_activity": 5,
+        "historical_desirability_std": null,
         "historical_group": null,
         "historical_applicant_ratio_mean": 0.21495327102803738,
         "historical_applicant_ratio_std": 0,
@@ -7316,8 +7157,7 @@
     {
         "program_name": "Advanced Medical Physics Inc.",
         "track": "Therapy",
-        "prestige": 1,
-        "research_activity": 1,
+        "historical_desirability_std": null,
         "historical_group": null,
         "historical_applicant_ratio_mean": null,
         "historical_applicant_ratio_std": null,
@@ -7362,8 +7202,7 @@
     {
         "program_name": "University of Chicago Medical Center (Therapy)",
         "track": "Therapy",
-        "prestige": 5,
-        "research_activity": 5,
+        "historical_desirability_std": null,
         "historical_group": null,
         "historical_applicant_ratio_mean": 0.31697906623050154,
         "historical_applicant_ratio_std": 0.11310060145115755,
@@ -7400,7 +7239,7 @@
         "positions_2027": 2,
         "applications_received_2027": null,
         "match_code_2027": null,
-        "phd_2027": false,
+        "phd_2027": true,
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": 0.5841014291352556
@@ -7408,8 +7247,7 @@
     {
         "program_name": "Cleveland Clinic (Imaging)",
         "track": "Imaging",
-        "prestige": 5,
-        "research_activity": 4,
+        "historical_desirability_std": null,
         "historical_group": null,
         "historical_applicant_ratio_mean": 0.10829711287615394,
         "historical_applicant_ratio_std": 0.025526428876141684,
@@ -7454,8 +7292,7 @@
     {
         "program_name": "Cross Cancer Institute - University of Alberta",
         "track": "Therapy",
-        "prestige": 4,
-        "research_activity": 5,
+        "historical_desirability_std": null,
         "historical_group": null,
         "historical_applicant_ratio_mean": null,
         "historical_applicant_ratio_std": null,
@@ -7500,8 +7337,7 @@
     {
         "program_name": "Memorial Sloan Kettering (Therapy) (2 years)",
         "track": "Therapy",
-        "prestige": 5,
-        "research_activity": 5,
+        "historical_desirability_std": null,
         "historical_group": null,
         "historical_applicant_ratio_mean": null,
         "historical_applicant_ratio_std": null,
@@ -7546,8 +7382,7 @@
     {
         "program_name": "University of Toledo",
         "track": "Therapy",
-        "prestige": 3,
-        "research_activity": 3,
+        "historical_desirability_std": null,
         "historical_group": null,
         "historical_applicant_ratio_mean": null,
         "historical_applicant_ratio_std": null,
@@ -7592,8 +7427,7 @@
     {
         "program_name": "Lykes Radiation Pavilion BayCare-Morton Plant Hospital",
         "track": "Therapy",
-        "prestige": 2,
-        "research_activity": 2,
+        "historical_desirability_std": null,
         "historical_group": null,
         "historical_applicant_ratio_mean": null,
         "historical_applicant_ratio_std": null,
@@ -7638,8 +7472,7 @@
     {
         "program_name": "Ochsner Health",
         "track": "Therapy",
-        "prestige": 3,
-        "research_activity": 2,
+        "historical_desirability_std": null,
         "historical_group": null,
         "historical_applicant_ratio_mean": null,
         "historical_applicant_ratio_std": null,
@@ -7684,8 +7517,7 @@
     {
         "program_name": "Moffitt Cancer Center",
         "track": "Therapy",
-        "prestige": 4,
-        "research_activity": 5,
+        "historical_desirability_std": null,
         "historical_group": null,
         "historical_applicant_ratio_mean": 0.3378737495615643,
         "historical_applicant_ratio_std": 0.03180700848490583,
@@ -7730,8 +7562,7 @@
     {
         "program_name": "University of Florida (Imaging)",
         "track": "Imaging",
-        "prestige": 4,
-        "research_activity": 3,
+        "historical_desirability_std": null,
         "historical_group": null,
         "historical_applicant_ratio_mean": 0.07413915664333966,
         "historical_applicant_ratio_std": 0.01440417235568605,
@@ -7776,8 +7607,7 @@
     {
         "program_name": "University of Kentucky Medical Center (Imaging)",
         "track": "Imaging",
-        "prestige": 3,
-        "research_activity": 3,
+        "historical_desirability_std": null,
         "historical_group": null,
         "historical_applicant_ratio_mean": null,
         "historical_applicant_ratio_std": null,
@@ -7822,8 +7652,7 @@
     {
         "program_name": "West Physics",
         "track": "Imaging",
-        "prestige": 1,
-        "research_activity": 1,
+        "historical_desirability_std": null,
         "historical_group": null,
         "historical_applicant_ratio_mean": null,
         "historical_applicant_ratio_std": null,
@@ -7868,8 +7697,7 @@
     {
         "program_name": "University of California Los Angeles",
         "track": "Therapy",
-        "prestige": 5,
-        "research_activity": 4,
+        "historical_desirability_std": null,
         "historical_group": null,
         "historical_applicant_ratio_mean": 0.3308492085849086,
         "historical_applicant_ratio_std": 0.04703020372913275,
@@ -7914,8 +7742,7 @@
     {
         "program_name": "University of Colorado Denver",
         "track": "Therapy",
-        "prestige": 4,
-        "research_activity": 5,
+        "historical_desirability_std": null,
         "historical_group": null,
         "historical_applicant_ratio_mean": 0.4322539089777889,
         "historical_applicant_ratio_std": 0.04878759652186023,
@@ -7960,8 +7787,7 @@
     {
         "program_name": "University of Kentucky Medical Center (Therapy)",
         "track": "Therapy",
-        "prestige": 3,
-        "research_activity": 3,
+        "historical_desirability_std": null,
         "historical_group": null,
         "historical_applicant_ratio_mean": null,
         "historical_applicant_ratio_std": null,
@@ -8006,8 +7832,7 @@
     {
         "program_name": "Weill Cornell Medicine",
         "track": "Therapy",
-        "prestige": 5,
-        "research_activity": 5,
+        "historical_desirability_std": null,
         "historical_group": null,
         "historical_applicant_ratio_mean": 0.24358328110950656,
         "historical_applicant_ratio_std": 0.08003187924034767,
@@ -8052,8 +7877,7 @@
     {
         "program_name": "Rush University Medical Center",
         "track": "Therapy",
-        "prestige": 4,
-        "research_activity": 5,
+        "historical_desirability_std": null,
         "historical_group": null,
         "historical_applicant_ratio_mean": 0.13230660798754143,
         "historical_applicant_ratio_std": 0.04448357371325441,
@@ -8098,8 +7922,7 @@
     {
         "program_name": "Ireland Radiation Oncology Physics",
         "track": "Therapy",
-        "prestige": 3,
-        "research_activity": 3,
+        "historical_desirability_std": null,
         "historical_group": null,
         "historical_applicant_ratio_mean": null,
         "historical_applicant_ratio_std": null,
@@ -8144,8 +7967,7 @@
     {
         "program_name": "Mayo Clinic Forida",
         "track": "Therapy",
-        "prestige": 5,
-        "research_activity": 5,
+        "historical_desirability_std": null,
         "historical_group": null,
         "historical_applicant_ratio_mean": null,
         "historical_applicant_ratio_std": null,
@@ -8190,8 +8012,7 @@
     {
         "program_name": "University of Pennsylvania (Therapy) 3 years",
         "track": "Therapy",
-        "prestige": 5,
-        "research_activity": 5,
+        "historical_desirability_std": null,
         "historical_group": "penn_therapy",
         "historical_applicant_ratio_mean": null,
         "historical_applicant_ratio_std": null,
@@ -8231,13 +8052,12 @@
         "phd_2027": true,
         "positions_this_year": null,
         "positions_raw": null,
-        "historical_desirability": 0.1905964943199394
+        "historical_desirability": 0.7476948927914642
     },
     {
         "program_name": "Fox Chase Cancer Center",
         "track": "Therapy",
-        "prestige": 4,
-        "research_activity": 5,
+        "historical_desirability_std": null,
         "historical_group": null,
         "historical_applicant_ratio_mean": 0.22788494694219863,
         "historical_applicant_ratio_std": 0.017498606402238114,
@@ -8282,8 +8102,7 @@
     {
         "program_name": "Baylor College of Medicine",
         "track": "Therapy",
-        "prestige": 4,
-        "research_activity": 4,
+        "historical_desirability_std": null,
         "historical_group": null,
         "historical_applicant_ratio_mean": null,
         "historical_applicant_ratio_std": null,
@@ -8328,8 +8147,7 @@
     {
         "program_name": "Beaumont University Hospital/Corewell Health",
         "track": "Therapy",
-        "prestige": 3,
-        "research_activity": 4,
+        "historical_desirability_std": null,
         "historical_group": null,
         "historical_applicant_ratio_mean": null,
         "historical_applicant_ratio_std": null,
@@ -8374,8 +8192,7 @@
     {
         "program_name": "Genesis Healthcare Partners and Affiliate",
         "track": "Therapy",
-        "prestige": 2,
-        "research_activity": 2,
+        "historical_desirability_std": null,
         "historical_group": null,
         "historical_applicant_ratio_mean": null,
         "historical_applicant_ratio_std": null,
@@ -8420,8 +8237,7 @@
     {
         "program_name": "McGill University",
         "track": "Therapy",
-        "prestige": 5,
-        "research_activity": 5,
+        "historical_desirability_std": null,
         "historical_group": null,
         "historical_applicant_ratio_mean": null,
         "historical_applicant_ratio_std": null,
@@ -8466,8 +8282,7 @@
     {
         "program_name": "Memorial Sloan Kettering (Imaging)",
         "track": "Imaging",
-        "prestige": 5,
-        "research_activity": 5,
+        "historical_desirability_std": null,
         "historical_group": null,
         "historical_applicant_ratio_mean": null,
         "historical_applicant_ratio_std": null,
@@ -8512,8 +8327,7 @@
     {
         "program_name": "Michigan Healthcare Professionals Radiation Oncology Institute",
         "track": "Therapy",
-        "prestige": 3,
-        "research_activity": 3,
+        "historical_desirability_std": null,
         "historical_group": null,
         "historical_applicant_ratio_mean": null,
         "historical_applicant_ratio_std": null,
@@ -8558,8 +8372,7 @@
     {
         "program_name": "Minneapolis Radiation Oncology",
         "track": "Therapy",
-        "prestige": 2,
-        "research_activity": 1,
+        "historical_desirability_std": null,
         "historical_group": null,
         "historical_applicant_ratio_mean": null,
         "historical_applicant_ratio_std": null,
@@ -8604,8 +8417,7 @@
     {
         "program_name": "Northern Ontario School of Medicine University",
         "track": "Therapy",
-        "prestige": 3,
-        "research_activity": 3,
+        "historical_desirability_std": null,
         "historical_group": null,
         "historical_applicant_ratio_mean": null,
         "historical_applicant_ratio_std": null,
@@ -8650,8 +8462,7 @@
     {
         "program_name": "Provision Healthcare and Erlanger Healthcare",
         "track": "Therapy",
-        "prestige": 3,
-        "research_activity": 3,
+        "historical_desirability_std": null,
         "historical_group": null,
         "historical_applicant_ratio_mean": 0.0967741935483871,
         "historical_applicant_ratio_std": 0,
@@ -8696,8 +8507,7 @@
     {
         "program_name": "Stony Brook University Medical Center (Imaging)",
         "track": "Imaging",
-        "prestige": 4,
-        "research_activity": 3,
+        "historical_desirability_std": null,
         "historical_group": null,
         "historical_applicant_ratio_mean": null,
         "historical_applicant_ratio_std": null,
@@ -8742,8 +8552,7 @@
     {
         "program_name": "Stony Brook University Medical Center (Therapy)",
         "track": "Therapy",
-        "prestige": 4,
-        "research_activity": 3,
+        "historical_desirability_std": null,
         "historical_group": null,
         "historical_applicant_ratio_mean": null,
         "historical_applicant_ratio_std": null,
@@ -8788,8 +8597,7 @@
     {
         "program_name": "West Virginia University",
         "track": "Therapy",
-        "prestige": 3,
-        "research_activity": 2,
+        "historical_desirability_std": null,
         "historical_group": null,
         "historical_applicant_ratio_mean": null,
         "historical_applicant_ratio_std": null,
@@ -8834,8 +8642,7 @@
     {
         "program_name": "World Wide Medical Physics",
         "track": "Therapy",
-        "prestige": 1,
-        "research_activity": 1,
+        "historical_desirability_std": null,
         "historical_group": null,
         "historical_applicant_ratio_mean": null,
         "historical_applicant_ratio_std": null,
@@ -8880,8 +8687,7 @@
     {
         "program_name": "Memorial Sloan Kettering (Therapy) (4 years)",
         "track": "Therapy",
-        "prestige": 5,
-        "research_activity": 5,
+        "historical_desirability_std": null,
         "historical_group": null,
         "historical_applicant_ratio_mean": null,
         "historical_applicant_ratio_std": null,
@@ -8926,8 +8732,7 @@
     {
         "program_name": "BC Cancer- Prince George",
         "track": "Therapy",
-        "prestige": 3,
-        "research_activity": 3,
+        "historical_desirability_std": null,
         "historical_group": "bc_cancer",
         "historical_applicant_ratio_mean": null,
         "historical_applicant_ratio_std": null,
@@ -8967,13 +8772,12 @@
         "phd_2027": false,
         "positions_this_year": null,
         "positions_raw": null,
-        "historical_desirability": 0.043421054562837375
+        "historical_desirability": 0.13915495642648482
     },
     {
         "program_name": "BC Cancer- Surrey",
         "track": "Therapy",
-        "prestige": 3,
-        "research_activity": 3,
+        "historical_desirability_std": null,
         "historical_group": "bc_cancer",
         "historical_applicant_ratio_mean": null,
         "historical_applicant_ratio_std": null,
@@ -9013,13 +8817,12 @@
         "phd_2027": false,
         "positions_this_year": null,
         "positions_raw": null,
-        "historical_desirability": 0.043421054562837375
+        "historical_desirability": 0.13915495642648482
     },
     {
         "program_name": "BC Cancer- Abbotsford",
         "track": "Therapy",
-        "prestige": 3,
-        "research_activity": 3,
+        "historical_desirability_std": null,
         "historical_group": "bc_cancer",
         "historical_applicant_ratio_mean": null,
         "historical_applicant_ratio_std": null,
@@ -9059,13 +8862,12 @@
         "phd_2027": false,
         "positions_this_year": null,
         "positions_raw": null,
-        "historical_desirability": 0.043421054562837375
+        "historical_desirability": 0.13915495642648482
     },
     {
         "program_name": "BC Cancer- Kelowna",
         "track": "Therapy",
-        "prestige": 3,
-        "research_activity": 3,
+        "historical_desirability_std": null,
         "historical_group": "bc_cancer",
         "historical_applicant_ratio_mean": null,
         "historical_applicant_ratio_std": null,
@@ -9105,13 +8907,12 @@
         "phd_2027": false,
         "positions_this_year": null,
         "positions_raw": null,
-        "historical_desirability": 0.043421054562837375
+        "historical_desirability": 0.13915495642648482
     },
     {
         "program_name": "BC Cancer- Victoria",
         "track": "Therapy",
-        "prestige": 3,
-        "research_activity": 3,
+        "historical_desirability_std": null,
         "historical_group": "bc_cancer",
         "historical_applicant_ratio_mean": null,
         "historical_applicant_ratio_std": null,
@@ -9151,13 +8952,12 @@
         "phd_2027": false,
         "positions_this_year": null,
         "positions_raw": null,
-        "historical_desirability": 0.043421054562837375
+        "historical_desirability": 0.13915495642648482
     },
     {
         "program_name": "Corewell Health William Beaumont Hospital",
         "track": "Imaging",
-        "prestige": 3,
-        "research_activity": 3,
+        "historical_desirability_std": null,
         "historical_group": null,
         "historical_applicant_ratio_mean": null,
         "historical_applicant_ratio_std": null,
@@ -9202,8 +9002,7 @@
     {
         "program_name": "Corwin Health Physics Inc.",
         "track": "Imaging",
-        "prestige": 1,
-        "research_activity": 1,
+        "historical_desirability_std": null,
         "historical_group": null,
         "historical_applicant_ratio_mean": 0.0873015873015873,
         "historical_applicant_ratio_std": 0,
@@ -9248,8 +9047,7 @@
     {
         "program_name": "Medical Physics Consultants Inc.",
         "track": "Imaging",
-        "prestige": 1,
-        "research_activity": 1,
+        "historical_desirability_std": null,
         "historical_group": null,
         "historical_applicant_ratio_mean": null,
         "historical_applicant_ratio_std": null,
@@ -9294,8 +9092,7 @@
     {
         "program_name": "Naval Medical Center Portsmouth",
         "track": "Imaging",
-        "prestige": 2,
-        "research_activity": 2,
+        "historical_desirability_std": null,
         "historical_group": null,
         "historical_applicant_ratio_mean": null,
         "historical_applicant_ratio_std": null,
@@ -9340,8 +9137,7 @@
     {
         "program_name": "PMIO",
         "track": "Imaging",
-        "prestige": 1,
-        "research_activity": 1,
+        "historical_desirability_std": null,
         "historical_group": null,
         "historical_applicant_ratio_mean": null,
         "historical_applicant_ratio_std": null,
@@ -9386,8 +9182,7 @@
     {
         "program_name": "Southern California Permanente Medical Group",
         "track": "Imaging",
-        "prestige": 3,
-        "research_activity": 2,
+        "historical_desirability_std": null,
         "historical_group": null,
         "historical_applicant_ratio_mean": 0.1407942238267148,
         "historical_applicant_ratio_std": 0,
@@ -9432,8 +9227,7 @@
     {
         "program_name": "Thomas Jefferson University Hospital- Jefferson Asplundh",
         "track": "Therapy",
-        "prestige": 3,
-        "research_activity": 4,
+        "historical_desirability_std": null,
         "historical_group": "thomas_jefferson",
         "historical_applicant_ratio_mean": null,
         "historical_applicant_ratio_std": null,

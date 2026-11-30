@@ -4,6 +4,8 @@ calibration_metrics.py
 Market-wide calibration statistics.
 """
 
+import pandas as pd
+
 from statistics import mean
 
 from src.analysis.program_demand_metrics import (
@@ -147,14 +149,20 @@ def compute_calibration_metrics(
         )
     )
 
-    year=config.year
+    validation_year = year
 
-    demand_validation = (
-        build_program_demand_validation(
+    if year <= 2026:
+        demand_validation = build_program_demand_validation(
             programs,
-            year=year
+            year=year,
         )
-    )
+    else:
+        demand_validation = {
+            "program_demand_validation_df": pd.DataFrame(),
+            "error_summary": {},
+            "overall_error": 0.0,
+            "group_validation_df": pd.DataFrame(),
+        }
 
     distribution_analysis = (
         build_application_distribution_analysis(
@@ -343,17 +351,20 @@ def compute_calibration_metrics(
         "applications_per_program":
             applications_per_program,
 
-        "applications_received_per_position":
-            (
-                sum(
-                    len(program.applicants)
-                    for program in programs.values()
-                )
-                /
-                total_positions
-                if total_positions > 0
-                else None
-            ),
+        "applications_received_per_position": (
+            sum(
+                len(program.applicants)
+                for program in programs.values()
+                if len(program.applicants) > 0
+            )
+            / sum(
+                program.positions
+                for program in programs.values()
+                if len(program.applicants) > 0
+            )
+            if any(len(program.applicants) > 0 for program in programs.values())
+            else None
+        ),
 
         "program_applications":
             program_demand[
@@ -365,25 +376,60 @@ def compute_calibration_metrics(
                 "program_demand_df"
             ],
 
-        "program_demand_2020_df":
-            demand_validation[
-                "program_demand_2020_df"
-            ],
+        # "program_demand_2020_df":
+        #     demand_validation[
+        #         "program_demand_2020_df"
+        #     ],
+
+        # "validation_year": validation_year,
+
+        # "program_demand_validation_df":
+        #     demand_validation.get(
+        #         "program_demand_validation_df",
+        #         demand_validation.get("program_demand_2020_df"),
+        #     ),
+
+        # "error_summary":
+        #     demand_validation[
+        #         "error_summary"
+        #     ],
+
+        # "overall_error":
+        #     demand_validation[
+        #         "overall_error"
+        #     ],
+
+        # "group_validation_df":
+        #     demand_validation[
+        #         "group_validation_df"
+        #     ],
+
+        "validation_year":
+            validation_year,
+
+        "program_demand_validation_df":
+            demand_validation.get(
+                "program_demand_validation_df",
+                pd.DataFrame(),
+            ),
 
         "error_summary":
-            demand_validation[
-                "error_summary"
-            ],
+            demand_validation.get(
+                "error_summary",
+                {},
+            ),
 
         "overall_error":
-            demand_validation[
-                "overall_error"
-            ],
+            demand_validation.get(
+                "overall_error",
+                0.0,
+            ),
 
         "group_validation_df":
-            demand_validation[
-                "group_validation_df"
-            ],
+            demand_validation.get(
+                "group_validation_df",
+                pd.DataFrame(),
+            ),
 
         "application_distribution_analysis":
             distribution_analysis,

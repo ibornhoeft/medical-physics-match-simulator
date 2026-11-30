@@ -9,41 +9,13 @@ and converts them into Program objects.
 """
 
 import json
-
 from pathlib import Path
 
+from src.config import SimulationConfig
 from src.program import Program
+from src.data.set_year import get_year_values
 
-from src.data.set_year import (
-    get_year_values,
-)
-
-PROGRAM_DATABASE = (
-    Path("data/programs/programs.json")
-)
-
-
-def compute_desirability(
-    prestige,
-    research_activity,
-):
-    """
-    Convert prestige and research activity
-    into a normalized desirability score.
-
-    Range:
-        0.0 -> 1.0
-    """
-
-    raw_score = (
-        0.8 * prestige
-        +
-        0.2 * research_activity
-    )
-
-    return (
-        raw_score - 1.0
-    ) / 4.0
+PROGRAM_DATABASE = Path("data/programs/programs.json")
 
 
 def determine_positions(
@@ -51,19 +23,10 @@ def determine_positions(
     year,
 ):
     """
-    Convert JSON position information
-    into a usable number.
-
-    Current policy:
-
-        known positions
-            -> use directly
-
-        unknown positions
-            -> assume 0
-
-    Future versions can replace this
-    with a more sophisticated strategy.
+    Convert JSON position information into a usable number.
+    Falls back to positions_2027 (or 1) if the program participated
+    in the Match that year (match_code is not None) but positions
+    was left blank (None).
     """
 
     values = get_year_values(
@@ -71,39 +34,46 @@ def determine_positions(
         year,
     )
 
-    positions = values[
-        "positions"
-    ]
+    positions = values["positions"]
+    match_code = values["match_code"]
 
-    if positions is None:
-        return 0
+    if positions is not None:
+        return int(positions)
 
-    return int(
-        positions
-    )
+    if match_code is not None:
+        fallback_pos = entry.get("positions_2027")
+        if fallback_pos is not None and int(fallback_pos) > 0:
+            return int(fallback_pos)
+        return 1
+
+    return 0
+
 
 def load_programs(
     year=2027,
-    match_only=False,
+    match_only=None,
+    default_desirability_std=None,
+    config: SimulationConfig | None = None,
 ):
     """
     Returns:
-
         dict[int, Program]
     """
+    cfg = config or SimulationConfig()
+    if match_only is None:
+        match_only = cfg.match_only
+    if default_desirability_std is None:
+        default_desirability_std = cfg.default_desirability_std
+
 
     with open(
         PROGRAM_DATABASE,
         "r",
         encoding="utf-8",
     ) as f:
-
-        data = json.load(
-            f
-        )
+        data = json.load(f)
 
     programs = {}
-
     program_id = 0
 
     for entry in data:
@@ -113,9 +83,7 @@ def load_programs(
         )
 
         if match_only:
-
             if year_match_code is None:
-
                 continue
 
         positions = determine_positions(
@@ -123,9 +91,7 @@ def load_programs(
             year,
         )
 
-        # Ignore programs that
-        # are not recruiting.
-
+        # Ignore programs that are not recruiting.
         if positions == 0:
             continue
 
@@ -134,14 +100,10 @@ def load_programs(
         )
 
         if desirability is None:
-
             desirability = (
-                compute_desirability(
-                    entry["prestige"],
-                    entry[
-                        "research_activity"
-                    ],
-                )
+                cfg.new_imaging_desirability
+                if entry.get("track") == "Imaging"
+                else cfg.new_therapy_desirability
             )
 
         program = Program(
@@ -150,123 +112,61 @@ def load_programs(
             positions=positions,
         )
 
-        program.name = entry[
-            "program_name"
-        ]
-
-        program.track = entry[
-            "track"
-        ]
-
-        program.match_program = (
-            year_match_code is not None
-        )
-
-        program.match_code = (
-            year_match_code
-        )
-
+        program.name = entry["program_name"]
+        program.track = entry["track"]
+        program.match_program = year_match_code is not None
+        program.match_code = year_match_code
         program.phd_required = entry.get(
             f"phd_{year}",
             False,
         )
-
-        program.historical_group = (
-            entry.get(
-                "historical_group"
-            )
+        program.historical_group = entry.get(
+            "historical_group"
         )
 
-
-        for year in range(2020, 2028):
-
+        for y in range(2020, 2028):
             setattr(
                 program,
-                f"positions_{year}",
-                entry.get(
-                    f"positions_{year}"
-                ),
+                f"positions_{y}",
+                entry.get(f"positions_{y}"),
             )
-
             setattr(
                 program,
-                f"applications_received_{year}",
-                entry.get(
-                    f"applications_received_{year}"
-                ),
+                f"applications_received_{y}",
+                entry.get(f"applications_received_{y}"),
             )
-
             setattr(
                 program,
-                f"match_code_{year}",
-                entry.get(
-                    f"match_code_{year}"
-                ),
+                f"match_code_{y}",
+                entry.get(f"match_code_{y}"),
             )
-
             setattr(
                 program,
-                f"phd_{year}",
-                entry.get(
-                    f"phd_{year}",
-                    False,
-                ),
+                f"phd_{y}",
+                entry.get(f"phd_{y}", False),
             )
 
-        program.prestige = entry[
-            "prestige"
-        ]
-
-        program.research_activity = (
-            entry[
-                "research_activity"
-            ]
+        program.positions_raw = entry.get("positions_raw")
+        program.historical_desirability = entry.get("historical_desirability")
+        program.historical_sample_size = entry.get("historical_sample_size", 0)
+        program.historical_reliability = entry.get(
+            "historical_reliability",
+            "Missing",
         )
 
-        program.positions_raw = (
-            entry[
-                "positions_raw"
-            ]
-        )
+        # ratio_std = entry.get("historical_applicant_ratio_std")
+        # if ratio_std is not None and ratio_std > 0:
+        #     program.desirability_std = ratio_std / 0.542678
+        # else:
+        #     program.desirability_std = default_desirability_std
 
-        program.historical_desirability = (
-            entry.get(
-                "historical_desirability"
-            )
-        )
+        desirability_std = entry.get("historical_desirability_std")
+        if desirability_std is not None and desirability_std > 0:
+            program.desirability_std = desirability_std
+        else:
+            program.desirability_std = default_desirability_std
 
-        program.historical_sample_size = (
-            entry.get(
-                "historical_sample_size",
-                0,
-            )
-        )
-
-        program.historical_reliability = (
-            entry.get(
-                "historical_reliability",
-                "Missing",
-            )
-        )
-
-        programs[
-            program_id
-        ] = program
-
+        programs[program_id] = program
         program_id += 1
-
-    # print()
-
-    # print(
-    #     f"Loaded "
-    #     f"{len(programs)} "
-    #     f"active programs."
-    # )
-
-    # print()
-
-    print(
-        f"Loaded {len(programs)} programs."
-    )
 
     return programs

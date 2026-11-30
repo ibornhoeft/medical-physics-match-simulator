@@ -117,6 +117,7 @@ def build_histogram_with_fits(
         # )
         go.Histogram(
             x=values,
+            histnorm="probability density",
             autobinx=True,
             name="Observed Data",
             opacity=0.70,
@@ -216,6 +217,25 @@ def build_histogram_with_fits(
                 name="Weibull",
             )
         )
+
+    except Exception:
+        pass
+
+    try:
+        mean_val = np.mean(values)
+        var_val = np.var(values, ddof=1)
+        if var_val > mean_val and mean_val > 0:
+            r = (mean_val ** 2) / (var_val - mean_val)
+            p = r / (r + mean_val)
+            k_grid = np.arange(int(values.min()), int(values.max()) + 1)
+            fig.add_trace(
+                go.Scatter(
+                    x=k_grid,
+                    y=stats.nbinom.pmf(k_grid, r, p),
+                    mode="lines",
+                    name="Negative Binomial",
+                )
+            )
 
     except Exception:
         pass

@@ -2,63 +2,51 @@
 app.py
 
 Medical Physics Residency Match Simulator
-
-Streamlit frontend.
+Streamlit frontend entrypoint.
 """
 
-from collections import Counter
-from pathlib import Path
-import csv
-import time
-
-import pandas as pd
+import json
 import streamlit as st
 
 from src.config import SimulationConfig
-from src.simulation import run_single_simulation
+from src.data.program_repository import get_program_names
+from src.version import get_version
 
-from src.version import (
-    get_version,
-)
-
-from src.ui.preferences_editor import (
-    render_preferences_editor,
-)
-
-from src.ui.calibration_dashboard import (
-    render_calibration_dashboard,
-)
-
-from src.analysis.calibration_metrics import (
-    compute_calibration_metrics,
-)
-
-from src.ui.program_demand_dashboard import (
-    render_program_demand_dashboard,
-)
-
+from src.ui.simulation_runner_view import render_simulation_runner_view
+from src.ui.program_explorer import render_program_explorer
+from src.ui.preferences_editor import render_preferences_editor
+from src.ui.strength_estimator import render_strength_estimator
+from src.ui.calibration_dashboard import render_calibration_dashboard
+from src.ui.program_demand_dashboard import render_program_demand_dashboard
 from src.ui.program_demand_validation_dashboard import (
-    render_program_demand_validation_dashboard
+    render_program_demand_validation_dashboard,
 )
-
-from src.ui.application_distribution_dashboard import (
-    render_application_distribution_dashboard,
-)
-
 from src.ui.historical_distribution_dashboard import (
-    render_historical_distribution_dashboard
+    render_historical_distribution_dashboard,
 )
+from src.ui.distribution_fit_dashboard import render_distribution_fit_dashboard
 
-from src.analysis.historical_distribution_analysis import (
-    build_historical_distribution_analysis,
-)
+default_cfg = SimulationConfig()
 
-from src.ui.distribution_fit_dashboard import (
-    render_distribution_fit_dashboard,
-)
-
-from src.data.program_repository import (
-    get_program_names, 
+year = default_cfg.year
+avg_applications_per_applicant = default_cfg.avg_applications_per_applicant
+interviews_per_position = default_cfg.interviews_per_position
+max_interviews_per_applicant = default_cfg.max_interviews_per_applicant
+program_rank_rate = default_cfg.program_rank_rate
+phd_applicant_rate = default_cfg.phd_applicant_rate
+application_distribution = default_cfg.application_distribution
+screening_noise_std = default_cfg.screening_noise_std
+interview_noise_std = default_cfg.interview_noise_std
+ranking_noise_std = default_cfg.ranking_noise_std
+application_dispersion = default_cfg.application_dispersion
+default_desirability_std = default_cfg.default_desirability_std
+program_weight_noise_std = default_cfg.program_weight_noise_std
+interview_desirability_slope = default_cfg.interview_desirability_slope
+applicant_rank_rate = default_cfg.applicant_rank_rate
+applicant_rank_rate_std = default_cfg.applicant_rank_rate_std
+preference_noise_range = (
+    default_cfg.preference_noise_min,
+    default_cfg.preference_noise_max,
 )
 
 st.set_page_config(
@@ -66,621 +54,321 @@ st.set_page_config(
     layout="wide",
 )
 
-# st.title(
-#     "Medical Physics Residency Match Simulator"
-# )
+st.caption(f"Simulator Version {get_version()}")
 
-tab1, tab2, tab3, tab4, tab5, tab6, tab7, tab8, tab9, tab10 = st.tabs(
-    [
-        "Personalized Simulation",
-        "Program Explorer",
-        "Simulation History",
-        "My Ranking List",
-        "Calibration Diagnostics",
-        "Program Demand",
-        "Historical Demand Validation",
-        "Application Distribution Analysis",
-        "Historical Application Distribution Analysis",
-        "Distribution Fit Analysis"
-    ]
+# Sidebar Parameters
+program_names = get_program_names()
+max_applications = max(1, len(program_names))
+
+st.sidebar.header("Simulation Parameters")
+
+use_two_factor_strength = st.sidebar.checkbox(
+    "Two-Factor Strength (Research vs. Clinical)",
+    value=default_cfg.use_two_factor_strength,
+    help="Evaluate research-focused and clinical-focused programs using separate Research and Clinical percentiles.",
 )
 
-st.caption(
-        f"Simulator Version {get_version()}"
+if use_two_factor_strength:
+    research_strength = st.sidebar.slider(
+        "Research Strength",
+        min_value=0.10,
+        max_value=0.99,
+        value=st.session_state.get(
+            "sidebar_research_strength", default_cfg.research_strength
+        ),
+        step=0.05,
+        key="sidebar_research_strength",
     )
-
-with tab1:
-
-    st.subheader(
-        "Run Personalized Simulation"
+    clinical_strength = st.sidebar.slider(
+        "Clinical Strength",
+        min_value=0.05,
+        max_value=0.95,
+        value=st.session_state.get(
+            "sidebar_clinical_strength", default_cfg.clinical_strength
+        ),
+        step=0.05,
+        key="sidebar_clinical_strength",
     )
-
-    st.markdown(
-        """
-    Personalized Monte Carlo simulation using
-    your application list and ranking preferences.
-    """
-    )
-
-    #
-    # Sidebar
-    #
-
-    program_names = get_program_names()
-
-    max_applications = len(
-        program_names
-    )
-
-    st.sidebar.header(
-        "Simulation Parameters"
-    )
-
+    applicant_strength = round(0.5 * (research_strength + clinical_strength), 2)
+else:
     applicant_strength = st.sidebar.slider(
         "Applicant Strength",
         min_value=0.20,
-        max_value=0.90,
-        value=0.50,
+        max_value=0.95,
+        value=default_cfg.applicant_strength,
         step=0.05,
+        help="Estimated competitiveness percentile (e.g. 0.70 = 70th percentile).",
+    )
+    research_strength = applicant_strength
+    clinical_strength = applicant_strength
+
+num_applicants = st.sidebar.number_input(
+    "Applicants",
+    min_value=100,
+    max_value=1000,
+    value=default_cfg.num_applicants,
+    step=1,
+)
+
+trials = st.sidebar.number_input(
+    "Trials",
+    min_value=10,
+    max_value=10000,
+    value=250,
+    step=10,
+)
+
+pool_matching_runs = st.sidebar.checkbox(
+    "Pool with matching SQLite runs",
+    value=True,
+    help="Automatically combine new trials with past SQLite runs that used identical parameters and ranking list.",
+)
+
+st.sidebar.divider()
+
+calibration_mode = st.sidebar.checkbox(
+    "Calibration Mode",
+    value=False,
+    help="Enable historical cycle replay (2020-2026) and model validation dashboards.",
+)
+
+if calibration_mode:
+    st.sidebar.subheader("Calibration & Replay Settings")
+
+    year = st.sidebar.selectbox(
+        "Match Cycle Year",
+        options=list(range(2026, 2019, -1)),
+        index=0,
     )
 
-    num_applicants = st.sidebar.number_input(
-        "Applicants",
-        min_value=100,
-        max_value=1000,
-        value=441,
+    with open("data/match_statistics/match_statistics.json", "r", encoding="utf-8") as f:
+        match_stats = json.load(f)
+    year_stats = match_stats.get(str(year), {})
+    if "participating_applicants" in year_stats:
+        num_applicants = year_stats["participating_applicants"]
+        st.sidebar.info(
+            f"Using {year} actual participating applicants: {num_applicants}"
+        )
+
+        avg_applications_per_applicant = st.sidebar.number_input(
+        "Avg Applications / Applicant",
+        min_value=1.0,
+        max_value=float(max_applications),
+        value=default_cfg.avg_applications_per_applicant,
+        step=0.1,
+    )
+
+    interviews_per_position = st.sidebar.slider(
+        "Interviews Per Position",
+        min_value=2.0,
+        max_value=20.0,
+        value=float(default_cfg.interviews_per_position),
+        step=0.10,
+    )
+
+    interview_desirability_slope = st.sidebar.slider(
+        "Interview Desirability Slope",
+        min_value=0.00,
+        max_value=1.00,
+        value=float(default_cfg.interview_desirability_slope),
+        step=0.05,
+        help="Scales interviews per position up for high-desirability programs and down for low-desirability programs.",
+    )
+
+    max_interviews_per_applicant = st.sidebar.slider(
+        "Max Interviews / Applicant",
+        min_value=10,
+        max_value=40,
+        value=int(default_cfg.max_interviews_per_applicant),
         step=1,
     )
 
-    avg_applications_per_applicant = (
-        st.sidebar.number_input(
-            "Avg Applications / Applicant",
-            min_value=1.0,
-            max_value=float(max_applications),
-            value=25.3,
-            step=0.1,
-            help=(
-                "Average number of applications "
-                "submitted by each applicant."
-            )
-        )
+    program_rank_rate = st.sidebar.slider(
+        "Program Rank Rate",
+        min_value=0.50,
+        max_value=1.00,
+        value=float(default_cfg.program_rank_rate),
+        step=0.01,
     )
 
-    interviews_per_position = (
-        st.sidebar.slider(
-            "Interviews Per Position",
-            min_value=2.0,
-            max_value=20.0,
-            value=15.25,
-            step=0.25,
-        )
+    applicant_rank_rate = st.sidebar.slider(
+        "Applicant Rank Rate",
+        min_value=0.50,
+        max_value=1.00,
+        value=float(default_cfg.applicant_rank_rate),
+        step=0.01,
+        help="Average probability that a simulated applicant ranks a program they interviewed with.",
     )
 
-    program_rank_rate = (
-        st.sidebar.slider(
-            "Program Rank Rate",
-            min_value=0.50,
-            max_value=1.00,
-            value=0.85,
-            step=0.01,
-        )
+    applicant_rank_rate_std = st.sidebar.slider(
+        "Applicant Rank Rate Noise",
+        min_value=0.00,
+        max_value=0.25,
+        value=float(default_cfg.applicant_rank_rate_std),
+        step=0.01,
+        help="Applicant-to-applicant variation in how picky they are after interviewing.",
     )
 
-    screening_noise_std = (
-        st.sidebar.slider(
-            "Screening Noise",
-            min_value=0.0,
-            max_value=1.0,
-            value=0.25,
-            step=0.05,
-        )
+    phd_applicant_rate = st.sidebar.slider(
+        "PhD Applicant Share",
+        min_value=0.0,
+        max_value=1.0,
+        value=default_cfg.phd_applicant_rate,
+        step=0.05,
     )
 
-    interview_noise_std = (
-            st.sidebar.slider(
-                "Interview Count Noise",
-                min_value=0.0,
-                max_value=1.0,
-                value=0.15,
-                step=0.05,
-            )
-        )
-
-    ranking_noise_std = (
-        st.sidebar.slider(
-            "Ranking Noise",
-            min_value=0.0,
-            max_value=1.0,
-            value=0.50,
-            step=0.05,
-        )
+    application_distribution = st.sidebar.selectbox(
+        "Application Distribution",
+        options=("negative_binomial", "normal"),
+        index=0,
     )
 
-    preference_noise_range = (
-        st.sidebar.slider(
-            "Applicant Preference Noise Range",
-            min_value=0.0,
-            max_value=1.0,
-            value=(0.10, 0.60),
-            step=0.05,
-        )
+    application_dispersion = st.sidebar.slider(
+        "Application Dispersion (Skewness)",
+        min_value=0.50,
+        max_value=10.00,
+        value=float(default_cfg.application_dispersion),
+        step=0.10,
+        help="Lower values create a wider right tail (higher max applications); higher values tighten counts around the mean.",
     )
 
-    preference_noise_min = (
-        preference_noise_range[0]
+    default_desirability_std = st.sidebar.slider(
+        "Program Desirability Noise",
+        min_value=0.00,
+        max_value=0.30,
+        value=float(default_cfg.default_desirability_std),
+        step=0.01,
+        help="Trial-to-trial variation in perceived program desirability.",
     )
 
-    preference_noise_max = (
-        preference_noise_range[1]
+    screening_noise_std = st.sidebar.slider(
+        "Screening Noise",
+        min_value=0.0,
+        max_value=1.0,
+        value=default_cfg.screening_noise_std,
+        step=0.05,
     )
 
-    trials = st.sidebar.number_input(
-        "Trials",
-        min_value=10,
-        max_value=10000,
-        value=100,
-        step=10,
+    interview_noise_std = st.sidebar.slider(
+        "Interview Count Noise",
+        min_value=0.0,
+        max_value=1.0,
+        value=default_cfg.interview_noise_std,
+        step=0.05,
     )
 
-    application_distribution = (
-        st.sidebar.selectbox(
-            "Application Distribution",
-            options=[
-                "normal",
-                "negative_binomial",
-            ],
-            index=1,
-        )
+    ranking_noise_std = st.sidebar.slider(
+        "Ranking Noise",
+        min_value=0.0,
+        max_value=1.0,
+        value=default_cfg.ranking_noise_std,
+        step=0.05,
     )
 
-    calibration_mode = (
-        st.sidebar.checkbox(
-            "Calibration Mode",
-            value=False,
-            help=(
-                "Replace the personalized "
-                "applicant with an average "
-                "synthetic applicant."
-            ),
-        )
+    program_weight_noise_std = st.sidebar.slider(
+        "Faculty Weight Noise",
+        min_value=0.00,
+        max_value=0.25,
+        value=float(default_cfg.program_weight_noise_std),
+        step=0.01,
+        help="Reviewer-to-reviewer noise in Research vs. Clinical weighting.",
     )
 
-    # match_only = st.sidebar.checkbox(
-    #     "Match Programs Only",
-    #     value=True,
-    # )
-
-    #
-    # Run Button
-    #
-
-    run_button = st.button(
-        "Run Personalized Simulation"
+    preference_noise_range = st.sidebar.slider(
+        "Applicant Preference Noise Range",
+        min_value=0.0,
+        max_value=1.0,
+        value=(default_cfg.preference_noise_min, default_cfg.preference_noise_max),
+        step=0.05,
     )
 
-    if run_button:
+current_cfg = SimulationConfig()
+current_cfg.year = year
+current_cfg.applicant_strength = applicant_strength
+current_cfg.use_two_factor_strength = use_two_factor_strength
+current_cfg.research_strength = research_strength
+current_cfg.clinical_strength = clinical_strength
+current_cfg.num_applicants = num_applicants
+current_cfg.avg_applications_per_applicant = avg_applications_per_applicant
+current_cfg.interviews_per_position = interviews_per_position
+current_cfg.program_rank_rate = program_rank_rate
+current_cfg.phd_applicant_rate = phd_applicant_rate
+current_cfg.screening_noise_std = screening_noise_std
+current_cfg.interview_noise_std = interview_noise_std
+current_cfg.ranking_noise_std = ranking_noise_std
+current_cfg.preference_noise_min = preference_noise_range[0]
+current_cfg.preference_noise_max = preference_noise_range[1]
+current_cfg.application_distribution = application_distribution
+current_cfg.trials = trials
+current_cfg.max_interviews_per_applicant = max_interviews_per_applicant
+current_cfg.application_dispersion = application_dispersion
+current_cfg.default_desirability_std = default_desirability_std
+current_cfg.program_weight_noise_std = program_weight_noise_std
+current_cfg.interview_desirability_slope = interview_desirability_slope
+current_cfg.applicant_rank_rate = applicant_rank_rate
+current_cfg.applicant_rank_rate_std = applicant_rank_rate_std
 
-        start_time = time.perf_counter()
 
-        config = SimulationConfig()
-
-        config.applicant_strength = (
-            applicant_strength
+if calibration_mode:
+    tab_sim, tab_programs, tab_rank, tab_estimator, tab_calibration = st.tabs(
+        (
+            "Simulate Match",
+            "Program Explorer & Tracker",
+            "My Ranking List",
+            "Strength Estimator",
+            "Calibration & Validation",
         )
-
-        config.num_applicants = (
-            num_applicants
+    )
+else:
+    tab_sim, tab_programs, tab_rank, tab_estimator = st.tabs(
+        (
+            "Simulate Match",
+            "Program Explorer & Tracker",
+            "My Ranking List",
+            "Strength Estimator",
         )
+    )
+    tab_calibration = None
 
-        config.avg_applications_per_applicant = (
-            avg_applications_per_applicant
-        )
-
-        config.interviews_per_position = (
-            interviews_per_position
-        )
-
-        config.program_rank_rate = (
-            program_rank_rate
-        )
-
-        config.screening_noise_std = (
-            screening_noise_std
-        )
-
-        config.interview_noise_std = (
-            interview_noise_std
-        )
-
-        config.ranking_noise_std = (
-            ranking_noise_std
-        )
-
-        config.preference_noise_min = (
-            preference_noise_min
-        )
-
-        config.preference_noise_max = (
-            preference_noise_max
-        )
-
-        config.application_distribution = (
-            application_distribution
-        )
-
-        config.trials = trials
-
-        # config.match_only = (
-        #     match_only
-        # )
-
-        matches = 0
-        total_interviews = 0
-        total_matched_rank = 0
-        ranked_matches = 0
-
-        matched_programs = Counter()
-
-        progress_bar = st.progress(
-            0
-        )
-
-        st.write(
-            f"Running {trials} trials"
-        )
-
-        for trial in range(trials):
-
-            result = run_single_simulation(
-                config,
-                personalized=(
-                    not calibration_mode
-                ),
-            )
-
-            total_interviews += (
-                result["interviews"]
-            )
-
-            if result["matched"]:
-
-                matches += 1
-
-                if (
-                    result["matched_program"]
-                    is not None
-                ):
-                    matched_programs[
-                        result["matched_program"]
-                    ] += 1
-
-                if (
-                    result["matched_rank"]
-                    is not None
-                ):
-                    total_matched_rank += (
-                        result["matched_rank"]
-                    )
-                    ranked_matches += 1
-
-            progress_bar.progress(
-                (trial + 1) / trials
-            )
-
-        match_probability = (
-            matches / trials
-        )
-
-        average_interviews = (
-            total_interviews / trials
-        )
-
-        average_matched_rank = None
-
-        if ranked_matches > 0:
-            average_matched_rank = (
-                total_matched_rank
-                / ranked_matches
-            )
-
-        st.session_state[
-            "latest_calibration"
-        ] = {
-            "match_probability":
-                match_probability,
-            "average_interviews":
-                average_interviews,
-            "average_matched_rank":
-                average_matched_rank,
-            "num_applicants":
-                num_applicants,
-            "avg_applications":
-                avg_applications_per_applicant,
-        }
-
-        st.session_state[
-            "latest_calibration_metrics"
-        ] = result[
-            "calibration_metrics"
-        ]
-
-        elapsed = (
-            time.perf_counter()
-            - start_time
-        )
-
-        #
-        # Summary Metrics
-        #
-
-        col1, col2, col3, col4 = (
-            st.columns(4)
-        )
-
-        st.write(
-            f"Matches: {matches}"
-        )
-
-        with col1:
-
-            st.metric(
-                "Match Probability",
-                f"{100 * match_probability:.2f}%"
-            )
-
-        with col2:
-
-            st.metric(
-                "Average Interviews",
-                f"{average_interviews:.2f}"
-            )
-
-        with col3:
-
-            if (
-                average_matched_rank
-                is not None
-            ):
-                st.metric(
-                    "Avg Match Rank",
-                    f"{average_matched_rank:.2f}"
-                )
-            else:
-                st.metric(
-                    "Avg Match Rank",
-                    "N/A"
-                )
-
-        with col4:
-            st.metric(
-                "Runtime (seconds)",
-                f"{elapsed:.1f}"
-            )
-
-        #
-        # Destination Table
-        #
-
-        results = []
-
-        for (
-            program,
-            count,
-        ) in matched_programs.most_common():
-
-            results.append(
-                {
-                    "Program": program,
-                    "Probability": (
-                        count / trials
-                    ),
-                }
-            )
-
-        destination_df = pd.DataFrame(
-            results
-        )
-
-        st.subheader(
-            "Top Match Destinations"
-        )
-
-        st.dataframe(
-            destination_df,
-            width="stretch",
-        )
-
-        #
-        # Save Results
-        #
-
-        output_dir = Path(
-            "data/outputs/ranking_simulations"
-        )
-
-        output_dir.mkdir(
-            parents=True,
-            exist_ok=True,
-        )
-
-        output_file = (
-            output_dir
-            / "streamlit_results.csv"
-        )
-
-        with open(
-            output_file,
-            "w",
-            newline="",
-        ) as csvfile:
-
-            writer = csv.writer(
-                csvfile
-            )
-
-            writer.writerow(
-                [
-                    "program",
-                    "probability",
-                ]
-            )
-
-            for (
-                program,
-                count,
-            ) in matched_programs.items():
-
-                writer.writerow(
-                    [
-                        program,
-                        count / trials,
-                    ]
-                )
-
-        st.success(
-            f"Results saved to {output_file}"
-        )
-
-with tab2:
-
-    st.subheader(
-        "Program Explorer"
+with tab_sim:
+    render_simulation_runner_view(
+        current_cfg=current_cfg,
+        calibration_mode=calibration_mode,
+        pool_matching_runs=pool_matching_runs,
     )
 
-    import json
+with tab_programs:
+    render_program_explorer()
 
-    with open(
-        "data/programs/programs.json",
-        "r",
-        encoding="utf-8",
-    ) as f:
-
-        programs = json.load(f)
-
-    df = pd.DataFrame(
-        programs
-    )
-
-    track_filter = st.multiselect(
-        "Track",
-        options=df["track"].dropna().unique(),
-        default=df["track"].dropna().unique(),
-    )
-
-    df = df[
-        df["track"].isin(
-            track_filter
-        )
-    ]
-
-    st.dataframe(
-        df,
-        width="stretch",
-    )
-
-with tab3:
-
-    st.subheader(
-        "Simulation History"
-    )
-
-    from src.database import (
-        initialize_database,
-    )
-
-    import sqlite3
-
-    initialize_database()
-
-    conn = sqlite3.connect(
-        "data/database/simulation_results.db"
-    )
-
-    query = """
-    SELECT *
-    FROM ranking_simulations
-    ORDER BY timestamp DESC
-    """
-
-    try:
-
-        history_df = pd.read_sql_query(
-            query,
-            conn,
-        )
-
-        if history_df.empty:
-
-            st.info(
-                "No simulation history found yet."
-            )
-
-        else:
-
-            st.dataframe(
-                history_df,
-                width="stretch",
-            )
-
-    except Exception as e:
-
-        st.info(
-            f"No simulation history found yet.\n\n{e}"
-        )
-
-    finally:
-
-        conn.close()
-
-#
-# Tab 4
-#
-
-with tab4:
-
+with tab_rank:
     render_preferences_editor()
 
-#
-# Tab 5
-#
+with tab_estimator:
+    render_strength_estimator()
 
-with tab5:
+if tab_calibration is not None:
+    with tab_calibration:
+        view = st.radio(
+            "Validation View",
+            options=(
+                "Market Calibration",
+                "Program Demand",
+                "Historical Demand Validation",
+                "Historical Distributions (2020-2026)",
+                "Distribution Fit Analysis",
+            ),
+            horizontal=True,
+        )
 
-    render_calibration_dashboard()
+        st.divider()
 
-#
-# Tab 6
-#
-
-with tab6:
-
-    render_program_demand_dashboard()
-
-#
-# Tab 7
-#
-
-with tab7:
-    
-    render_program_demand_validation_dashboard()
-
-#
-# Tab 8
-#
-
-with tab8:
-    render_application_distribution_dashboard()
-
-#
-# Tab 9
-#
-
-with tab9:
-    render_historical_distribution_dashboard()
-
-#
-# Tab 10
-#
-
-with tab10:
-    render_distribution_fit_dashboard()
+        if view == "Market Calibration":
+            render_calibration_dashboard()
+        elif view == "Program Demand":
+            render_program_demand_dashboard()
+        elif view == "Historical Demand Validation":
+            render_program_demand_validation_dashboard()
+        elif view == "Historical Distributions (2020-2026)":
+            render_historical_distribution_dashboard()
+        elif view == "Distribution Fit Analysis":
+            render_distribution_fit_dashboard()

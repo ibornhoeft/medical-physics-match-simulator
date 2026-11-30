@@ -1,115 +1,38 @@
 program,probability
-London Regional Cancer Program,0.007
-Upstate Medical Physics,0.004
-Atrium Health Wake Forest Baptist- Charlotte Region,0.005
-University of Iowa,0.005
-Rhode Island Hospital,0.004
-University of Toronto- Princess Margaret Cancer Centre,0.003
-Houston Methodist Hospital,0.001
-University of New Mexico,0.003
-BC Cancer- Vancouver,0.001
-University of Texas M.D. Anderson (Imaging),0.004
-University of California San Diego,0.005
-University of Pennsylvania (Therapy) 2 years,0.008
-Henry Ford Health Hospital (Imaging),0.006
-University of Toronto- Sunnybrook-Odette Cancer Centre,0.01
-Oregon Health and Science University (Therapy),0.003
-Loyola University Medical Center,0.002
-East Carolina University,0.003
-The Ottawa Hospital Cancer Center,0.009
-Thomas Jefferson University Hospital- Jefferson City,0.006
-Johns Hopkins University,0.004
-University of North Carolina at Chapel Hill,0.002
-Novant Health Cancer Institute- Charlotte,0.001
-St Luke's University Health Network,0.003
-Duke University Medical Center (Imaging),0.004
-University of Mississippi,0.003
-Boston Children's Hospital and Harvard Medical School,0.002
-University of Virginia (Therapy),0.005
-University of Alabama at Birmingham (Therapy),0.011
-Oregon Health and Science University (Imaging),0.003
-University of Wisconsin (Imaging),0.005
-University of Utah Huntsman Cancer Institute,0.001
-University of Calgary,0.008
-SUNY Upstate Medical University,0.002
-University of Michigan,0.004
-Loma Linda University Medical Center,0.003
-Indiana University,0.003
-Mayo Clinic (MN) (Imaging),0.003
-Thomas Jefferson University Hospital- Jefferson Lehigh,0.001
-Indiana University School of Medicine,0.003
-Banner MD Anderson Cancer Center,0.002
-Baptist Health Wertheim Cancer Institute,0.005
-Piedmont HealthCare,0.001
-Willis Knighton Cancer Center,0.002
-University of Pennsylvania (Imaging),0.004
-University of Arizona,0.003
-Mayo Clinic Arizona (Imaging),0.001
-Texas Oncology- Houston,0.002
-Emory University School of Medicine (3 years),0.004
-Novant Health Cancer Institute- Wilmington,0.003
-Stanford University,0.006
-University of Texas Southwestern Medical Center (Imaging),0.004
-University Hospitals Cleveland Medical Center,0.002
-Texas Oncology- North Dallas,0.002
-Dartmouth-Hitchcock Medical Center (Therapy),0.002
-Waterloo Regional Health Network,0.001
-Astarita Associates Inc.,0.001
-One Physics - West Ohio,0.003
-Mayo Clinic (MN) (Therapy),0.005
-Northwell Health,0.003
-Duke University Medical Center (Therapy) (2 years),0.003
-University of Minnesota Medical School,0.002
-Northwest Medical Physics Center,0.008
-University of Texas Health Science Center at San Antonio,0.002
-Missouri Baptist Medical Center,0.001
-University of Chicago Medical Center (Imaging),0.003
-Yale-New Haven Hospital & Yale Medical School (Therapy),0.005
-Harvard Medical Physics Residency Program,0.002
-University of California Davis- Sutter Health,0.002
-BC Cancer- Abbotsford,0.001
-Texas Oncology- Dallas,0.003
-University of Arkansas,0.001
-Thomas Jefferson University Hospital- Christiana Affiliate Residency,0.003
-University of Rochester,0.002
-Montefiore Medical Center,0.001
-University of Colorado,0.005
-University of Texas McGovern Medical School,0.001
-AdventHealth RMR,0.003
-Cedars-Sinai Medical Center,0.001
+Stanford University,0.105
+University of Miami,0.0095
+Yale-New Haven Hospital & Yale Medical School (Therapy),0.0195
+Mayo Clinic (MN) (Therapy),0.0825
+Johns Hopkins University,0.055
+Emory University School of Medicine (3 years),0.0345
+University of Washington (Therapy),0.0285
+Harvard Medical Physics Residency Program,0.148
+University of Wisconsin (Imaging),0.0155
+Dartmouth-Hitchcock Medical Center (Therapy),0.114
+University of Maryland,0.0055
+University of Florida (Therapy),0.007
+Duke University Medical Center (Imaging),0.0055
+University of California San Diego,0.0315
+University of Michigan,0.0795
+Mayo Clinic (MN) (Imaging),0.0165
+University of California at San Francisco,0.0325
+University of Texas M.D. Anderson (Imaging),0.058
 New York Presbyterian - Columbia University,0.002
-The Ohio State University (Therapy),0.002
+University of Utah Huntsman Cancer Institute,0.005
+Yale School of Medicine-Yale New Haven Hospital (Imaging),0.021
+University of Pennsylvania (Therapy) 2 years,0.0135
+Boston Children's Hospital and Harvard Medical School,0.0155
+University of Texas Southwestern Medical Center (Imaging),0.011
+University of Wisconsin (Therapy),0.004
+University of Chicago Medical Center (Imaging),0.0055
 New York University Langone Medical Center,0.001
-CancerCare Manitoba,0.002
-University of Maryland,0.002
-University of California Davis- UC Davis Health,0.001
-Juravinski Cancer Center,0.004
-Karmanos Cancer Center,0.001
-Duke University Medical Center (Therapy) (4 years),0.001
-Memorial Hermann Health System,0.001
-Mary Bird Perkins Cancer Center,0.002
-City of Hope-Phoenix,0.001
-Medical College of Wisconsin (Imaging),0.005
-Colorado Associates in Medical Physics (CAMP) (Imaging),0.002
-BC Cancer- Victoria,0.002
-Medical University of South Carolina (Imaging),0.001
-City of Hope-Chicago,0.002
-Cancer Centre of Southeastern Ontario,0.003
-Yale School of Medicine-Yale New Haven Hospital (Imaging),0.005
-City of Hope-Atlanta,0.001
-Atrium Health Wake Forest Baptist- Winston-Salem Region,0.002
-Mount Sinai Health System,0.001
-Medical Radiation Physics Inc.,0.001
-BC Cancer- Kelowna,0.001
-University of Washington (Therapy),0.001
-Emory University (Imaging),0.002
-University of California at San Francisco,0.001
-Texas Oncology- Austin,0.001
-Mayo Clinic Arizona (Therapy),0.001
-Baylor Scott & White,0.001
-University of Florida (Therapy),0.003
-The Ohio State University (Imaging),0.001
-Allegheny Health Network (Therapy),0.001
-University of Miami,0.001
-University of Pittsburgh,0.001
-Texas Oncology- Ft. Worth,0.001
+Mount Sinai Health System,0.005
+Duke University Medical Center (Therapy) (4 years),0.0225
+University of Alabama at Birmingham (Therapy),0.008
+University of Iowa,0.0005
+University of Pennsylvania (Imaging),0.006
+University of Toronto- Princess Margaret Cancer Centre,0.003
+University of Rochester,0.0005
+Medical College of Wisconsin (Therapy),0.002
+Duke University Medical Center (Therapy) (2 years),0.002
+Oregon Health and Science University (Therapy),0.0005

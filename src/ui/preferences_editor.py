@@ -1,263 +1,180 @@
 """
 preferences_editor.py
 
-Editable ranking UI using
-move up/down controls.
-
-Ranking is the single source of truth.
+Unified persistence and interactive ranking list editor.
+Stores ranking list, cutoffs, interested/applied flags, interview outcomes,
+and per-program research weight overrides in data/applicants/ian_preferences.json.
 """
 
-from pathlib import Path
 import json
+from pathlib import Path
 
 import streamlit as st
 
-from src.data.program_repository import (
-    get_program_names,
-)
+from src.program_loader import load_programs
 
-PREFERENCES_FILE = Path(
-    "data/applicants/ian_preferences.json"
-)
+PREFERENCES_FILE = Path("data/applicants/ian_preferences.json")
 
 
-def load_preferences():
-    with open(
-        PREFERENCES_FILE,
-        "r",
-        encoding="utf-8",
-    ) as f:
-        return json.load(f)
+def load_preferences() -> dict:
+    if not PREFERENCES_FILE.exists():
+        return {
+            "name": "Ian",
+            "ranking": [],
+            "tier1_cutoff": 15,
+            "tier2_cutoff": 20,
+            "interested_programs": [],
+            "applied_programs": [],
+            "interview_outcomes": {},
+            "program_weight_overrides": {},
+        }
+
+    with open(PREFERENCES_FILE, "r", encoding="utf-8") as f:
+        data = json.load(f)
+
+    # Backwards-compatible defaults
+    data.setdefault("ranking", [])
+    data.setdefault("tier1_cutoff", 15)
+    data.setdefault("tier2_cutoff", 20)
+    data.setdefault("interested_programs", list(data.get("ranking", [])))
+    data.setdefault("applied_programs", [])
+    data.setdefault("interview_outcomes", {})
+    data.setdefault("program_weight_overrides", {})
+    return data
 
 
-def save_preferences(preferences):
-    with open(
-        PREFERENCES_FILE,
-        "w",
-        encoding="utf-8",
-    ) as f:
-        json.dump(
-            preferences,
-            f,
-            indent=4,
-        )
+def save_preferences(preferences: dict) -> None:
+    PREFERENCES_FILE.parent.mkdir(parents=True, exist_ok=True)
+    with open(PREFERENCES_FILE, "w", encoding="utf-8") as f:
+        json.dump(preferences, f, indent=4)
 
 
-def initialize_session_state():
-    if "ranking" not in st.session_state:
-        preferences = load_preferences()
-
-        st.session_state["ranking"] = (
-            list(
-                preferences.get(
-                    "ranking",
-                    [],
-                )
-            )
-        )
-
-
-def move_up(index):
-    ranking = st.session_state["ranking"]
-
-    if index > 0:
-        ranking[index - 1], ranking[index] = (
-            ranking[index],
-            ranking[index - 1],
-        )
-
-
-def move_down(index):
-    ranking = st.session_state["ranking"]
-
-    if index < len(ranking) - 1:
-        ranking[index + 1], ranking[index] = (
-            ranking[index],
-            ranking[index + 1],
-        )
-
-
-def remove_program(index):
-    ranking = st.session_state["ranking"]
-
-    if 0 <= index < len(ranking):
-        ranking.pop(index)
-
-
-def persist_current_ranking():
+def initialize_session_state() -> None:
     preferences = load_preferences()
-
-    preferences["ranking"] = (
-        st.session_state["ranking"]
-    )
-
-    save_preferences(
-        preferences
-    )
+    if "ranking" not in st.session_state:
+        st.session_state["ranking"] = list(preferences.get("ranking", []))
+    if "tier1_cutoff" not in st.session_state:
+        st.session_state["tier1_cutoff"] = int(preferences.get("tier1_cutoff", 15))
+    if "tier2_cutoff" not in st.session_state:
+        st.session_state["tier2_cutoff"] = int(preferences.get("tier2_cutoff", 20))
 
 
-def render_preferences_editor():
+def persist_current_ranking() -> None:
+    preferences = load_preferences()
+    t1 = int(st.session_state["tier1_cutoff"])
+    t2 = max(t1, int(st.session_state["tier2_cutoff"]))
+    preferences["ranking"] = st.session_state["ranking"]
+    preferences["tier1_cutoff"] = t1
+    preferences["tier2_cutoff"] = t2
+    save_preferences(preferences)
+
+
+def get_tier_label(rank_idx: int, t1: int, t2: int) -> str:
+    if rank_idx <= t1:
+        return "Tier 1"
+    if rank_idx <= t2:
+        return "Tier 2"
+    return "Safety"
+
+
+def render_preferences_editor() -> None:
+    st.subheader("Match Rank Order List (ROL)")
+
     initialize_session_state()
 
-    ranking = st.session_state[
-        "ranking"
-    ]
+    ranking = st.session_state["ranking"]
+    list_len = max(1, len(ranking))
 
-    st.subheader(
-        "My Ranking List"
+    st.session_state["tier1_cutoff"] = min(st.session_state["tier1_cutoff"], list_len)
+    st.session_state["tier2_cutoff"] = min(
+        max(st.session_state["tier1_cutoff"], st.session_state["tier2_cutoff"]),
+        list_len,
     )
 
-    st.metric(
-        "Ranked Programs",
-        len(ranking),
-    )
-
-    st.divider()
-    
-    st.subheader(
-        "Modify Ranking"
-    )
-
-    st.markdown(
-        (
-            "Use the arrow buttons "
-            "to reorder programs."
+    col_count, col_t1, col_t2 = st.columns(3)
+    with col_count:
+        st.metric("Ranked Match Programs", len(ranking))
+    with col_t1:
+        st.number_input(
+            "Tier 1 Cutoff (Ranks 1 to N)",
+            min_value=1,
+            max_value=list_len,
+            step=1,
+            key="tier1_cutoff",
+            on_change=persist_current_ranking,
         )
-    )
-
-    st.divider()
-
-    st.subheader(
-        "Current Ranking"
-    )
-
-    if not ranking:
-
-        st.warning(
-            "No ranked programs."
+    with col_t2:
+        st.number_input(
+            "Tier 2 Cutoff (Ranks up to N)",
+            min_value=st.session_state["tier1_cutoff"],
+            max_value=list_len,
+            step=1,
+            key="tier2_cutoff",
+            on_change=persist_current_ranking,
         )
-
-    else:
-
-        for index, program in enumerate(
-            ranking
-        ):
-
-            rank_number = index + 1
-
-            col1, col2, col3, col4, col5 = (
-                st.columns(
-                    [1, 8, 1, 1, 2]
-                )
-            )
-
-            with col1:
-                st.write(
-                    f"**{rank_number}**"
-                )
-
-            with col2:
-                st.write(
-                    program
-                )
-
-            with col3:
-                if st.button(
-                    "↑",
-                    key=f"up_{index}",
-                    disabled=(
-                        index == 0
-                    ),
-                ):
-                    move_up(
-                        index
-                    )
-
-                    persist_current_ranking()
-
-                    st.rerun()
-
-            with col4:
-                if st.button(
-                    "↓",
-                    key=f"down_{index}",
-                    disabled=(
-                        index
-                        == len(ranking) - 1
-                    ),
-                ):
-                    move_down(
-                        index
-                    )
-
-                    persist_current_ranking()
-
-                    st.rerun()
-
-            with col5:
-                if st.button(
-                    "Remove",
-                    key=f"remove_{index}",
-                ):
-                    removed_program = (
-                        program
-                    )
-
-                    remove_program(
-                        index
-                    )
-
-                    persist_current_ranking()
-
-                    st.success(
-                        f"Removed "
-                        f"{removed_program}"
-                    )
-
-                    st.rerun()
 
     st.divider()
 
-    available_programs = [
-        p
-        for p in get_program_names()
-        if p not in ranking
-    ]
+    match_2027_programs = load_programs(year=2027, match_only=True)
+    available_programs = sorted(
+        p.name for p in match_2027_programs.values() if p.name not in ranking
+    )
 
-    if available_programs:
-
-        program_to_add = (
-            st.selectbox(
-                "Program To Add",
-                available_programs,
-            )
+    st.markdown("### Add 2027 Match Program")
+    add_col1, add_col2 = st.columns([4, 1])
+    with add_col1:
+        selected_program = st.selectbox(
+            "Program To Add",
+            options=available_programs,
+            label_visibility="collapsed",
         )
+    with add_col2:
+        if st.button("Add to ROL", width="stretch"):
+            if selected_program:
+                ranking.append(selected_program)
+                st.session_state["ranking"] = ranking
+                persist_current_ranking()
+                # Also mark as Interested automatically
+                prefs = load_preferences()
+                if selected_program not in prefs["interested_programs"]:
+                    prefs["interested_programs"].append(selected_program)
+                    save_preferences(prefs)
+                st.rerun()
 
-        if st.button(
-            "Add Program",
-            use_container_width=True,
-        ):
-            ranking.append(
-                program_to_add
-            )
+    st.divider()
+    st.markdown("### Current Ranking Order")
 
-            persist_current_ranking()
+    t1 = st.session_state["tier1_cutoff"]
+    t2 = st.session_state["tier2_cutoff"]
+    prefs = load_preferences()
+    outcomes = prefs.get("interview_outcomes", {})
 
-            st.success(
-                f"Added {program_to_add}"
-            )
+    for index, program in enumerate(ranking):
+        tier_tag = get_tier_label(index + 1, t1, t2)
+        outcome_status = outcomes.get(program, "Pending")
+        badge = ""
+        if outcome_status == "Invited":
+            badge = " · 🟢 Invited"
+        elif outcome_status in ("Rejected", "Ghosted"):
+            badge = f" · 🔴 {outcome_status}"
 
-            st.rerun()
-
-        st.divider()
-
-    if st.button(
-        "Save Preferences",
-        type="primary",
-        use_container_width=True,
-    ):
-        persist_current_ranking()
-
-        st.success(
-            "Preferences saved."
-        )
+        col1, col2, col3, col4, col5 = st.columns([1.5, 4.9, 0.7, 0.7, 1.0])
+        with col1:
+            st.write(f"**{index + 1}** · `{tier_tag}`")
+        with col2:
+            st.write(f"{program}{badge}")
+        with col3:
+            if st.button("↑", key=f"up_{index}", disabled=index == 0):
+                ranking[index - 1], ranking[index] = ranking[index], ranking[index - 1]
+                persist_current_ranking()
+                st.rerun()
+        with col4:
+            if st.button("↓", key=f"down_{index}", disabled=index == len(ranking) - 1):
+                ranking[index], ranking[index + 1] = ranking[index + 1], ranking[index]
+                persist_current_ranking()
+                st.rerun()
+        with col5:
+            if st.button("Remove", key=f"remove_{index}"):
+                ranking.pop(index)
+                persist_current_ranking()
+                st.rerun()
