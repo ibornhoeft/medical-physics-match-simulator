@@ -12,6 +12,7 @@ import time
 
 import streamlit as st
 
+from src.simulation.power import keep_awake
 from src.models.config import SimulationConfig
 from src.data.database import (
     compute_config_hash,
@@ -70,50 +71,52 @@ def render_simulation_runner_view(
         st.session_state["sim_results"] = existing_pool
 
     if run_clicked:
-        start_time = time.perf_counter()
-        n_trials = int(current_cfg.trials)
+        with keep_awake():
+            start_time = time.perf_counter()
+            n_trials = int(current_cfg.trials)
 
-        matches = 0
-        total_interviews = 0
-        total_matched_rank = 0
-        ranked_matches = 0
-        matched_programs = Counter()
-        interviewed_programs = Counter()
-        cumulative_prog_apps = Counter()
-        matched_ranks_list = []
+            matches = 0
+            total_interviews = 0
+            total_matched_rank = 0
+            ranked_matches = 0
+            matched_programs = Counter()
+            interviewed_programs = Counter()
+            cumulative_prog_apps = Counter()
+            matched_ranks_list = []
 
-        progress_bar = st.progress(0)
-        last_result = None
+            progress_bar = st.progress(0)
+            last_result = None
 
-        for trial in range(n_trials):
-            is_last_trial = trial == (n_trials - 1)
+            for trial in range(n_trials):
+                is_last_trial = trial == (n_trials - 1)
 
-            result = run_single_simulation(
-                current_cfg,
-                preferences=prefs if (not calibration_mode) else None,
-                personalized=(not calibration_mode),
-                run_validation=(calibration_mode and is_last_trial),
-            )
-            last_result = result
+                result = run_single_simulation(
+                    current_cfg,
+                    preferences=prefs if (not calibration_mode) else None,
+                    personalized=(not calibration_mode),
+                    run_validation=(calibration_mode and is_last_trial),
+                )
+                last_result = result
 
-            total_interviews += result["interviews"]
-            cumulative_prog_apps.update(result.get("program_app_counts", {}))
+                total_interviews += result["interviews"]
+                cumulative_prog_apps.update(result.get("program_app_counts", {}))
 
-            for prog_name in result.get("interviewed_programs", []):
-                interviewed_programs[prog_name] += 1
+                for prog_name in result.get("interviewed_programs", []):
+                    interviewed_programs[prog_name] += 1
 
-            if result["matched"]:
-                matches += 1
-                if result["matched_program"] is not None:
-                    matched_programs[result["matched_program"]] += 1
-                if result["matched_rank"] is not None:
-                    total_matched_rank += result["matched_rank"]
-                    ranked_matches += 1
-                    matched_ranks_list.append(result["matched_rank"])
+                if result["matched"]:
+                    matches += 1
+                    if result["matched_program"] is not None:
+                        matched_programs[result["matched_program"]] += 1
+                    if result["matched_rank"] is not None:
+                        total_matched_rank += result["matched_rank"]
+                        ranked_matches += 1
+                        matched_ranks_list.append(result["matched_rank"])
 
-            progress_bar.progress((trial + 1) / n_trials)
+                progress_bar.progress((trial + 1) / n_trials)
 
-        elapsed = time.perf_counter() - start_time
+            elapsed = time.perf_counter() - start_time
+
 
         single_run_res = {
             "pooled_run_count": 1,

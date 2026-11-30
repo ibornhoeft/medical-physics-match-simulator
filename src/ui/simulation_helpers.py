@@ -18,7 +18,7 @@ from src.data.database import DATABASE_FILE, initialize_database
 from src.data.program_loader import load_programs
 from src.simulation.simulation import run_single_simulation
 from src.data.database import save_simulation_run, load_pooled_results, compute_config_hash
-
+from src.simulation.power import keep_awake
 
 def update_calibration_validation_outputs(
     cal_metrics: dict,
@@ -208,9 +208,9 @@ def render_strength_sweep(
         sweep_axis = st.radio(
             "Sweep Mode",
             options=(
-                "Sweep Research (fix Clinical)",
-                "Sweep Clinical (fix Research)",
                 "Sweep Both Independently",
+                "Sweep Research (fix Clinical)",
+                "Sweep Clinical (fix Research)", 
             ),
             horizontal=True,
             key="sweep_axis_radio",
@@ -228,6 +228,22 @@ def render_strength_sweep(
             sweep_trials = st.number_input("New Trials / Point", 50, 2000, 250, 50, key="sw_trials")
         vals = np.round(np.arange(s_min, s_max + 0.001, 0.05), 2)
         grid_pairs = [(float(v), float(v)) for v in vals]
+
+    elif sweep_axis == "Sweep Both Independently":
+            c1, c2, c3, c4, c5 = st.columns(5)
+            with c1:
+                r_min = st.number_input("Min Research", 0.10, 0.95, 0.60, 0.05, key="sw_b_rmin")
+            with c2:
+                r_max = st.number_input("Max Research", r_min, 0.99, 0.85, 0.05, key="sw_b_rmax")
+            with c3:
+                c_min = st.number_input("Min Clinical", 0.05, 0.90, 0.15, 0.05, key="sw_b_cmin")
+            with c4:
+                c_max = st.number_input("Max Clinical", c_min, 0.95, 0.30, 0.05, key="sw_b_cmax")
+            with c5:
+                sweep_trials = st.number_input("New Trials / Point", 50, 2000, 200, 50, key="sw_trials")
+            r_vals = np.round(np.arange(r_min, r_max + 0.001, 0.05), 2)
+            c_vals = np.round(np.arange(c_min, c_max + 0.001, 0.05), 2)
+            grid_pairs = [(float(r), float(c)) for r in r_vals for c in c_vals]
 
     elif sweep_axis == "Sweep Research (fix Clinical)":
         c1, c2, c3, c4 = st.columns(4)
@@ -249,12 +265,12 @@ def render_strength_sweep(
         r_vals = np.round(np.arange(r_min, r_max + 0.001, 0.05), 2)
         grid_pairs = [(float(r), round(float(c_fixed), 2)) for r in r_vals]
 
-    elif sweep_axis == "Sweep Clinical (fix Research)":
+    else:
         c1, c2, c3, c4 = st.columns(4)
         with c1:
             c_min = st.number_input("Min Clinical", 0.05, 0.90, 0.10, 0.05, key="sw_c_min")
         with c2:
-            c_max = st.number_input("Max Clinical", c_min, 0.95, 0.50, 0.05, key="sw_c_max")
+            c_max = st.number_input("Max Clinical", c_min, 0.95, 0.40, 0.05, key="sw_c_max")
         with c3:
             r_fixed = st.number_input(
                 "Fixed Research",
@@ -269,109 +285,89 @@ def render_strength_sweep(
         c_vals = np.round(np.arange(c_min, c_max + 0.001, 0.05), 2)
         grid_pairs = [(round(float(r_fixed), 2), float(c)) for c in c_vals]
 
-    else:
-        c1, c2, c3, c4, c5 = st.columns(5)
-        with c1:
-            r_min = st.number_input("Min Research", 0.10, 0.95, 0.60, 0.05, key="sw_b_rmin")
-        with c2:
-            r_max = st.number_input("Max Research", r_min, 0.99, 0.85, 0.05, key="sw_b_rmax")
-        with c3:
-            c_min = st.number_input("Min Clinical", 0.05, 0.90, 0.15, 0.05, key="sw_b_cmin")
-        with c4:
-            c_max = st.number_input("Max Clinical", c_min, 0.95, 0.35, 0.05, key="sw_b_cmax")
-        with c5:
-            sweep_trials = st.number_input("New Trials / Point", 50, 2000, 200, 50, key="sw_trials")
-        r_vals = np.round(np.arange(r_min, r_max + 0.001, 0.05), 2)
-        c_vals = np.round(np.arange(c_min, c_max + 0.001, 0.05), 2)
-        grid_pairs = [(float(r), float(c)) for r in r_vals for c in c_vals]
-
     st.caption(f"Sweep grid contains **{len(grid_pairs)} point(s)** ({len(grid_pairs) * int(sweep_trials):,} total new trials).")
 
     if st.button("Run Strength Sweep", key="run_sweep_btn"):
-        from src.data.database import (
-            compute_config_hash,
-            load_pooled_results,
-            save_simulation_run,
-        )
+        with keep_awake():
+            sweep_rows = []
+            sweep_progress = st.progress(0)
 
-        sweep_rows = []
-        sweep_progress = st.progress(0)
+            for idx, (r_val, c_val) in enumerate(grid_pairs):
+                sweep_cfg = deepcopy(base_config)
+                sweep_cfg.year = 2027
+                sweep_cfg.trials = int(sweep_trials)
+                sweep_cfg.research_strength = r_val
+                sweep_cfg.clinical_strength = c_val
+                sweep_cfg.applicant_strength = round(0.5 * (r_val + c_val), 3)
 
-        for idx, (r_val, c_val) in enumerate(grid_pairs):
-            sweep_cfg = deepcopy(base_config)
-            sweep_cfg.year = 2027
-            sweep_cfg.trials = int(sweep_trials)
-            sweep_cfg.research_strength = r_val
-            sweep_cfg.clinical_strength = c_val
-            sweep_cfg.applicant_strength = round(0.5 * (r_val + c_val), 3)
+                s_matches = 0
+                s_interviews = 0
+                s_ranks = []
+                s_matched_progs = Counter()
+                s_interviewed_progs = Counter()
 
-            s_matches = 0
-            s_interviews = 0
-            s_ranks = []
-            s_matched_progs = Counter()
-            s_interviewed_progs = Counter()
+                for _ in range(int(sweep_trials)):
+                    res = run_single_simulation(
+                        sweep_cfg,
+                        preferences=prefs,
+                        personalized=True,
+                        run_validation=False,
+                    )
+                    s_interviews += res["interviews"]
+                    for p_name in res.get("interviewed_programs", []):
+                        s_interviewed_progs[p_name] += 1
+                    if res["matched"]:
+                        s_matches += 1
+                        if res["matched_program"] is not None:
+                            s_matched_progs[res["matched_program"]] += 1
+                        if res["matched_rank"] is not None:
+                            s_ranks.append(res["matched_rank"])
 
-            for _ in range(int(sweep_trials)):
-                res = run_single_simulation(
-                    sweep_cfg,
-                    preferences=prefs,
-                    personalized=True,
-                    run_validation=False,
-                )
-                s_interviews += res["interviews"]
-                for p_name in res.get("interviewed_programs", []):
-                    s_interviewed_progs[p_name] += 1
-                if res["matched"]:
-                    s_matches += 1
-                    if res["matched_program"] is not None:
-                        s_matched_progs[res["matched_program"]] += 1
-                    if res["matched_rank"] is not None:
-                        s_ranks.append(res["matched_rank"])
-
-            pt_hash, _ = compute_config_hash(sweep_cfg, prefs, personalized=True)
-            single_pt = {
-                "config_hash": pt_hash,
-                "trials": int(sweep_trials),
-                "year": 2027,
-                "strength": sweep_cfg.applicant_strength,
-                "matches": s_matches,
-                "match_probability": s_matches / sweep_trials,
-                "average_interviews": s_interviews / sweep_trials,
-                "matched_programs": dict(s_matched_progs),
-                "interviewed_programs": dict(s_interviewed_progs),
-                "matched_ranks_list": s_ranks,
-                "runtime": 0.0,
-                "calibration_mode": False,
-            }
-            save_simulation_run(sweep_cfg, prefs, single_pt)
-
-            disp = (
-                load_pooled_results(pt_hash) if pool_matching_runs else single_pt
-            ) or single_pt
-
-            avg_rank = disp.get("average_matched_rank")
-            if avg_rank is None and s_ranks:
-                avg_rank = sum(s_ranks) / len(s_ranks)
-
-            sweep_rows.append(
-                {
-                    "Profile": f"R={r_val:.2f} / C={c_val:.2f}",
-                    "Research": r_val,
-                    "Clinical": c_val,
-                    "Total Trials": int(disp["trials"]),
-                    "Match Odds (%)": round(100 * disp["match_probability"], 1),
-                    "Unmatched Risk (%)": round(100 * (1.0 - disp["match_probability"]), 1),
-                    "Avg Interviews": round(disp["average_interviews"], 2),
-                    "Avg Matched Rank": round(avg_rank, 1) if avg_rank else None,
+                pt_hash, _ = compute_config_hash(sweep_cfg, prefs, personalized=True)
+                single_pt = {
+                    "config_hash": pt_hash,
+                    "trials": int(sweep_trials),
+                    "year": 2027,
+                    "strength": sweep_cfg.applicant_strength,
+                    "matches": s_matches,
+                    "match_probability": s_matches / sweep_trials,
+                    "average_interviews": s_interviews / sweep_trials,
+                    "matched_programs": dict(s_matched_progs),
+                    "interviewed_programs": dict(s_interviewed_progs),
+                    "matched_ranks_list": s_ranks,
+                    "runtime": 0.0,
+                    "calibration_mode": False,
                 }
-            )
-            sweep_progress.progress((idx + 1) / len(grid_pairs))
+                save_simulation_run(sweep_cfg, prefs, single_pt)
 
-        sweep_df = pd.DataFrame(sweep_rows)
-        st.session_state["sweep_df"] = sweep_df
+                disp = (
+                    load_pooled_results(pt_hash) if pool_matching_runs else single_pt
+                ) or single_pt
 
-        sweep_csv_path.parent.mkdir(parents=True, exist_ok=True)
-        sweep_df.to_csv(sweep_csv_path, index=False)
+                avg_rank = disp.get("average_matched_rank")
+                if avg_rank is None and s_ranks:
+                    avg_rank = sum(s_ranks) / len(s_ranks)
+
+                sweep_rows.append(
+                    {
+                        "Profile": f"R={r_val:.2f} / C={c_val:.2f}",
+                        "Research": r_val,
+                        "Clinical": c_val,
+                        "Total Trials": int(disp["trials"]),
+                        "Match Odds (%)": round(100 * disp["match_probability"], 1),
+                        "Unmatched Risk (%)": round(100 * (1.0 - disp["match_probability"]), 1),
+                        "Avg Interviews": round(disp["average_interviews"], 2),
+                        "Avg Matched Rank": round(avg_rank, 1) if avg_rank else None,
+                    }
+                )
+                sweep_progress.progress((idx + 1) / len(grid_pairs))
+
+            sweep_df = pd.DataFrame(sweep_rows)
+            st.session_state["sweep_df"] = sweep_df
+
+            sweep_csv_path.parent.mkdir(parents=True, exist_ok=True)
+            sweep_df.to_csv(sweep_csv_path, index=False)
+
 
     if "sweep_df" not in st.session_state and sweep_csv_path.exists():
         st.session_state["sweep_df"] = pd.read_csv(sweep_csv_path)
