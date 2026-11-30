@@ -1,9 +1,9 @@
-"""
+﻿"""
 preferences_editor.py
 
 Unified persistence and interactive ranking list editor.
 Stores ranking list, cutoffs, interested/applied flags, interview outcomes,
-and per-program research weight overrides in data/applicants/ian_preferences.json.
+and per-program research weight overrides in local applicant preferences.
 """
 
 import json
@@ -11,15 +11,22 @@ from pathlib import Path
 
 import streamlit as st
 
-from src.program_loader import load_programs
+from src.data.applicant_loader import SAMPLE_PREFERENCES_PATH, resolve_preferences_path
+from src.data.program_loader import load_programs
 
-PREFERENCES_FILE = Path("data/applicants/ian_preferences.json")
+DEFAULT_LOCAL_PREFERENCES = Path("data/applicants/user_preferences.json")
+
+
+def _active_preferences_file() -> Path:
+    resolved = resolve_preferences_path()
+    return resolved if resolved != SAMPLE_PREFERENCES_PATH else DEFAULT_LOCAL_PREFERENCES
 
 
 def load_preferences() -> dict:
-    if not PREFERENCES_FILE.exists():
+    source_path = resolve_preferences_path()
+    if not source_path.exists():
         return {
-            "name": "Ian",
+            "name": "Applicant",
             "ranking": [],
             "tier1_cutoff": 15,
             "tier2_cutoff": 20,
@@ -29,10 +36,10 @@ def load_preferences() -> dict:
             "program_weight_overrides": {},
         }
 
-    with open(PREFERENCES_FILE, "r", encoding="utf-8") as f:
+    with open(source_path, "r", encoding="utf-8") as f:
         data = json.load(f)
 
-    # Backwards-compatible defaults
+    data.setdefault("name", "Applicant")
     data.setdefault("ranking", [])
     data.setdefault("tier1_cutoff", 15)
     data.setdefault("tier2_cutoff", 20)
@@ -44,8 +51,9 @@ def load_preferences() -> dict:
 
 
 def save_preferences(preferences: dict) -> None:
-    PREFERENCES_FILE.parent.mkdir(parents=True, exist_ok=True)
-    with open(PREFERENCES_FILE, "w", encoding="utf-8") as f:
+    target = _active_preferences_file()
+    target.parent.mkdir(parents=True, exist_ok=True)
+    with open(target, "w", encoding="utf-8") as f:
         json.dump(preferences, f, indent=4)
 
 

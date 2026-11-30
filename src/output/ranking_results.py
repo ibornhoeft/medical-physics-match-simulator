@@ -1,11 +1,11 @@
-"""
+﻿"""
 ranking_results.py
 
 Utilities for saving ranking simulation
 results.
 """
 
-from src.database import (
+from src.data.database import (
     insert_ranking_result,
 )
 

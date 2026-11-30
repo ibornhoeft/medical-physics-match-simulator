@@ -1,181 +1,31 @@
-# Project Handoff
-
-## Project
-
-Medical Physics Residency Match Simulator
-
-## Purpose
-
-Estimate probability of matching into a medical
-physics residency.
-
-Supports:
-
-1. Generic simulations
-2. Personalized simulations
-
-## Current Status
-
-Personalized simulation functioning.
-
-Real residency programs loaded from:
-
-data/programs/programs.json
-
-Personal applicant ranking loaded from:
-
-data/applicants/ian_preferences.json
-
-SQLite database:
-
-data/database/simulation_results.db
-
-Streamlit frontend:
-
-app.py
-
-Major recent change:
-
-Program desirability is no longer driven primarily by prestige and research scores.
-
-Historical applicant-ratio data from 2020-2026 Match cycles is now the primary desirability signal.
-
-## Major Findings
-
-### Historical desirability model implemented.
-
-Desirability is now based primarily on
-observed applicant behavior from
-2020-2026 Match data rather than
-prestige/research estimates.
-
-### Synthetic model:
-
-20-30 lower-desirability applications
-appeared sufficient for high match probability.
-
-Personalized model:
-
-Strength 0.60:
-~81%
-
-Strength 0.65:
-~91%
-
-Strength 0.70:
-~97%
-
-Strength 0.75:
-~99%
-
-Strength 0.80:
-~99.8%
-
-## Important Modeling Assumptions
-
-screening_noise_std = 0.25
-
-ranking_noise_std = 0.50
-
-Interviews modeled per position,
-not per program.
-
-Applicant strength is an abstract percentile,
-not derived from publications, GPA, degree type,
-or clinical experience.
-
-## Current Weaknesses
-
-Non-match programs not yet modeled.
-
-Offer timing not modeled.
-
-Applicant preference editor incomplete.
-
-Database schema incomplete.
-
-## Immediate Next Tasks
-
-1. Clean database design.
-2. Finish preference editor.
-3. Add run metadata.
-4. Add match-code support.
-5. Refactor source tree.
-
-## Proposed Source Layout
-
-src/
-
-    models/
-
-    data/
-
-    simulation/
-
-    analysis/
-
-    output/
-
-    ui/
-
-    system/
-
-## Database
-
-SQLite database:
-
-data/database/simulation_results.db
-
-Current table:
-
-ranking_simulations
-
-Contains:
-
-- timestamp
-- strength
-- match_probability
-- avg_interviews
-- trials
-- program
-- frequency
-
-## Real Program Data
-
-Programs loaded from:
-
-data/programs/programs.json
-
-Current program count:
-174 active programs
-
-## Current GUI Tabs
-
-- Personalized Simulation
-- Program Explorer
-- Simulation History
-- My Ranking List
-
-## Repository Status
-
-Git repository initialized.
-
-Before future development:
-
-1. Create .gitignore
-2. Commit current state
-3. Push to GitHub
-
-Recommended branch:
-
-main
-
-## Known UI Issue
-
-Ranking editor currently allows duplicate ranks.
-
-This does not break simulations but creates poor UX.
-
-Future solution:
-
-Move Up/Move Down controls or drag-and-drop ordering.
+# Project Handoff (Private Working State)
+
+## Current Architecture
+- **Entry Point:** `app.py` (Streamlit UI with SQLite pooling & 2D Strength Sensitivity Sweep)
+- **Domain Models (`src/models/`):**
+  - `config.py` — `SimulationConfig` (single source of truth for all calibrated defaults)
+  - `applicant.py` — Two-factor orthogonal z-score strength (`research_strength`, `clinical_strength`)
+  - `program.py` — Residency program entity
+- **Simulation Engine (`src/simulation/`):**
+  - `simulation.py` — Monte Carlo trial runner & personal strategy evaluator
+  - `interview.py` — Iterative offer-and-decline loop enforcing `max_interviews_per_applicant = 20` + waitlist backfill + desirability-scaled interview capacity
+  - `matching.py` — Applicant-proposing Gale–Shapley algorithm
+  - `preference_generation.py` — Perceived desirability & PhD-only program filtering
+- **Data & Persistence (`src/data/`):**
+  - `program_loader.py` — Loads `data/programs/programs.json` filtered by `match_code_{year} is not None`
+  - `applicant_loader.py` — Loads local `data/applicants/*.json` with fallback to `data/examples/sample_preferences.json`
+  - `database.py` — Reproducible SQLite storage (`data/database/simulation_results.db`) keyed by config + ROL hash
+- **Analysis & UI (`src/analysis/`, `src/ui/`):**
+  - Multi-year NMS calibration (`2020–2026`), historical demand ratio validation, Bayesian strength estimator, and interactive ROL editor (`preferences_editor.py`)
+
+## Calibrated Baseline Parameters (`SimulationConfig`)
+- `num_applicants = 441` (`phd_applicant_rate = 0.60`)
+- `avg_applications_per_applicant = 25.30`, `application_dispersion = 2.60`
+- `interviews_per_position = 12.50`, `interview_desirability_slope = 0.40`, `max_interviews_per_applicant = 20`
+- `program_rank_rate = 0.88`, `applicant_rank_rate = 0.95` (`std = 0.06`)
+- `screening_noise_std = 0.25`, `interview_noise_std = 0.15`, `ranking_noise_std = 0.65`
+- `preference_noise_min = 0.35`, `preference_noise_max = 0.80`
+
+## Privacy & Git Hygiene
+- `.gitignore` excludes `data/applicants/`, `data/database/`, `data/outputs/`, `data/raw/`, `legacy/`, `docs/handoff.md`, `docs/todo.md`, and `docs/file-tree/`.
+- Public users automatically load `data/examples/sample_preferences.json`.

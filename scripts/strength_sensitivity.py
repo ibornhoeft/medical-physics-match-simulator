@@ -1,4 +1,4 @@
-"""
+﻿"""
 Compare pessimistic, baseline, and optimistic
 applicant-strength scenarios.
 
@@ -14,10 +14,10 @@ import time
 
 import yaml
 
-from src.config import SimulationConfig
-from src.statistics import application_sweep
-from src.visualization import plot_multiple_results
-from src.results import (
+from src.models.config import SimulationConfig
+from src.analysis.statistics import application_sweep
+from src.output.visualization import plot_multiple_results
+from src.output.results import (
     save_results_csv,
     save_metadata_csv,
 )

@@ -1,4 +1,4 @@
-"""
+﻿"""
 calibration_metrics.py
 
 Market-wide calibration statistics.
@@ -20,7 +20,7 @@ from src.analysis.application_distribution_analysis import (
     build_application_distribution_analysis,
 )
 
-from src.config import SimulationConfig
+from src.models.config import SimulationConfig
 
 def compute_calibration_metrics(
     applicants,

@@ -1,4 +1,4 @@
-"""
+﻿"""
 Primary simulation driver.
 """
 
@@ -8,23 +8,23 @@ import numpy as np
 
 from functools import lru_cache
 
-from src.applicant import Applicant
-from src.program import Program
-from src.matching import run_matching
-from src.interview import (
+from src.models.applicant import Applicant
+from src.models.program import Program
+from src.simulation.matching import run_matching
+from src.simulation.interview import (
     conduct_interviews,
     count_interviews_received,
 )
-from src.preference_generation import (
+from src.simulation.preference_generation import (
     generate_strength,
 )
-from src.diagnostics import (
+from src.analysis.diagnostics import (
     summarize_programs,
     summarize_applicant,
     summarize_market,
 )
-from src.program_loader import load_programs
-from src.applicant_loader import load_applicant_preferences
+from src.data.program_loader import load_programs
+from src.data.applicant_loader import load_applicant_preferences
 from src.analysis.calibration_metrics import compute_calibration_metrics
 
 

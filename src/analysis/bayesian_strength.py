@@ -1,4 +1,4 @@
-"""
+﻿"""
 bayesian_strength.py
 
 Empirically calibrated 2D Bayesian grid inference for applicant Research Strength
@@ -9,8 +9,8 @@ import numpy as np
 import pandas as pd
 from scipy.stats import norm
 
-from src.config import SimulationConfig
-from src.program import Program
+from src.models.config import SimulationConfig
+from src.models.program import Program
 
 
 def estimate_expected_applicants(

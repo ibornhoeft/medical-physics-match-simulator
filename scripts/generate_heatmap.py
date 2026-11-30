@@ -1,4 +1,4 @@
-"""
+﻿"""
 generate_heatmap.py
 
 Generates a heat map showing:
@@ -21,12 +21,12 @@ import time
 import matplotlib.pyplot as plt
 import numpy as np
 
-from src.config import (
+from src.models.config import (
     SimulationConfig,
     SIMULATOR_VERSION,
 )
 
-from src.statistics import run_trials
+from src.analysis.statistics import run_trials
 
 from src.power import (
     prevent_sleep,
@@ -37,7 +37,7 @@ from src.experiments import (
     generate_heatmap_data,
 )
 
-from src.results import (
+from src.output.results import (
     save_metadata_csv,
     generate_run_id,
     get_experiment_dir,

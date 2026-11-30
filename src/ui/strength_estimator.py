@@ -1,4 +1,4 @@
-"""
+﻿"""
 strength_estimator.py
 
 Streamlit UI tab for Bayesian estimation of Applicant Research Strength
@@ -12,9 +12,9 @@ from src.analysis.bayesian_strength import (
     estimate_expected_applicants,
     run_bayesian_strength_grid,
 )
-from src.config import SimulationConfig
-from src.interview import get_base_program_research_weight
-from src.program_loader import load_programs
+from src.models.config import SimulationConfig
+from src.simulation.interview import get_base_program_research_weight
+from src.data.program_loader import load_programs
 from src.ui.preferences_editor import load_preferences, save_preferences
 
 

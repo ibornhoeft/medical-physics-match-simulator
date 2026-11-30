@@ -1,4 +1,4 @@
-"""
+﻿"""
 program_explorer.py
 
 Unified Program Explorer, Application Tracker, and ROL Builder.
@@ -7,10 +7,10 @@ Unified Program Explorer, Application Tracker, and ROL Builder.
 import pandas as pd
 import streamlit as st
 
-from src.config import SimulationConfig
+from src.models.config import SimulationConfig
 from src.data.program_repository import load_programs_dataframe
-from src.interview import get_base_program_research_weight
-from src.program_loader import load_programs
+from src.simulation.interview import get_base_program_research_weight
+from src.data.program_loader import load_programs
 from src.ui.preferences_editor import load_preferences, save_preferences
 
 OUTCOME_OPTIONS = ["Pending", "Invited", "Rejected", "Ghosted"]

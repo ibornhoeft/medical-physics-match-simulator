@@ -1,5 +1,5 @@
-from src.applicant import Applicant
-from src.program import Program
+﻿from src.models.applicant import Applicant
+from src.models.program import Program
 
 
 def run_matching(

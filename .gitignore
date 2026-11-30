@@ -1,25 +1,46 @@
 # Python
 __pycache__/
-*.pyc
+*.py[cod]
+*.egg-info/
+dist/
+build/
 
-# Virtual environment
+# Virtual environments
 .venv/
+venv/
+env/
 
 # Streamlit
 .streamlit/
 
-# Databases
+# Local SQLite databases & generated outputs
 data/database/*.db
-
-# Generated outputs
+data/database/*.db-journal
+data/database/*.db-wal
 data/outputs/
 
-# Jupyter
-.ipynb_checkpoints/
+# Personal applicant preference files (keep anonymized example in data/examples/)
+data/applicants/
+!data/applicants/.gitkeep
 
-# OS files
+# Legacy scratch files
+legacy/
+
+# Jupyter & OS
+.ipynb_checkpoints/
 .DS_Store
 Thumbs.db
 
 # VS Code
 .vscode/settings.json
+
+# Raw working spreadsheets & Office lock files
+data/raw/
+~$*
+
+# Internal personal working notes
+docs/current_findings.md
+docs/handoff.md
+docs/project_state.md
+docs/todo.md
+docs/file-tree/

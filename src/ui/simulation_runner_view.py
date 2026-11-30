@@ -1,4 +1,4 @@
-"""
+﻿"""
 simulation_runner_view.py
 
 Renders the primary simulation execution tab, SQLite trial pooling,
@@ -12,13 +12,13 @@ import time
 
 import streamlit as st
 
-from src.config import SimulationConfig
-from src.database import (
+from src.models.config import SimulationConfig
+from src.data.database import (
     compute_config_hash,
     load_pooled_results,
     save_simulation_run,
 )
-from src.simulation import run_single_simulation
+from src.simulation.simulation import run_single_simulation
 from src.ui.preferences_editor import load_preferences
 from src.ui.simulation_helpers import (
     render_simulation_history,

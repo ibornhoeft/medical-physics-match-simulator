@@ -1,5 +1,5 @@
-from src.config import SimulationConfig
-from src.simulation import run_single_simulation
+﻿from src.models.config import SimulationConfig
+from src.simulation.simulation import run_single_simulation
 
 
 def main():

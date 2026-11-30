@@ -1,4 +1,4 @@
-from src.preference_generation import (
+﻿from src.simulation.preference_generation import (
     generate_strength
 )
 

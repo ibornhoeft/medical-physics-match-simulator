@@ -1,4 +1,4 @@
-"""
+﻿"""
 program_loader.py
 
 Loads residency programs from:
@@ -11,8 +11,8 @@ and converts them into Program objects.
 import json
 from pathlib import Path
 
-from src.config import SimulationConfig
-from src.program import Program
+from src.models.config import SimulationConfig
+from src.models.program import Program
 from src.data.set_year import get_year_values
 
 PROGRAM_DATABASE = Path("data/programs/programs.json")

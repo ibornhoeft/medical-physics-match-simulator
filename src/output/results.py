@@ -1,4 +1,4 @@
-"""
+﻿"""
 results.py
 
 Utilities for saving simulation results
@@ -146,7 +146,7 @@ def save_metadata_csv(
             ]
         )
 
-        from src.config import (
+        from src.models.config import (
             SIMULATOR_VERSION
         )
 

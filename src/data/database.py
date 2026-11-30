@@ -1,4 +1,4 @@
-"""
+﻿"""
 database.py
 
 Deterministic SQLite storage layer with exact trial pooling for matching parameter sets.
@@ -12,8 +12,8 @@ import json
 from pathlib import Path
 import sqlite3
 
-from src.config import SimulationConfig
-from src.version import get_version
+from src.models.config import SimulationConfig
+from src.simulation.version import get_version
 
 DATABASE_FILE = Path("data/database/simulation_results.db")
 

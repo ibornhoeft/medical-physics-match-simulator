@@ -1,4 +1,4 @@
-"""
+﻿"""
 simulation_helpers.py
 
 Display and post-processing helpers for the simulation runner tab.
@@ -13,11 +13,11 @@ import numpy as np
 import pandas as pd
 import streamlit as st
 
-from src.config import SimulationConfig
-from src.database import DATABASE_FILE, initialize_database
-from src.program_loader import load_programs
-from src.simulation import run_single_simulation
-from src.database import save_simulation_run, load_pooled_results, compute_config_hash
+from src.models.config import SimulationConfig
+from src.data.database import DATABASE_FILE, initialize_database
+from src.data.program_loader import load_programs
+from src.simulation.simulation import run_single_simulation
+from src.data.database import save_simulation_run, load_pooled_results, compute_config_hash
 
 
 def update_calibration_validation_outputs(
@@ -288,7 +288,7 @@ def render_strength_sweep(
     st.caption(f"Sweep grid contains **{len(grid_pairs)} point(s)** ({len(grid_pairs) * int(sweep_trials):,} total new trials).")
 
     if st.button("Run Strength Sweep", key="run_sweep_btn"):
-        from src.database import (
+        from src.data.database import (
             compute_config_hash,
             load_pooled_results,
             save_simulation_run,

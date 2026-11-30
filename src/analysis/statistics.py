@@ -1,6 +1,6 @@
-import time
+﻿import time
 
-from src.simulation import (
+from src.simulation.simulation import (
     run_single_simulation
 )
 

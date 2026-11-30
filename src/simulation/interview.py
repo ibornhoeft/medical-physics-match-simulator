@@ -1,12 +1,12 @@
-"""
+﻿"""
 Interview selection and ranking logic with per-applicant interview capacity.
 """
 
 import random
 
-from src.applicant import Applicant
-from src.program import Program
-from src.config import SimulationConfig
+from src.models.applicant import Applicant
+from src.models.program import Program
+from src.models.config import SimulationConfig
 
 ULTRA_RESEARCH_KEYWORDS = (
     "harvard",

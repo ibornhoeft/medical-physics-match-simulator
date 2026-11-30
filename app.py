@@ -1,4 +1,4 @@
-"""
+﻿"""
 app.py
 
 Medical Physics Residency Match Simulator
@@ -8,9 +8,9 @@ Streamlit frontend entrypoint.
 import json
 import streamlit as st
 
-from src.config import SimulationConfig
+from src.models.config import SimulationConfig
 from src.data.program_repository import get_program_names
-from src.version import get_version
+from src.simulation.version import get_version
 
 from src.ui.simulation_runner_view import render_simulation_runner_view
 from src.ui.program_explorer import render_program_explorer
