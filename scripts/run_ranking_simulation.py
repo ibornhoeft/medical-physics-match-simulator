@@ -21,7 +21,7 @@ from src.data.database import (
     insert_ranking_result,
 )
 
-from src.power import (
+from src.simulation.power import (
     prevent_sleep,
     allow_sleep,
 )

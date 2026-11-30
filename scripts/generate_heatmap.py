@@ -28,7 +28,7 @@ from src.models.config import (
 
 from src.analysis.statistics import run_trials
 
-from src.power import (
+from src.simulation.power import (
     prevent_sleep,
     allow_sleep,
 )
