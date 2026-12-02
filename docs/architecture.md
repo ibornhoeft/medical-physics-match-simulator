@@ -1,36 +1,49 @@
 medical-physics-match-simulator/
-├── app.py                          # Thin Streamlit entry point
-├── pyproject.toml                  # Package metadata & dependencies
-├── README.md                       # Publication-grade overview, math formulation, quickstart
+├── app.py                              # Thin Streamlit entry point & disclaimer
+├── pyproject.toml                      # Package metadata (v1.0.0) & pytest settings
+├── README.md                           # Project overview, quickstart & test instructions
+├── requirements.txt                    # Python dependencies
 ├── docs/
-│   ├── METHODOLOGY.md              # Mathematical specification (two-factor strength, Gale-Shapley, calibration)
-│   └── CALIBRATION_REPORT.md       # 2020–2026 validation tables & sensitivity methodology
+│   ├── architecture.md                 # Repository & module architecture
+│   ├── METHODOLOGY.md                  # Mathematical specification (two-factor strength, Gale–Shapley)
+│   └── CALIBRATION_REPORT.md           # 2020–2026 validation tables & sensitivity calibration
 ├── data/
 │   ├── programs/
-│   │   └── programs.json           # Neutral, factual NMS & public residency dataset (no subjective notes)
+│   │   ├── programs.json               # Factual NMS & public residency dataset with coordinates
+│   │   └── program_statistics.json     # Public CAMPEP/SDAMPP residency statistics
+│   ├── match_statistics/
+│   │   └── match_statistics.json       # Historical NMS aggregate benchmarks (2020–2026)
 │   └── examples/
-│       └── sample_preferences.json # Anonymized example applicant profile for public repo
+│       └── sample_preferences.json     # Anonymized example applicant profile for public repo
+├── scripts/
+│   ├── build_program_database.py       # Compiles programs.json & geocodes new institutions
+│   ├── geocode_programs.py             # CLI wrapper for geocoding North American institutions
+│   ├── calibrate_interview_cap.py      # Multi-year C_max calibration sweep
+│   └── run_ranking_simulation.py       # Batch CLI ranking simulation runner
 ├── src/
-│   ├── core/                       # Pure domain & simulation engine (zero Streamlit imports)
-│   │   ├── config.py               # Single source of truth (SimulationConfig)
-│   │   ├── applicant.py            # Two-factor orthogonal z-score strength model
-│   │   ├── program.py              # Residency program entity
-│   │   ├── interview.py            # Iterative offer-and-decline cap & waitlist backfill
-│   │   ├── match.py                # Applicant-proposing Gale-Shapley algorithm
-│   │   └── simulation.py           # Monte Carlo trial runner & personal strategy evaluator
-│   ├── data/
-│   │   ├── program_loader.py       # Year-aware NMS program loader
-│   │   ├── preference_loader.py    # Loads user preferences (with fallback to sample_preferences.json)
-│   │   └── database.py             # Reproducible SQLite run store & config hashing
-│   ├── analysis/
-│   │   ├── calibration_metrics.py  # Multi-year NMS calibration diagnostics
-│   │   ├── historical_validation.py# Program & group demand ratio validation
-│   │   └── strength_estimator.py   # Empirical percentile estimator
-│   └── ui/                         # Streamlit presentation layer
-│       ├── runner_view.py
-│       ├── sweep_view.py
-│       ├── ranking_editor.py
-│       ├── calibration_view.py
-│       ├── validation_view.py
-│       └── history_view.py
-└── tests/                          # Unit tests for Gale-Shapley stability, interview cap, and strength math
+│   ├── models/                         # Core domain entities (zero Streamlit imports)
+│   │   ├── config.py                   # Single source of truth (SimulationConfig)
+│   │   ├── applicant.py                # Two-factor orthogonal z-score strength model
+│   │   └── program.py                  # Residency program entity
+│   ├── simulation/                     # Monte Carlo & Gale–Shapley engine
+│   │   ├── simulation.py               # Single-trial & multi-trial simulation runner
+│   │   ├── interview.py                # Iterative offer-and-decline cap & waitlist backfill
+│   │   ├── matching.py                 # Applicant-proposing Gale–Shapley algorithm
+│   │   ├── preference_generation.py    # Perceived desirability & PhD-only eligibility
+│   │   └── version.py                  # Reads version from pyproject.toml
+│   ├── data/                           # Persistence, loaders & geocoding
+│   │   ├── program_loader.py           # Year-aware NMS program loader
+│   │   ├── program_repository.py       # Program DataFrame & metadata helpers
+│   │   ├── applicant_loader.py         # Local user_preferences.json loader with sample fallback
+│   │   ├── geocoder.py                 # North America Nominatim geocoder with institutional overrides
+│   │   └── database.py                 # Reproducible SQLite run store & config hashing
+│   ├── analysis/                       # Statistical calibration & Bayesian strength estimation
+│   │   ├── calibration_metrics.py      # Multi-year NMS calibration diagnostics
+│   │   ├── program_demand_validation.py# Program & group demand ratio validation
+│   │   └── bayesian_strength.py        # Empirical percentile estimator from interview outcomes
+│   └── ui/                             # Modular Streamlit presentation layer
+│       ├── sidebar_controls.py         # Simulation & calibration sidebar controls + support link
+│       ├── simulation/                 # Runner, live pooling, results, 2D heatmap & run history
+│       ├── programs/                   # Explorer, unified status table, North America map & ROL editor
+│       └── calibration/                # Market calibration & distribution fit dashboards
+└── tests/                              # Unit & integration tests for matching, preferences & simulation

@@ -1,17 +1,22 @@
 # Medical Physics Residency Match Simulator
 
-A calibrated Monte Carlo simulation framework for modeling the **MedPhys Match** (National Matching Services) using a **two-factor applicant competency model**, **capacity-constrained iterative interview allocation**, and the **applicant-proposing Gale–Shapley stable matching algorithm**.
+This project is calibrated Monte Carlo simulation framework for modeling the **MedPhys Match** (National Matching Services) using a **two-factor applicant competency model**, **capacity-constrained iterative interview allocation**, and the **applicant-proposing Gale–Shapley stable matching algorithm**.
+
+> **Disclaimer:** This project is intended for informational and educational purposes only. Simulation outputs do not constitute advising or admission guarantees.
+
+---
 
 ## Overview
 
-Residency applicants in medical physics face complex strategic trade-offs across therapy and diagnostic imaging tracks, PhD-only eligibility restrictions, heterogeneous program evaluation criteria, and logistical interview caps. This framework simulates full multi-institution Match cycles calibrated against historical **2020–2026 NMS Match statistics** and **CAMPEP/SDAMPP residency disclosure data**.
+Residency applicants in medical physics face strategic trade-offs across therapy and diagnostic imaging tracks, PhD-only eligibility restrictions, heterogeneous program evaluation criteria, and logistical interview caps. This framework simulates full multi-institution Match cycles calibrated against historical **2020–2026 NMS Match statistics** and **CAMPEP/SDAMPP residency disclosure data**.
 
 ### Key Capabilities
-- **Two-Factor Applicant Strength Model:** Evaluates candidates across orthogonal **Research** and **Clinical** percentile dimensions mapped to five empirically weighted program archetypes (`Ultra-Research` through `Pure Clinical`).
-- **Iterative Offer-and-Decline Interview Dynamics:** Enforces per-applicant interview attendance caps (`max_interviews_per_applicant = 20`) with dynamic waitlist backfill and desirability-scaled interview capacity.
-- **Applicant-Proposing Gale–Shapley Matching:** Produces provably stable matchings between ranked applicants and programs.
-- **Multi-Year Historical Calibration (2020–2026):** Validates simulated applicant demand ratios, acceptable applicant counts, position fill rates, and match rates against historical NMS cycles.
-- **Interactive Streamlit Analytics & Sensitivity Sweeps:** Includes a rank-order list (ROL) editor, cumulative match probability funnel, 2D Research × Clinical sensitivity matrix, Bayesian strength estimator, and reproducible SQLite experiment pooling.
+- **Two-Factor Applicant Strength Model:** Evaluates candidates across orthogonal **Research** and **Clinical** percentile dimensions mapped to five empirically weighted program archetypes (`Ultra-Research` through `Pure Clinical`)
+- **Iterative Offer-and-Decline Interview Dynamics:** Enforces per-applicant interview attendance caps (`max_interviews_per_applicant = 20`) with dynamic waitlist backfill and desirability-scaled interview capacity
+- **Applicant-Proposing Gale–Shapley Matching:** Produces provably stable matchings between ranked applicants and programs
+- **Multi-Year Historical Calibration (2020–2026):** Validates simulated applicant demand ratios, acceptable applicant counts, position fill rates, and match rates against historical NMS cycles
+- **Interactive Program Explorer & Geographic Maps:** Track residency applications across a unified pipeline (`Not Interested` through `Ranked`), visualize programs across North America (sorry Ireland), and inspect post-simulation geographic match probability heatmaps
+- **Live Convergence & SQLite Trial Pooling:** Streams cumulative match odds and tier probabilities in real time while pooling identical parameter runs in SQLite
 
 ---
 
@@ -20,24 +25,33 @@ Residency applicants in medical physics face complex strategic trade-offs across
 ```text
 medical-physics-match-simulator/
 ├── app.py                          # Streamlit interactive dashboard entry point
-├── pyproject.toml                  # Package metadata
-├── requirements.txt                # Pinned Python dependencies
+├── pyproject.toml                  # Package metadata (v1.0.0) & pytest config
+├── requirements.txt                # Python dependencies
 ├── docs/
+│   ├── architecture.md             # System architecture & module layout
 │   ├── METHODOLOGY.md              # Mathematical formulation & simulation pipeline
 │   └── CALIBRATION_REPORT.md       # 2020–2026 historical validation & calibration results
 ├── data/
 │   ├── programs/
-│   │   ├── programs.json           # Multi-year residency program metadata & NMS history
+│   │   ├── programs.json           # Multi-year residency metadata, NMS history & coordinates
 │   │   └── program_statistics.json # Public CAMPEP/SDAMPP residency statistics
+│   ├── match_statistics/
+│   │   └── match_statistics.json   # Historical NMS Match aggregate benchmarks (2020–2026)
+│   ├── configs/                    # Baseline, optimistic, and pessimistic YAML presets
 │   └── examples/
 │       └── sample_preferences.json # Anonymized example applicant rank-order list
+├── scripts/                        # Database builder, geocoding CLI & batch analysis scripts
 ├── src/
-│   ├── models/                     # Core domain entities & SimulationConfig
-│   ├── simulation/                 # Monte Carlo engine, interview loop & Gale-Shapley match
-│   ├── data/                       # Year-aware program/preference loaders & SQLite store
-│   ├── analysis/                   # Calibration diagnostics, demand validation & estimator
-│   ├── output/                     # CSV & figure generation utilities
-│   └── ui/                         # Streamlit interactive views
+│   ├── models/                     # Domain entities (Applicant, Program, SimulationConfig)
+│   ├── simulation/                 # Monte Carlo engine, interview loop & Gale–Shapley match
+│   ├── data/                       # Year-aware loaders, geocoder & SQLite pooling store
+│   ├── analysis/                   # Calibration metrics, demand validation & Bayesian estimator
+│   ├── output/                     # CSV & figure export utilities
+│   └── ui/
+│       ├── sidebar_controls.py     # Global simulation & calibration sidebar controls
+│       ├── simulation/             # Runner view, live results, 2D strength sweep & history
+│       ├── programs/               # Program explorer, pipeline editor, North America map & ROL editor
+│       └── calibration/            # Multi-year calibration & distribution fit dashboards
 └── tests/                          # Automated unit & integration tests
 ```
 
@@ -60,7 +74,7 @@ pip install -r requirements.txt
 streamlit run app.py
 ```
 
-On first launch, if no local preference file exists in `data/applicants/`, the simulator automatically loads `data/examples/sample_preferences.json`. To customize your own private rank list locally, edit the **My Ranking List** tab in the app (saved locally to `data/applicants/user_preferences.json`, which is excluded from Git).
+On first launch, if no local preference file exists in `data/applicants/`, the simulator automatically loads `data/examples/sample_preferences.json`. Customizing your pipeline or Rank Order List in the app saves locally to `data/applicants/user_preferences.json` (excluded from Git).
 
 ---
 

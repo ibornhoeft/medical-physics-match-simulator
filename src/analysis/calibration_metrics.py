@@ -170,10 +170,10 @@ def compute_calibration_metrics(
         )
     )
 
-    print(
-        "Distribution analysis generated:",
-        distribution_analysis.keys()
-    )
+    # print(
+    #     "Distribution analysis generated:",
+    #     distribution_analysis.keys()
+    # )
 
     result = {
         "num_applicants":
@@ -436,10 +436,10 @@ def compute_calibration_metrics(
             
     }
 
-    print(
-        "Calibration keys:",
-        result.keys()
-    )
+    # print(
+    #     "Calibration keys:",
+    #     result.keys()
+    # )
 
     return result
 

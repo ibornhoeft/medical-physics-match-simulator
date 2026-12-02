@@ -15,6 +15,7 @@ No desirability calculations are performed here.
 """
 
 from pathlib import Path
+import sys
 import json
 import math
 
@@ -25,6 +26,11 @@ from statistics import (
     pstdev,
 )
 
+ROOT_DIR = Path(__file__).resolve().parent.parent
+if str(ROOT_DIR) not in sys.path:
+    sys.path.insert(0, str(ROOT_DIR))
+
+from src.data.geocoder import geocode_missing_programs
 
 INPUT_FILE = (
     "data/raw/Medical_Physics_Residency_Tracker_Expanded_CityState.xlsx"
@@ -332,6 +338,9 @@ def main():
             "Track"
         )
 
+        city = row.get("City")
+        state = row.get("State") if "State" in df.columns else row.get("State/Province")
+
         positions = parse_positions(
             row.get(
                 "Positions This Year"
@@ -447,6 +456,9 @@ def main():
                 if pd.isna(track)
                 else str(track).strip()
             ),
+
+            "city": None if pd.isna(city) else str(city).strip(),
+            "state": None if pd.isna(state) else str(state).strip(),
 
             "historical_desirability_std": None,
 
@@ -590,6 +602,24 @@ def main():
         parents=True,
         exist_ok=True,
     )
+
+    existing_coords = {}
+    if output_path.exists():
+        with open(output_path, "r", encoding="utf-8") as f:
+            for old_p in json.load(f):
+                if old_p.get("latitude") is not None and old_p.get("longitude") is not None:
+                    existing_coords[old_p["program_name"]] = (
+                        old_p["latitude"],
+                        old_p["longitude"],
+                    )
+
+    for program in programs:
+        coords = existing_coords.get(program["program_name"])
+        program["latitude"] = coords[0] if coords else None
+        program["longitude"] = coords[1] if coords else None
+
+    newly_geocoded = geocode_missing_programs(programs)
+    print(f"Newly geocoded programs: {newly_geocoded}")
 
     with open(
         output_path,
