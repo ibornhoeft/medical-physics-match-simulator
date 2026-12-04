@@ -105,13 +105,31 @@ INSTITUTION_QUERY_OVERRIDES = {
     "PMIO": "Grand Rapids, MI",
     "Southern California Permanente Medical Group": "4950 Sunset Blvd, Los Angeles, CA",
     "University of Rochester": "601 Elmwood Ave, Rochester, NY",
+        "City of Hope Comprehensive Cancer Center": "1500 E Duarte Rd, Duarte, CA",
+    "AdventHealth RMR": "2525 S Downing St, Denver, CO",
+    "Covenant Health Therapy": "3615 19th St, Lubbock, TX",
+    "US Oncology": "Newburgh, IN",
+    "Jaeger Corporation": "Omaha, NE",
+    "Medical Radiation Physics Inc.": "Milford, OH",
+    "Advanced Medical Physics Inc.": "Jacksonville, FL",
+    "Corwin Health Physics Inc.": "Dallas, TX",
+    "Medical Physics Consultants Inc.": "Nashville, TN",
+    "One Physics - North Dakota": "Bismarck, ND",
+    "University of Arkansas": "4301 W Markham St, Little Rock, AR",
+    "Northwell Health": "450 Lakeville Rd, Lake Success, NY",
+    "World Wide Medical Physics": "Perrysburg, OH",
+    "PMIO": "Vancouver, BC",
 }
 
 
-def clean_institution_name(program_name: str) -> str:
+def clean_institution_name(program_name: str, city: str | None = None, state: str | None = None) -> str:
     cleaned = re.sub(r"\s*\([^)]*\)", "", program_name).strip()
     cleaned = re.sub(r"\s+\d+\s+years?$", "", cleaned, flags=re.IGNORECASE).strip()
-    return INSTITUTION_QUERY_OVERRIDES.get(cleaned, cleaned)
+    if cleaned in INSTITUTION_QUERY_OVERRIDES:
+        return INSTITUTION_QUERY_OVERRIDES[cleaned]
+    if city and state and city.lower() != "multiple":
+        return f"{cleaned}, {city}, {state}"
+    return cleaned
 
 
 def geocode_missing_programs(programs: list[dict], force_refresh: bool = False) -> int:
@@ -129,7 +147,7 @@ def geocode_missing_programs(programs: list[dict], force_refresh: bool = False) 
             entry["longitude"] = None
             continue
 
-        query = clean_institution_name(name)
+        query = clean_institution_name(name, entry.get("city"), entry.get("state"))
         if query not in cache:
             lat, lon = None, None
             for attempt in range(3):
