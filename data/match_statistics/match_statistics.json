@@ -1,23 +1,59 @@
 {
     "2020": {
-        "participating_applicants": 212
+        "registered_applicants": 268,
+        "participating_applicants": 212,
+        "positions_offered": 143,
+        "positions_filled": 132,
+        "acceptable_applicants": 187,
+        "ranked_per_position": 8.3
     },
     "2021": {
-        "participating_applicants": 279
+        "registered_applicants": 279,
+        "participating_applicants": 218,
+        "positions_offered": 142,
+        "positions_filled": 130,
+        "acceptable_applicants": 182,
+        "ranked_per_position": 9.6
     },
     "2022": {
-        "participating_applicants": 214
+        "registered_applicants": 264,
+        "participating_applicants": 214,
+        "positions_offered": 143,
+        "positions_filled": 133,
+        "acceptable_applicants": 180,
+        "ranked_per_position": 9.7
     },
     "2023": {
-        "participating_applicants": 240
+        "registered_applicants": 313,
+        "participating_applicants": 240,
+        "positions_offered": 155,
+        "positions_filled": 146,
+        "acceptable_applicants": 224,
+        "ranked_per_position": 10.7
     },
     "2024": {
-        "participating_applicants": 252
+        "registered_applicants": 323,
+        "participating_applicants": 252,
+        "positions_offered": 167,
+        "positions_filled": 156,
+        "acceptable_applicants": 231,
+        "ranked_per_position": 10.4
     },
     "2025": {
-        "participating_applicants": 277
+        "registered_applicants": 348,
+        "participating_applicants": 277,
+        "positions_offered": 181,
+        "positions_filled": 171,
+        "acceptable_applicants": 254,
+        "ranked_per_position": 10.7
     },
     "2026": {
-        "participating_applicants": 343
+        "registered_applicants": 430,
+        "participating_applicants": 343,
+        "active_applicants": 403,
+        "positions_offered": 199,
+        "positions_filled": 195,
+        "acceptable_applicants": 315,
+        "ranked_per_position": 11.2
     }
 }

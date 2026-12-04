@@ -219,49 +219,46 @@ def submit_applications(
             programs[program_id].applicants.append(applicant.id)
 
 
-def create_applicants(config):
+def create_applicants(config, personalized: bool = True):
     """
-    Applicant 0 is 'you'.
+    Creates the applicant pool. When personalized=True, Applicant 0 represents
+    the user and is included in the N total applicants. When personalized=False
+    (calibration mode), exactly N synthetic applicants (IDs 1..N) are created.
     """
-
     applicants = {}
 
-    if getattr(config, "use_two_factor_strength", False):
-        r0 = config.research_strength
-        c0 = config.clinical_strength
+    if personalized:
+        if getattr(config, "use_two_factor_strength", False):
+            r0 = config.research_strength
+            c0 = config.clinical_strength
+        else:
+            r0 = config.applicant_strength
+            c0 = config.applicant_strength
+
+        applicants[0] = Applicant(
+            id=0,
+            strength=config.applicant_strength,
+            preference_noise_std=0.0,
+            has_phd=True,
+            research_strength=r0,
+            clinical_strength=c0,
+        )
+        synthetic_ids = range(1, config.num_applicants)
     else:
-        r0 = config.applicant_strength
-        c0 = config.applicant_strength
+        synthetic_ids = range(1, config.num_applicants + 1)
 
-    applicants.update(
-        {
-            0: Applicant(
-                id=0,
-                strength=config.applicant_strength,
-                preference_noise_std=0.0,  # Locked to exact ROL when personalized=True
-                has_phd=True,
-                research_strength=r0,
-                clinical_strength=c0,
-            )
-        }
-    )
-
-    for applicant_id in range(1, config.num_applicants):
+    for applicant_id in synthetic_ids:
         base_s = generate_strength()
-        applicants.update(
-            {
-                applicant_id: Applicant(
-                    id=applicant_id,
-                    strength=base_s,
-                    preference_noise_std=random.uniform(
-                        config.preference_noise_min,
-                        config.preference_noise_max,
-                    ),
-                    has_phd=(random.random() < config.phd_applicant_rate),
-                    research_strength=generate_strength(),
-                    clinical_strength=generate_strength(),
-                )
-            }
+        applicants[applicant_id] = Applicant(
+            id=applicant_id,
+            strength=base_s,
+            preference_noise_std=random.uniform(
+                config.preference_noise_min,
+                config.preference_noise_max,
+            ),
+            has_phd=(random.random() < config.phd_applicant_rate),
+            research_strength=generate_strength(),
+            clinical_strength=generate_strength(),
         )
 
     return applicants
@@ -345,7 +342,10 @@ def run_single_simulation(
     timings["load_programs"] = time.perf_counter() - start
 
     start = time.perf_counter()
-    applicants = create_applicants(config)
+    applicants = create_applicants(config, personalized=personalized)
+
+    if not personalized:
+        applicants.pop(0, None)
 
     if personalized and preferences is None:
         preferences = load_applicant_preferences()
@@ -404,7 +404,8 @@ def run_single_simulation(
         calibration_metrics = compute_calibration_metrics(
             applicants,
             programs,
-            year=config.year,
+            year=min(config.year, 2026),
+            exclude_applicant_zero=personalized,
         )
 
     timings["run_matching"] = time.perf_counter() - start
