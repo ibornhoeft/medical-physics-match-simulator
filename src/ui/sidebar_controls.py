@@ -10,13 +10,24 @@ import streamlit as st
 from src.data.program_repository import get_program_names
 from src.models.config import SimulationConfig
 from src.simulation.version import get_version
+from src.ui.dev_mode import is_dev_mode
 
 
 def render_sidebar_controls() -> tuple[SimulationConfig, bool, bool]:
+    st.markdown(
+        """
+        <style>
+        div[data-testid="stSidebarUserContent"] { padding-top: 0.75rem; padding-bottom: 0.5rem; }
+        div[data-testid="stSidebarUserContent"] .stElementContainer { margin-bottom: -0.35rem; }
+        </style>
+        """,
+        unsafe_allow_html=True,
+    )
+
     cfg = SimulationConfig()
     max_apps = max(1, len(get_program_names()))
 
-    st.sidebar.header("Simulation Parameters")
+    st.sidebar.subheader("Simulation Parameters")
     cfg.use_two_factor_strength = st.sidebar.checkbox(
         "Two-Factor Strength (Research vs. Clinical)",
         value=cfg.use_two_factor_strength,
@@ -38,12 +49,16 @@ def render_sidebar_controls() -> tuple[SimulationConfig, bool, bool]:
         cfg.applicant_strength = st.sidebar.slider("Applicant Strength", 0.20, 0.95, cfg.applicant_strength, 0.05)
         cfg.research_strength = cfg.clinical_strength = cfg.applicant_strength
 
-    cfg.num_applicants = st.sidebar.number_input("Applicants", 100, 1000, cfg.num_applicants, 1)
-    cfg.trials = st.sidebar.number_input("Trials", 10, 10000, 250, 10)
+    c_app, c_tri = st.sidebar.columns(2)
+    cfg.num_applicants = c_app.number_input("Applicants", 100, 1000, cfg.num_applicants, 1)
+    cfg.trials = c_tri.number_input("Trials", 10, 10000, 250, 10)
     pool_runs = st.sidebar.checkbox("Pool with matching SQLite runs", value=True)
 
-    st.sidebar.divider()
-    cal_mode = st.sidebar.checkbox("Calibration Mode", value=False)
+
+    cal_mode = False
+    if is_dev_mode():
+        st.sidebar.divider()
+        cal_mode = st.sidebar.checkbox("Calibration Mode", value=False)
 
     if cal_mode:
         st.sidebar.subheader("Calibration & Replay Settings")
@@ -75,6 +90,22 @@ def render_sidebar_controls() -> tuple[SimulationConfig, bool, bool]:
     # render_theme_toggle()
     st.sidebar.caption(f"MedPhys Match Simulator · v{get_version()}")
     st.sidebar.link_button("☕ Support This Project", "https://ko-fi.com", use_container_width=True)
+
+    with st.sidebar.expander("📄 Methodology & Citation", expanded=False):
+        st.markdown(
+            "📄 **[arXiv Preprint](https://arxiv.org)**  \n"
+            "💾 **[Zenodo Archive](https://doi.org/10.5281/zenodo.24755159)**"
+        )
+        st.code(
+            """@article{bornhoeft2026medphys,
+  author  = {Bornhoeft, Ian},
+  title   = {Phase Transitions, Capacity Elasticity, and Holistic Weighting in the Medical Physics Residency Match: A Calibrated Monte Carlo Study},
+  journal = {arXiv preprint arXiv:2612.XXXXX},
+  year    = {2026}
+}""",
+            language="bibtex",
+        )
+
     return cfg, cal_mode, pool_runs
 
 def render_theme_toggle() -> None:

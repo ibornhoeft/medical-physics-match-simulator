@@ -11,6 +11,7 @@ from scipy.stats import norm
 
 from src.models.config import SimulationConfig
 from src.models.program import Program
+from src.simulation.interview import get_base_program_research_weight
 
 
 def estimate_expected_applicants(
@@ -131,7 +132,11 @@ def run_bayesian_strength_grid(
         p_inv = compute_calibrated_invite_probability(
             r_grid=r_grid,
             c_grid=c_grid,
-            w_prog=float(row["Research Wt"]),
+            w_prog = (
+                float(row["Research Wt"])
+                if "Research Wt" in row and pd.notna(row["Research Wt"])
+                else (get_base_program_research_weight(p_obj, config) if p_obj is not None else 0.60)
+            ),
             program=p_obj,
             config=config,
             interviews_per_slot=float(row["Interviews / Slot"]),

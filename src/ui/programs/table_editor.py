@@ -12,6 +12,7 @@ from src.data.program_loader import load_programs
 from src.models.config import SimulationConfig
 from src.simulation.interview import get_base_program_research_weight
 from src.ui.programs.preferences_editor import save_preferences
+from src.ui.dev_mode import is_dev_mode
 
 PIPELINE_STATUSES = [
     "Not Interested",
@@ -77,26 +78,31 @@ def render_program_table_editor(filtered_df: pd.DataFrame, prefs: dict) -> None:
     ranking_set = set(ranking_list)
     overrides_map = dict(prefs.get("program_weight_overrides", {}))
 
+    dev = is_dev_mode()
     rows = []
     for _, row in filtered_df.iterrows():
         name = row["program_name"]
         is_match = pd.notna(row.get("match_code_2027"))
         p_obj = prog_obj_map.get(name)
         default_w = get_base_program_research_weight(p_obj, cfg) if p_obj else 0.60
-        rows.append(
-            {
-                "Program": name,
-                "Type": "Match" if is_match else "Non-Match",
-                "Track": row.get("track", "-"),
-                "City": row.get("city", "-"),
-                "State/Province": row.get("state", "-"),
-                "2027 Pos": int(row["positions_2027"]) if pd.notna(row.get("positions_2027")) else 0,
-                "PhD Only": "Yes" if row.get("phd_2027") else "No",
-                "Desirability": round(float(row["historical_desirability"]), 2) if pd.notna(row.get("historical_desirability")) else None,
-                "Research Wt": round(float(overrides_map.get(name, default_w)), 2),
-                "Status": resolve_program_status(name, prefs),
-            }
-        )
+        row_data = {
+            "Program": name,
+            "City": row.get("city") or "-",
+            "State": row.get("state") or "-",
+            "Type": "Match" if is_match else "Non-Match",
+            "Track": row.get("track", "-"),
+            "2027 Pos": int(row["positions_2027"]) if pd.notna(row.get("positions_2027")) else 0,
+            "PhD Only": "Yes" if row.get("phd_2027") else "No",
+            "Status": resolve_program_status(name, prefs),
+        }
+        if dev:
+            row_data["Desirability"] = (
+                round(float(row["historical_desirability"]), 2)
+                if pd.notna(row.get("historical_desirability"))
+                else None
+            )
+            row_data["Research Wt"] = round(float(overrides_map.get(name, default_w)), 2)
+        rows.append(row_data)
 
     edited_df = st.data_editor(
         pd.DataFrame(rows),
@@ -146,13 +152,14 @@ def render_program_table_editor(filtered_df: pd.DataFrame, prefs: dict) -> None:
                 else:
                     outcomes_map.pop(name, None)
 
-            p_obj = prog_obj_map.get(name)
-            base_w = get_base_program_research_weight(p_obj, SimulationConfig()) if p_obj else 0.60
-            new_w = round(float(r["Research Wt"]), 2)
-            if abs(new_w - round(base_w, 2)) > 1e-6:
-                overrides_map[name] = new_w
-            else:
-                overrides_map.pop(name, None)
+            if dev and "Research Wt" in r:
+                p_obj = prog_obj_map.get(name)
+                base_w = get_base_program_research_weight(p_obj, SimulationConfig()) if p_obj else 0.60
+                new_w = round(float(r["Research Wt"]), 2)
+                if abs(new_w - round(base_w, 2)) > 1e-6:
+                    overrides_map[name] = new_w
+                else:
+                    overrides_map.pop(name, None)
 
             if status == "Ranked":
                 if is_match and name not in ranking_list:

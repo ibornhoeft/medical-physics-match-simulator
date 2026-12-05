@@ -16,6 +16,7 @@ from src.models.config import SimulationConfig
 from src.simulation.interview import get_base_program_research_weight
 from src.data.program_loader import load_programs
 from src.ui.programs.preferences_editor import load_preferences, save_preferences
+from src.ui.dev_mode import is_dev_mode
 
 
 def render_strength_estimator() -> None:
@@ -133,18 +134,19 @@ def render_strength_estimator() -> None:
 
         est_apps = round(estimate_expected_applicants(p_obj, cfg))
 
-        outcome_rows.append(
-            {
-                "Include": True,
-                "Program": name,
-                "Type": "Match" if is_match else "Non-Match",
-                "Outcome": status,
-                "Research Wt": round(w_prog, 2),
-                "Positions": p_obj.positions if p_obj else 1,
-                "Est. Apps": est_apps,
-                "Interviews / Slot": round(default_ipp, 1),
-            }
-        )
+        dev = is_dev_mode()
+        row_dict = {
+            "Include": True,
+            "Program": name,
+            "Type": "Match" if is_match else "Non-Match",
+            "Outcome": status,
+            "Positions": p_obj.positions if p_obj else 1,
+            "Est. Apps": est_apps,
+            "Interviews / Slot": round(default_ipp, 1),
+        }
+        if dev:
+            row_dict["Research Wt"] = round(w_prog, 2)
+        outcome_rows.append(row_dict)
 
     if not outcome_rows:
         st.info(
