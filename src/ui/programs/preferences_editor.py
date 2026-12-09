@@ -14,12 +14,10 @@ from src.ui.programs.rol_whatif_view import render_whatif_side_column, render_wh
 
 __all__ = ["get_tier_label", "load_preferences", "render_preferences_editor", "save_preferences"]
 
-
 def load_preferences() -> dict:
     source_path = resolve_preferences_path()
     with open(source_path, "r", encoding="utf-8") as f:
         return normalize_preferences_dict(json.load(f))
-
 
 def save_preferences(preferences: dict) -> None:
     norm = normalize_preferences_dict(preferences)
@@ -31,12 +29,13 @@ def save_preferences(preferences: dict) -> None:
         "program_statuses": {str(k): v for k, v in norm["program_statuses"].items()},
         "interview_outcomes": {str(k): v for k, v in norm["interview_outcomes"].items()},
         "program_weight_overrides": {str(k): float(v) for k, v in norm["program_weight_overrides"].items()},
+        "whatif_ranking": [int(x) for x in norm["whatif_ranking"]],
+        "whatif_t1": int(norm["whatif_t1"]), "whatif_t2": int(norm["whatif_t2"]),
     }
     target = resolve_preferences_path()
     target.parent.mkdir(parents=True, exist_ok=True)
     with open(target, "w", encoding="utf-8") as f:
         json.dump(serializable, f, indent=4)
-
 
 @st.fragment
 def _render_rol_fragment(current_cfg: SimulationConfig | None) -> None:
@@ -84,7 +83,6 @@ def _render_rol_fragment(current_cfg: SimulationConfig | None) -> None:
     if compare_mode and right_col is not None:
         with right_col:
             render_whatif_side_column(prefs, allowed_ids, save_preferences)
-
 
 def render_preferences_editor(current_cfg: SimulationConfig | None = None) -> None:
     _render_rol_fragment(current_cfg)

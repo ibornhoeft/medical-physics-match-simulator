@@ -9,11 +9,7 @@ import plotly.express as px
 import streamlit as st
 
 
-def render_program_map(
-    df: pd.DataFrame,
-    prefs: dict,
-    sim_res: dict | None = None,
-) -> None:
+def render_program_map(df: pd.DataFrame, prefs: dict, sim_res: dict | None = None, chart_key: str = "program_map_explorer") -> None:
     if "latitude" not in df.columns or "longitude" not in df.columns:
         st.info("Run `python scripts/build_program_database.py` to populate program coordinates.")
         return
@@ -120,4 +116,4 @@ def render_program_map(
         paper_bgcolor="rgba(0,0,0,0)",
         plot_bgcolor="rgba(0,0,0,0)",
     )
-    st.plotly_chart(fig, width="stretch")
+    st.plotly_chart(fig, width="stretch", key=chart_key)

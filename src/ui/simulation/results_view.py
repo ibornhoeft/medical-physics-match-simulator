@@ -27,7 +27,7 @@ def _normalize_id_counts(raw: dict) -> dict[int, int]:
     return out
 
 
-def render_simulation_results(sim_res: dict, prefs: dict, is_live: bool = False) -> None:
+def render_simulation_results(sim_res: dict, prefs: dict, key_prefix: str = "sim_res", is_live: bool = False) -> None:
     n_trials = max(1, sim_res["trials"])
     match_prob = sim_res["match_probability"]
     unmatched_prob = 1.0 - match_prob
@@ -94,4 +94,4 @@ def render_simulation_results(sim_res: dict, prefs: dict, is_live: bool = False)
         st.line_chart(funnel_df.set_index("Rank")["Cumulative Match %"])
         st.dataframe(funnel_df, width="stretch", hide_index=True)
         st.subheader("Geographic Match Probability Heatmap")
-        render_program_map(load_programs_dataframe(), prefs, sim_res=sim_res)
+        render_program_map(load_programs_dataframe(), prefs, sim_res=sim_res, chart_key=f"{key_prefix}_program_map")

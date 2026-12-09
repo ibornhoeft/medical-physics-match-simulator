@@ -97,6 +97,7 @@ def render_simulation_runner_view(
             start_time = time.perf_counter()
             n_trials = int(current_cfg.trials)
             update_every = max(50, n_trials // 20)
+            live_step = 0
 
             matches, total_interviews, total_matched_rank, ranked_matches = 0, 0, 0, 0
             matched_programs, interviewed_programs, cumulative_prog_apps = Counter(), Counter(), Counter()
@@ -117,7 +118,7 @@ def render_simulation_runner_view(
 
             if use_base and existing_pool is not None:
                 with results_placeholder.container():
-                    render_simulation_results(existing_pool, prefs)
+                    render_simulation_results(existing_pool, prefs, key_prefix="sim_live_0")
 
             for trial in range(n_trials):
                 completed = trial + 1
@@ -151,6 +152,7 @@ def render_simulation_runner_view(
                         text=f"Running {completed:,} / {n_trials:,} trials ({elapsed_so_far:.1f}s)...",
                     )
                     if not is_last_trial:
+                        live_step += 1
                         live_snapshot = _build_res_snapshot(
                             config_hash=current_hash,
                             trials_completed=base_trials + completed,
@@ -168,7 +170,7 @@ def render_simulation_runner_view(
                         )
                         live_snapshot["pooled_run_count"] = base_runs + 1
                         with results_placeholder.container():
-                            render_simulation_results(live_snapshot, prefs)
+                            render_simulation_results(live_snapshot, prefs, key_prefix=f"sim_live_{live_step}")
 
             elapsed = time.perf_counter() - start_time
             status_placeholder.empty()
@@ -214,6 +216,6 @@ def render_simulation_runner_view(
     sim_res = st.session_state.get("sim_results")
     if sim_res is not None:
         with results_placeholder.container():
-            render_simulation_results(sim_res, prefs)
+            render_simulation_results(sim_res, prefs, key_prefix="sim_final")
 
     render_simulation_history()

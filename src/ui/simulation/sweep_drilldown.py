@@ -35,4 +35,4 @@ def render_sweep_results_and_drilldown(df: pd.DataFrame, cell_results: dict, pre
         st.rerun()
     if chosen in cell_results:
         st.markdown(f"#### Detailed Breakdown for Research = {chosen[0]:.2f}, Clinical = {chosen[1]:.2f}")
-        render_simulation_results(cell_results[chosen], prefs)
+        render_simulation_results(cell_results[chosen], prefs, key_prefix="sweep_drilldown")

@@ -1,7 +1,7 @@
 """
 rol_whatif_view.py
 
-Top-mounted paired comparison bar with live progress updates and side-by-side What-If ROL sandbox.
+Top-mounted paired comparison bar with live progress updates and persistent side-by-side What-If ROL.
 """
 
 from copy import deepcopy
@@ -12,13 +12,11 @@ from src.simulation.simulation import run_paired_simulation
 from src.ui.programs.rol_list_widget import render_rol_column
 from src.ui.programs.rol_whatif_engine import build_comparison_snapshot, make_empty_acc, prepare_paired_config, update_acc
 
-
 def init_whatif_state(prefs: dict) -> None:
     if "whatif_ranking" not in st.session_state:
-        st.session_state["whatif_ranking"] = [int(x) for x in prefs.get("ranking", [])]
-        st.session_state["whatif_t1"] = int(prefs.get("tier1_cutoff", 15))
-        st.session_state["whatif_t2"] = int(prefs.get("tier2_cutoff", 20))
-
+        st.session_state["whatif_ranking"] = [int(x) for x in prefs.get("whatif_ranking", prefs.get("ranking", []))]
+        st.session_state["whatif_t1"] = int(prefs.get("whatif_t1", prefs.get("tier1_cutoff", 15)))
+        st.session_state["whatif_t2"] = int(prefs.get("whatif_t2", prefs.get("tier2_cutoff", 20)))
 
 def _render_comp_metrics(res: dict, is_live: bool = False) -> None:
     bm, wm = res["base_m"], res["wi_m"]
@@ -33,7 +31,6 @@ def _render_comp_metrics(res: dict, is_live: bool = False) -> None:
         with st.expander("Paired Program-by-Program Match Delta Table", expanded=True):
             st.dataframe(res["delta_df"], width="stretch", hide_index=True)
 
-
 def render_whatif_top_bar(prefs: dict, current_cfg: SimulationConfig | None) -> None:
     init_whatif_state(prefs)
     c1, c2 = st.columns([1.1, 2.9])
@@ -43,8 +40,8 @@ def render_whatif_top_bar(prefs: dict, current_cfg: SimulationConfig | None) -> 
     prog_box, res_box = st.empty(), st.empty()
 
     if run_comp:
-        wi_prefs = {**deepcopy(prefs), "ranking": list(st.session_state.get("whatif_ranking", [])),
-                    "tier1_cutoff": int(st.session_state.get("whatif_t1", 15)), "tier2_cutoff": int(st.session_state.get("whatif_t2", 20))}
+        wi_prefs = {**deepcopy(prefs), "ranking": list(st.session_state["whatif_ranking"]),
+                    "tier1_cutoff": int(st.session_state["whatif_t1"]), "tier2_cutoff": int(st.session_state["whatif_t2"])}
         cfg = prepare_paired_config(current_cfg or SimulationConfig(), prefs)
         acc_a, acc_b = make_empty_acc(), make_empty_acc()
         bar = prog_box.progress(0, text=f"Running paired trials: 0 / {n_trials}...")
@@ -65,7 +62,6 @@ def render_whatif_top_bar(prefs: dict, current_cfg: SimulationConfig | None) -> 
             _render_comp_metrics(st.session_state["whatif_comp_res"], is_live=False)
     st.divider()
 
-
 def render_whatif_side_column(prefs: dict, allowed_ids: set[int] | None, save_fn) -> None:
     init_whatif_state(prefs)
     wi_rank: list[int] = list(st.session_state["whatif_ranking"])
@@ -76,6 +72,7 @@ def render_whatif_side_column(prefs: dict, allowed_ids: set[int] | None, save_fn
         st.session_state["whatif_ranking"] = [int(x) for x in prefs.get("ranking", [])]
         st.session_state["whatif_t1"], st.session_state["whatif_t2"] = int(prefs.get("tier1_cutoff", 15)), int(prefs.get("tier2_cutoff", 20))
         st.session_state.pop("whatif_comp_res", None)
+        save_fn({**prefs, "whatif_ranking": st.session_state["whatif_ranking"], "whatif_t1": st.session_state["whatif_t1"], "whatif_t2": st.session_state["whatif_t2"]})
         st.rerun(scope="fragment")
     if h3.button("Promote to Main", key="wi_promote_btn", width="stretch"):
         promoted = {**deepcopy(prefs), "ranking": wi_rank, "tier1_cutoff": st.session_state["whatif_t1"], "tier2_cutoff": st.session_state["whatif_t2"]}
@@ -86,9 +83,17 @@ def render_whatif_side_column(prefs: dict, allowed_ids: set[int] | None, save_fn
     t1_c, t2_c = st.columns(2)
     wi_t1 = int(t1_c.number_input("What-If Tier 1", 1, n_wi, min(st.session_state["whatif_t1"], n_wi), key="wi_t1_in"))
     wi_t2 = int(t2_c.number_input("What-If Tier 2", wi_t1, n_wi, min(max(wi_t1, st.session_state["whatif_t2"]), n_wi), key="wi_t2_in"))
-    st.session_state["whatif_t1"], st.session_state["whatif_t2"] = wi_t1, wi_t2
+    if wi_t1 != st.session_state["whatif_t1"] or wi_t2 != st.session_state["whatif_t2"]:
+        st.session_state["whatif_t1"], st.session_state["whatif_t2"] = wi_t1, wi_t2
+        save_fn({**prefs, "whatif_ranking": wi_rank, "whatif_t1": wi_t1, "whatif_t2": wi_t2})
+        st.rerun(scope="fragment")
+
+    def _on_wi_update(nl: list[int]) -> None:
+        st.session_state["whatif_ranking"] = nl
+        save_fn({**prefs, "whatif_ranking": nl, "whatif_t1": wi_t1, "whatif_t2": wi_t2})
+        st.rerun(scope="fragment")
+
     render_rol_column(
         key_prefix="wi_rol", ranking=wi_rank, t1=wi_t1, t2=wi_t2,
-        outcomes=prefs.get("interview_outcomes", {}), allowed_ids=allowed_ids,
-        on_update=lambda nl: (st.session_state.__setitem__("whatif_ranking", nl), st.rerun(scope="fragment")),
+        outcomes=prefs.get("interview_outcomes", {}), allowed_ids=allowed_ids, on_update=_on_wi_update,
     )
