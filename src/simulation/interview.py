@@ -34,6 +34,8 @@ CLINICAL_ACADEMIC_KEYWORDS = (
 
 def get_base_program_research_weight(program: Program, config: SimulationConfig) -> float:
     """Returns the baseline research weight [0.0, 1.0] for a program."""
+    if program.program_id in config.program_weight_overrides:
+        return float(config.program_weight_overrides[program.program_id])
     if program.name in config.program_weight_overrides:
         return float(config.program_weight_overrides[program.name])
 

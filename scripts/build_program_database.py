@@ -603,6 +603,22 @@ def main():
         exist_ok=True,
     )
 
+    existing_ids = {}
+    if output_path.exists():
+        with open(output_path, "r", encoding="utf-8") as f:
+            for old_p in json.load(f):
+                if old_p.get("program_id") is not None:
+                    existing_ids[old_p["program_name"]] = int(old_p["program_id"])
+
+    next_id = (max(existing_ids.values()) + 1) if existing_ids else 0
+    for program in programs:
+        name = program["program_name"]
+        if name in existing_ids:
+            program["program_id"] = existing_ids[name]
+        else:
+            program["program_id"] = next_id
+            next_id += 1
+
     existing_coords = {}
     if output_path.exists():
         with open(output_path, "r", encoding="utf-8") as f:

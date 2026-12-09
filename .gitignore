@@ -20,7 +20,7 @@ data/database/*.db-wal
 data/outputs/
 
 # Personal applicant preference files (keep anonymized example in data/examples/)
-data/applicants/
+data/applicants/*
 !data/applicants/.gitkeep
 
 # Legacy scratch files

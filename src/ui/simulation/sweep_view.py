@@ -1,119 +1,112 @@
 """
-strength_sweep_view.py
+sweep_view.py
 
-Controls and execution loop for 1D and 2D applicant strength sensitivity sweeps.
+Dedicated Strength Sweep tab with parallel wave convergence and top progress bar.
 """
 
-from collections import Counter
-from copy import deepcopy
-from pathlib import Path
-import numpy as np
+from concurrent.futures import ProcessPoolExecutor
+import os
+import time
 import pandas as pd
 import streamlit as st
 
-from src.data.database import compute_config_hash, load_pooled_results, save_simulation_run
+from src.data.program_loader import load_programs
 from src.models.config import SimulationConfig
 from src.simulation.power import keep_awake
-from src.simulation.simulation import run_single_simulation
+from src.ui.programs.preferences_editor import load_preferences
 from src.ui.simulation.strength_heatmap import render_strength_heatmap
+from src.ui.simulation.sweep_controls import render_sweep_grid_controls
+from src.ui.simulation.sweep_drilldown import render_sweep_results_and_drilldown
+from src.ui.simulation.sweep_engine import (
+    finalize_sweep_cell, find_all_cached_sweep_points, merge_snapshots, run_wave_batch_task,
+)
+from src.ui.simulation.sweep_export import SWEEP_CSV, export_cell_funnel_csv, save_sweep_summary_csv, summary_row
 
 
-def _build_sweep_grid(base_config: SimulationConfig) -> tuple[list[tuple[float, float]], int]:
-    if not base_config.use_two_factor_strength:
-        c1, c2, c3 = st.columns(3)
-        s_min = c1.number_input("Min Strength", 0.10, 0.90, 0.50, 0.05, key="sw_ov_min")
-        s_max = c2.number_input("Max Strength", s_min, 0.95, 0.90, 0.05, key="sw_ov_max")
-        trials = int(c3.number_input("New Trials / Point", 50, 2000, 250, 50, key="sw_trials"))
-        vals = np.round(np.arange(s_min, s_max + 0.001, 0.05), 2)
-        return [(float(v), float(v)) for v in vals], trials
-
-    mode = st.radio(
-        "Sweep Mode",
-        options=("Sweep Both Independently", "Sweep Research (fix Clinical)", "Sweep Clinical (fix Research)"),
-        horizontal=True,
-        key="sweep_axis_radio",
-    )
-    if mode == "Sweep Both Independently":
-        c1, c2, c3, c4, c5 = st.columns(5)
-        r_min = c1.number_input("Min Research", 0.10, 0.95, 0.60, 0.05, key="sw_b_rmin")
-        r_max = c2.number_input("Max Research", r_min, 0.99, 0.85, 0.05, key="sw_b_rmax")
-        c_min = c3.number_input("Min Clinical", 0.05, 0.90, 0.15, 0.05, key="sw_b_cmin")
-        c_max = c4.number_input("Max Clinical", c_min, 0.95, 0.30, 0.05, key="sw_b_cmax")
-        trials = int(c5.number_input("New Trials / Point", 50, 2000, 200, 50, key="sw_trials"))
-        r_vals = np.round(np.arange(r_min, r_max + 0.001, 0.05), 2)
-        c_vals = np.round(np.arange(c_min, c_max + 0.001, 0.05), 2)
-        return [(float(r), float(c)) for r in r_vals for c in c_vals], trials
-
-    if mode == "Sweep Research (fix Clinical)":
-        c1, c2, c3, c4 = st.columns(4)
-        r_min = c1.number_input("Min Research", 0.10, 0.95, 0.50, 0.05, key="sw_r_min")
-        r_max = c2.number_input("Max Research", r_min, 0.99, 0.90, 0.05, key="sw_r_max")
-        c_fix = float(c3.number_input("Fixed Clinical", 0.05, 0.95, float(base_config.clinical_strength), 0.05, key="sw_c_fix"))
-        trials = int(c4.number_input("New Trials / Point", 50, 2000, 250, 50, key="sw_trials"))
-        return [(float(r), round(c_fix, 2)) for r in np.round(np.arange(r_min, r_max + 0.001, 0.05), 2)], trials
-
-    c1, c2, c3, c4 = st.columns(4)
-    c_min = c1.number_input("Min Clinical", 0.05, 0.90, 0.10, 0.05, key="sw_c_min")
-    c_max = c2.number_input("Max Clinical", c_min, 0.95, 0.40, 0.05, key="sw_c_max")
-    r_fix = float(c3.number_input("Fixed Research", 0.10, 0.99, float(base_config.research_strength), 0.05, key="sw_r_fix"))
-    trials = int(c4.number_input("New Trials / Point", 50, 2000, 250, 50, key="sw_trials"))
-    return [(round(r_fix, 2), float(c)) for c in np.round(np.arange(c_min, c_max + 0.001, 0.05), 2)], trials
-
-
-def render_strength_sweep(base_config: SimulationConfig, prefs: dict, pool_matching_runs: bool = True) -> None:
-    sweep_csv = Path("data/outputs/ranking_simulations/streamlit_strength_sweep.csv")
-    st.divider()
-    st.subheader("Strength Sensitivity Sweep (2027 Strategy)")
-    grid_pairs, sweep_trials = _build_sweep_grid(base_config)
-    st.caption(f"Sweep grid contains **{len(grid_pairs)} point(s)** ({len(grid_pairs) * sweep_trials:,} total new trials).")
-
-    if st.button("Run Strength Sweep", key="run_sweep_btn"):
-        with keep_awake():
-            rows, bar = [], st.progress(0)
-            for idx, (r_val, c_val) in enumerate(grid_pairs):
-                cfg = deepcopy(base_config)
-                cfg.year, cfg.trials = 2027, sweep_trials
-                cfg.research_strength, cfg.clinical_strength = r_val, c_val
-                cfg.applicant_strength = round(0.5 * (r_val + c_val), 3)
-
-                matches, interviews, ranks = 0, 0, []
-                m_progs, i_progs = Counter(), Counter()
-                for _ in range(sweep_trials):
-                    res = run_single_simulation(cfg, preferences=prefs, personalized=True, run_validation=False)
-                    interviews += res["interviews"]
-                    i_progs.update(res.get("interviewed_programs", []))
-                    if res["matched"]:
-                        matches += 1
-                        if res["matched_program"]:
-                            m_progs[res["matched_program"]] += 1
-                        if res["matched_rank"] is not None:
-                            ranks.append(res["matched_rank"])
-
-                pt_hash, _ = compute_config_hash(cfg, prefs, personalized=True)
-                pt = {"config_hash": pt_hash, "trials": sweep_trials, "year": 2027, "strength": cfg.applicant_strength,
-                      "matches": matches, "match_probability": matches / sweep_trials, "average_interviews": interviews / sweep_trials,
-                      "matched_programs": dict(m_progs), "interviewed_programs": dict(i_progs), "matched_ranks_list": ranks,
-                      "runtime": 0.0, "calibration_mode": False}
-                save_simulation_run(cfg, prefs, pt)
-                disp = (load_pooled_results(pt_hash) if pool_matching_runs else pt) or pt
-                avg_rk = disp.get("average_matched_rank") or (sum(ranks) / len(ranks) if ranks else None)
-                rows.append({"Profile": f"R={r_val:.2f} / C={c_val:.2f}", "Research": r_val, "Clinical": c_val,
-                             "Total Trials": int(disp["trials"]), "Match Odds (%)": round(100 * disp["match_probability"], 1),
-                             "Unmatched Risk (%)": round(100 * (1.0 - disp["match_probability"]), 1),
-                             "Avg Interviews": round(disp["average_interviews"], 2),
-                             "Avg Matched Rank": round(avg_rk, 1) if avg_rk else None})
-                bar.progress((idx + 1) / len(grid_pairs))
-
-            st.session_state["sweep_df"] = pd.DataFrame(rows)
-            sweep_csv.parent.mkdir(parents=True, exist_ok=True)
-            st.session_state["sweep_df"].to_csv(sweep_csv, index=False)
-
-    if "sweep_df" not in st.session_state and sweep_csv.exists():
-        st.session_state["sweep_df"] = pd.read_csv(sweep_csv)
-    if "sweep_df" in st.session_state:
-        df = st.session_state["sweep_df"]
+def _render_live_grid(grid_pairs: list[tuple[float, float]], cells: dict, display_box, live_step: int) -> None:
+    df = pd.DataFrame([summary_row(r, c, cells.get((r, c))) for r, c in grid_pairs])
+    with display_box.container():
         if df["Research"].nunique() > 1 and df["Clinical"].nunique() > 1:
-            render_strength_heatmap(df)
-        else:
-            st.line_chart(df.set_index("Profile")["Match Odds (%)"])
-            st.dataframe(df, width="stretch", hide_index=True)
+            render_strength_heatmap(df, is_live=True, live_step=live_step)
+
+
+def _execute_wave_sweep(
+    base_config: SimulationConfig, grid_pairs: list[tuple[float, float]], total_trials: int,
+    prefs: dict, pool_matching_runs: bool, prog_meta: dict, cached_map: dict, status_box, display_box,
+) -> tuple[pd.DataFrame, dict]:
+    wave_size = max(10, total_trials // 5)
+    n_waves = (total_trials + wave_size - 1) // wave_size
+    new_runs: dict[tuple[float, float], dict] = {}
+    t0 = time.perf_counter()
+    bar = status_box.progress(0, text=f"Wave 0 / {n_waves} (0 / {total_trials} trials/box)...")
+
+    if pool_matching_runs and cached_map:
+        _render_live_grid(grid_pairs, cached_map, display_box, live_step=0)
+
+    workers = min(len(grid_pairs), max(1, (os.cpu_count() or 2) - 1))
+    with ProcessPoolExecutor(max_workers=workers) as pool:
+        for w in range(n_waves):
+            batch = min(wave_size, total_trials - w * wave_size)
+            tasks = [(base_config, r, c, batch, prefs) for r, c in grid_pairs]
+            for rc, raw_pt in pool.map(run_wave_batch_task, tasks):
+                new_runs[rc] = merge_snapshots(new_runs.get(rc), raw_pt)
+
+            done_trials = min(total_trials, (w + 1) * wave_size)
+            bar.progress((w + 1) / n_waves, text=f"Wave {w + 1} / {n_waves} — {done_trials} / {total_trials} trials/box ({time.perf_counter() - t0:.1f}s)")
+            if w + 1 < n_waves:
+                live_cells = {rc: (merge_snapshots(cached_map.get(rc), new_runs[rc]) if pool_matching_runs else new_runs[rc]) for rc in grid_pairs}
+                _render_live_grid(grid_pairs, live_cells, display_box, live_step=w + 1)
+
+    cell_results = dict(cached_map) if pool_matching_runs else {}
+    for r_val, c_val in grid_pairs:
+        final_pt = finalize_sweep_cell(base_config, r_val, c_val, new_runs[(r_val, c_val)], prefs, pool_matching_runs)
+        cell_results[(r_val, c_val)] = final_pt
+        export_cell_funnel_csv(r_val, c_val, final_pt, prefs, prog_meta)
+
+    status_box.empty()
+    return pd.DataFrame([summary_row(r, c, cell_results[(r, c)]) for r, c in grid_pairs]), cell_results
+
+
+def render_strength_sweep_tab(current_cfg: SimulationConfig, pool_matching_runs: bool = True) -> None:
+    st.subheader("Strength Sensitivity Sweep (2027 Strategy)")
+    prefs = load_preferences()
+    current_cfg.program_weight_overrides = dict(prefs.get("program_weight_overrides", {}))
+    grid_pairs, sweep_trials = render_sweep_grid_controls(current_cfg)
+    cached_map = find_all_cached_sweep_points(current_cfg, prefs)
+
+    c_opt, c_btn1, c_btn2 = st.columns((1.4, 1.1, 1.7))
+    c_opt.selectbox("Color Heatmap By", options=("Match Odds (%)", "Avg Interviews", "Avg Matched Rank", "Unmatched Risk (%)"), key="sweep_heatmap_color_metric")
+    c_btn1.write("")
+    run_sweep = c_btn1.button("Run Strength Sweep", type="primary", key="run_sweep_btn")
+    c_btn2.write("")
+    load_sweep = c_btn2.button(f"Load All Stored Pooled ({len(cached_map)} pts)", key="load_sweep_btn") if cached_map else False
+
+    status_box = st.empty()
+    display_box = st.empty()
+    prog_meta = {p.program_id: p for p in load_programs(year=2027, match_only=False).values()}
+
+    if load_sweep and cached_map:
+        for (r, c), disp in cached_map.items():
+            export_cell_funnel_csv(r, c, disp, prefs, prog_meta)
+        st.session_state["sweep_df"] = pd.DataFrame([summary_row(r, c, d) for (r, c), d in cached_map.items()])
+        st.session_state["sweep_cell_results"] = dict(cached_map)
+        st.session_state.pop("selected_sweep_cell", None)
+
+    if run_sweep:
+        with keep_awake():
+            final_df, cell_results = _execute_wave_sweep(current_cfg, grid_pairs, sweep_trials, prefs, pool_matching_runs, prog_meta, cached_map, status_box, display_box)
+            st.session_state["sweep_df"], st.session_state["sweep_cell_results"] = final_df, cell_results
+            st.session_state.pop("selected_sweep_cell", None)
+            save_sweep_summary_csv(final_df)
+
+    if "sweep_df" not in st.session_state:
+        if cached_map:
+            st.session_state["sweep_df"] = pd.DataFrame([summary_row(r, c, d) for (r, c), d in cached_map.items()])
+        elif SWEEP_CSV.exists():
+            st.session_state["sweep_df"] = pd.read_csv(SWEEP_CSV)
+    if "sweep_cell_results" not in st.session_state and cached_map:
+        st.session_state["sweep_cell_results"] = dict(cached_map)
+
+    if "sweep_df" in st.session_state:
+        with display_box.container():
+            render_sweep_results_and_drilldown(st.session_state["sweep_df"], st.session_state.get("sweep_cell_results", {}), prefs)

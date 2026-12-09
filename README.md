@@ -14,8 +14,10 @@ Residency applicants in medical physics face strategic trade-offs across therapy
 - **Two-Factor Applicant Strength Model:** Evaluates candidates across orthogonal **Research** and **Clinical** percentile dimensions mapped to five empirically weighted program archetypes (`Ultra-Research` through `Pure Clinical`)
 - **Iterative Offer-and-Decline Interview Dynamics:** Enforces per-applicant interview attendance caps (`max_interviews_per_applicant = 20`) with dynamic waitlist backfill and desirability-scaled interview capacity
 - **Applicant-Proposing Gale–Shapley Matching:** Produces provably stable matchings between ranked applicants and programs
+- **Multi-Core 2D Strength Sensitivity Sweep:** Evaluates Research × Clinical grids in progressive parallel waves with live heatmap convergence and click-to-inspect cell drill-downs
+- **Side-by-Side Paired "What-If" ROL Comparison:** Tests rank-order edits, additions, and removals against your baseline Rank Order List using paired Common Random Numbers (`run_paired_simulation`) to eliminate Monte Carlo noise
 - **Multi-Year Historical Calibration (2020–2026):** Validates simulated applicant demand ratios, acceptable applicant counts, position fill rates, and match rates against historical NMS cycles
-- **Interactive Program Explorer & Geographic Maps:** Track residency applications across a unified pipeline (`Not Interested` through `Ranked`), visualize programs across North America (sorry Ireland), and inspect post-simulation geographic match probability heatmaps
+- **Interactive Program Explorer & Geographic Maps:** Track residency applications across a unified pipeline (`Not Interested` through `Ranked`), visualize programs across North America, and inspect post-simulation geographic match probability heatmaps
 - **Live Convergence & SQLite Trial Pooling:** Streams cumulative match odds and tier probabilities in real time while pooling identical parameter runs in SQLite
 
 ---
@@ -25,7 +27,7 @@ Residency applicants in medical physics face strategic trade-offs across therapy
 ```text
 medical-physics-match-simulator/
 ├── app.py                          # Streamlit interactive dashboard entry point
-├── pyproject.toml                  # Package metadata (v1.0.0) & pytest config
+├── pyproject.toml                  # Package metadata & pytest settings
 ├── requirements.txt                # Python dependencies
 ├── docs/
 │   ├── architecture.md             # System architecture & module layout
@@ -74,7 +76,7 @@ pip install -r requirements.txt
 streamlit run app.py
 ```
 
-On first launch, if no local preference file exists in `data/applicants/`, the simulator automatically loads `data/examples/sample_preferences.json`. Customizing your pipeline or Rank Order List in the app saves locally to `data/applicants/user_preferences.json` (excluded from Git).
+On first launch, if no local preference file exists in `data/applicants/`, the simulator automatically generates a starter `data/applicants/user_preferences.json` populated with 12 randomized 2027 Match programs (excluded from Git) so you can immediately customize your pipeline and Rank Order List.
 
 ---
 

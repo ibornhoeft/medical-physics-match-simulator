@@ -45,6 +45,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": null,
+        "program_id": 0,
         "latitude": 32.81204,
         "longitude": -96.84172
     },
@@ -94,6 +95,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": null,
+        "program_id": 1,
         "latitude": 37.54612,
         "longitude": -77.45406
     },
@@ -143,6 +145,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": null,
+        "program_id": 2,
         "latitude": 29.70767,
         "longitude": -95.39784
     },
@@ -192,6 +195,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": null,
+        "program_id": 3,
         "latitude": 38.63481,
         "longitude": -90.26286
     },
@@ -241,6 +245,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": null,
+        "program_id": 4,
         "latitude": 36.14092,
         "longitude": -86.80163
     },
@@ -290,6 +295,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": null,
+        "program_id": 5,
         "latitude": 38.91122,
         "longitude": -77.07533
     },
@@ -339,6 +345,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": null,
+        "program_id": 6,
         "latitude": 33.78858,
         "longitude": -117.89044
     },
@@ -388,6 +395,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": null,
+        "program_id": 7,
         "latitude": 47.65543,
         "longitude": -122.30017
     },
@@ -437,6 +445,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": 0.21890450453311253,
+        "program_id": 8,
         "latitude": 41.50579,
         "longitude": -81.60623
     },
@@ -486,6 +495,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": 0.49507140766622215,
+        "program_id": 9,
         "latitude": 42.36286,
         "longitude": -71.06875
     },
@@ -535,6 +545,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": 0.5083285625949951,
+        "program_id": 10,
         "latitude": 37.43131,
         "longitude": -122.16937
     },
@@ -584,6 +595,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": 0.6973976206100923,
+        "program_id": 11,
         "latitude": 37.76433,
         "longitude": -122.38887
     },
@@ -633,6 +645,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": 0.4619382304136312,
+        "program_id": 12,
         "latitude": 32.87057,
         "longitude": -117.23425
     },
@@ -682,6 +695,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": 0.6902307128600504,
+        "program_id": 13,
         "latitude": 45.49819,
         "longitude": -122.6865
     },
@@ -731,6 +745,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": 0.47460500304703007,
+        "program_id": 14,
         "latitude": 38.57152,
         "longitude": -121.46874
     },
@@ -780,6 +795,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": 0.5834575696231098,
+        "program_id": 15,
         "latitude": 38.55495,
         "longitude": -121.45539
     },
@@ -829,6 +845,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": 0.7107265792032396,
+        "program_id": 16,
         "latitude": 43.12224,
         "longitude": -77.6235
     },
@@ -878,6 +895,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": 0.8112979040545576,
+        "program_id": 17,
         "latitude": 43.07638,
         "longitude": -89.432
     },
@@ -927,6 +945,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": 0.4599585248209066,
+        "program_id": 18,
         "latitude": 35.63285,
         "longitude": -77.48527
     },
@@ -976,6 +995,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": 0.6467272223553003,
+        "program_id": 19,
         "latitude": 40.96807,
         "longitude": -76.60465
     },
@@ -1025,6 +1045,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": null,
+        "program_id": 20,
         "latitude": 40.6129,
         "longitude": -75.34659
     },
@@ -1074,6 +1095,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": 0.7226566347480327,
+        "program_id": 21,
         "latitude": 36.02976,
         "longitude": -78.92355
     },
@@ -1123,6 +1145,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": 0.7226566347480327,
+        "program_id": 22,
         "latitude": 36.02976,
         "longitude": -78.92355
     },
@@ -1172,6 +1195,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": 0.633734813918946,
+        "program_id": 23,
         "latitude": 29.71082,
         "longitude": -95.39926
     },
@@ -1221,6 +1245,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": 0.1831315724496364,
+        "program_id": 24,
         "latitude": 45.49819,
         "longitude": -122.6865
     },
@@ -1270,6 +1295,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": 0.5926971212438092,
+        "program_id": 25,
         "latitude": 41.6311,
         "longitude": -91.54075
     },
@@ -1319,6 +1345,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": 0.5227824042022156,
+        "program_id": 26,
         "latitude": 40.75653,
         "longitude": -73.70053
     },
@@ -1368,6 +1395,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": 0.47422967481323103,
+        "program_id": 27,
         "latitude": 38.24894,
         "longitude": -85.74423
     },
@@ -1417,6 +1445,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": 0.7501329984207782,
+        "program_id": 28,
         "latitude": 39.95221,
         "longitude": -75.19557
     },
@@ -1466,6 +1495,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": null,
+        "program_id": 29,
         "latitude": 38.83396,
         "longitude": -104.82535
     },
@@ -1515,6 +1545,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": 0.42419934833393314,
+        "program_id": 30,
         "latitude": 38.83396,
         "longitude": -104.82535
     },
@@ -1564,6 +1595,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": 0.4235220437479402,
+        "program_id": 31,
         "latitude": 34.04911,
         "longitude": -117.26344
     },
@@ -1613,6 +1645,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": null,
+        "program_id": 32,
         "latitude": 39.13189,
         "longitude": -84.51578
     },
@@ -1662,6 +1695,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": 0.5946773593473148,
+        "program_id": 33,
         "latitude": 33.46546,
         "longitude": -112.06122
     },
@@ -1711,6 +1745,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": null,
+        "program_id": 34,
         "latitude": 25.68513,
         "longitude": -80.33861
     },
@@ -1760,6 +1795,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": null,
+        "program_id": 35,
         "latitude": 38.04106,
         "longitude": -78.50551
     },
@@ -1809,6 +1845,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": 0.497336724304574,
+        "program_id": 36,
         "latitude": 38.99041,
         "longitude": -76.94386
     },
@@ -1858,6 +1895,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": 0.28414367110303945,
+        "program_id": 37,
         "latitude": 25.71727,
         "longitude": -80.27871
     },
@@ -1907,6 +1945,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": 0.4285762946495194,
+        "program_id": 38,
         "latitude": 30.46525,
         "longitude": -90.46186
     },
@@ -1956,6 +1995,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": 0.7009281829812718,
+        "program_id": 39,
         "latitude": 33.65788,
         "longitude": -111.95477
     },
@@ -2005,6 +2045,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": 0.6430743371146656,
+        "program_id": 40,
         "latitude": 39.68753,
         "longitude": -75.67104
     },
@@ -2054,6 +2095,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": 0.6430743371146656,
+        "program_id": 41,
         "latitude": 39.94928,
         "longitude": -75.15803
     },
@@ -2103,6 +2145,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": 0.6430743371146656,
+        "program_id": 42,
         "latitude": 40.56517,
         "longitude": -75.52203
     },
@@ -2152,6 +2195,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": 0.4285762946495194,
+        "program_id": 43,
         "latitude": 34.36461,
         "longitude": -89.53963
     },
@@ -2201,6 +2245,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": 0.4285762946495194,
+        "program_id": 44,
         "latitude": 32.48115,
         "longitude": -93.77885
     },
@@ -2250,6 +2295,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": 0.4221854566110474,
+        "program_id": 45,
         "latitude": 42.29421,
         "longitude": -83.71004
     },
@@ -2299,6 +2345,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": 0.3611522153916941,
+        "program_id": 46,
         "latitude": 38.04106,
         "longitude": -78.50551
     },
@@ -2348,6 +2395,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": 0.16554120910592512,
+        "program_id": 47,
         "latitude": 43.67568,
         "longitude": -72.2701
     },
@@ -2397,6 +2445,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": 0.5149646862538336,
+        "program_id": 48,
         "latitude": 44.02254,
         "longitude": -92.46661
     },
@@ -2446,6 +2495,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": 0.30145066810098314,
+        "program_id": 49,
         "latitude": 33.50649,
         "longitude": -86.80258
     },
@@ -2495,6 +2545,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": 0.7426139872865976,
+        "program_id": 50,
         "latitude": 35.90504,
         "longitude": -79.04775
     },
@@ -2544,6 +2595,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": 0.6484008617947444,
+        "program_id": 51,
         "latitude": 28.57514,
         "longitude": -81.36983
     },
@@ -2593,6 +2645,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": null,
+        "program_id": 52,
         "latitude": 39.66997,
         "longitude": -104.97588
     },
@@ -2642,6 +2695,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": 0.6728752598969868,
+        "program_id": 53,
         "latitude": 34.07516,
         "longitude": -118.38109
     },
@@ -2691,6 +2745,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": 0.6477059709453744,
+        "program_id": 54,
         "latitude": 34.12796,
         "longitude": -117.97306
     },
@@ -2740,6 +2795,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": null,
+        "program_id": 55,
         "latitude": 43.67568,
         "longitude": -72.2701
     },
@@ -2789,6 +2845,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": 0.6287070151230755,
+        "program_id": 56,
         "latitude": 28.5262,
         "longitude": -81.37718
     },
@@ -2838,6 +2895,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": 0.6224323316433693,
+        "program_id": 57,
         "latitude": 34.06143,
         "longitude": -118.2054
     },
@@ -2887,6 +2945,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": 0.6018125240730712,
+        "program_id": 58,
         "latitude": 41.85827,
         "longitude": -87.83516
     },
@@ -2936,6 +2995,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": 0.7302119135464682,
+        "program_id": 59,
         "latitude": 39.94205,
         "longitude": -75.11531
     },
@@ -2985,6 +3045,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": 0.6027491614198756,
+        "program_id": 60,
         "latitude": 35.21155,
         "longitude": -80.82669
     },
@@ -3034,6 +3095,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": null,
+        "program_id": 61,
         "latitude": 34.20509,
         "longitude": -77.92106
     },
@@ -3083,6 +3145,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": 0.7766367593961779,
+        "program_id": 62,
         "latitude": 41.81107,
         "longitude": -71.409
     },
@@ -3132,6 +3195,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": 0.33177391532461536,
+        "program_id": 63,
         "latitude": 30.30441,
         "longitude": -97.74253
     },
@@ -3181,6 +3245,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": 0.33177391532461536,
+        "program_id": 64,
         "latitude": 32.83582,
         "longitude": -96.96196
     },
@@ -3230,6 +3295,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": 0.33177391532461536,
+        "program_id": 65,
         "latitude": 32.65491,
         "longitude": -97.42009
     },
@@ -3279,6 +3345,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": 0.33177391532461536,
+        "program_id": 66,
         "latitude": 29.78142,
         "longitude": -95.54434
     },
@@ -3328,6 +3395,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": 0.33177391532461536,
+        "program_id": 67,
         "latitude": 32.83582,
         "longitude": -96.96196
     },
@@ -3377,6 +3445,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": 0.8737265854892947,
+        "program_id": 68,
         "latitude": 40.0057,
         "longitude": -83.02866
     },
@@ -3426,6 +3495,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": 0.5638263962013139,
+        "program_id": 69,
         "latitude": 39.05711,
         "longitude": -94.60954
     },
@@ -3475,6 +3545,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": 0.5983665452540389,
+        "program_id": 70,
         "latitude": 42.10374,
         "longitude": -80.13702
     },
@@ -3524,6 +3595,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": null,
+        "program_id": 71,
         "latitude": 37.94568,
         "longitude": -87.40466
     },
@@ -3573,6 +3645,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": 0.830844451524384,
+        "program_id": 72,
         "latitude": 42.36358,
         "longitude": -83.07496
     },
@@ -3622,6 +3695,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": 0.53640815525296,
+        "program_id": 73,
         "latitude": 44.97199,
         "longitude": -93.2329
     },
@@ -3671,6 +3745,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": null,
+        "program_id": 74,
         "latitude": 41.25875,
         "longitude": -95.93838
     },
@@ -3720,6 +3795,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": 0.12543631635721514,
+        "program_id": 75,
         "latitude": 29.4246,
         "longitude": -98.49514
     },
@@ -3769,6 +3845,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": 0.6276066019696863,
+        "program_id": 76,
         "latitude": 33.79364,
         "longitude": -84.32218
     },
@@ -3818,6 +3895,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": 0.21035348679377114,
+        "program_id": 77,
         "latitude": 41.3046,
         "longitude": -72.93559
     },
@@ -3867,6 +3945,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": 0.6785533416915273,
+        "program_id": 78,
         "latitude": 41.5067,
         "longitude": -81.60757
     },
@@ -3916,6 +3995,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": 0.6549055718250183,
+        "program_id": 79,
         "latitude": 40.74345,
         "longitude": -73.97222
     },
@@ -3965,6 +4045,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": 0.588599848835819,
+        "program_id": 80,
         "latitude": 35.19599,
         "longitude": -97.44571
     },
@@ -4014,6 +4095,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": 0.5371073044156464,
+        "program_id": 81,
         "latitude": 35.2038,
         "longitude": -80.83868
     },
@@ -4063,6 +4145,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": 0.5371073044156464,
+        "program_id": 82,
         "latitude": 36.0905,
         "longitude": -80.26653
     },
@@ -4112,6 +4195,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": 0.5241703655895653,
+        "program_id": 83,
         "latitude": 39.3302,
         "longitude": -76.62185
     },
@@ -4161,6 +4245,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": 0.19524778643188523,
+        "program_id": 84,
         "latitude": 44.02254,
         "longitude": -92.46661
     },
@@ -4210,6 +4295,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": null,
+        "program_id": 85,
         "latitude": 43.04387,
         "longitude": -88.02245
     },
@@ -4259,6 +4345,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": 0.5763861218440485,
+        "program_id": 86,
         "latitude": 41.79041,
         "longitude": -87.60488
     },
@@ -4308,6 +4395,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": 0.3107456671678956,
+        "program_id": 87,
         "latitude": 29.64119,
         "longitude": -82.35623
     },
@@ -4357,6 +4445,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": 0.15090878049032694,
+        "program_id": 88,
         "latitude": 29.70767,
         "longitude": -95.39784
     },
@@ -4406,6 +4495,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": 0.2742305705147711,
+        "program_id": 89,
         "latitude": 42.33717,
         "longitude": -71.10568
     },
@@ -4455,6 +4545,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": 0.7755161969562505,
+        "program_id": 90,
         "latitude": 41.50217,
         "longitude": -81.61982
     },
@@ -4504,6 +4595,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": 0.6139975274451901,
+        "program_id": 91,
         "latitude": 40.84098,
         "longitude": -73.9407
     },
@@ -4553,6 +4645,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": 0.8522016837732073,
+        "program_id": 92,
         "latitude": 41.89458,
         "longitude": -87.62155
     },
@@ -4602,6 +4695,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": 0.43451610492021386,
+        "program_id": 93,
         "latitude": 41.3046,
         "longitude": -72.93559
     },
@@ -4651,6 +4745,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": null,
+        "program_id": 94,
         "latitude": 35.94007,
         "longitude": -83.94348
     },
@@ -4700,6 +4795,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": 0.2083738764214079,
+        "program_id": 95,
         "latitude": 40.45532,
         "longitude": -79.9424
     },
@@ -4749,6 +4845,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": 0.1766856205824203,
+        "program_id": 96,
         "latitude": 41.69236,
         "longitude": -86.23731
     },
@@ -4798,6 +4895,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": 0.1829423612420786,
+        "program_id": 97,
         "latitude": 51.07505,
         "longitude": -114.13881
     },
@@ -4847,6 +4945,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": 0.652843382726993,
+        "program_id": 98,
         "latitude": 33.46941,
         "longitude": -81.98842
     },
@@ -4896,6 +4995,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": 0.49125894213082716,
+        "program_id": 99,
         "latitude": 34.74442,
         "longitude": -92.36818
     },
@@ -4945,6 +5045,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": 0.37431676366607647,
+        "program_id": 100,
         "latitude": 33.38499,
         "longitude": -84.75799
     },
@@ -4994,6 +5095,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": 0.37431676366607647,
+        "program_id": 101,
         "latitude": 42.44825,
         "longitude": -87.82766
     },
@@ -5043,6 +5145,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": 0.37431676366607647,
+        "program_id": 102,
         "latitude": 33.45407,
         "longitude": -112.36424
     },
@@ -5092,6 +5195,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": null,
+        "program_id": 103,
         "latitude": 33.57689,
         "longitude": -101.89211
     },
@@ -5141,6 +5245,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": 0.3049499661795204,
+        "program_id": 104,
         "latitude": 33.80045,
         "longitude": -84.31724
     },
@@ -5190,6 +5295,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": 0.22833131263902873,
+        "program_id": 105,
         "latitude": 42.14074,
         "longitude": -83.25867
     },
@@ -5239,6 +5345,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": null,
+        "program_id": 106,
         "latitude": 38.85842,
         "longitude": -77.23075
     },
@@ -5288,6 +5395,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": 0.2844518932237301,
+        "program_id": 107,
         "latitude": 42.35703,
         "longitude": -83.06209
     },
@@ -5337,6 +5445,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": 0.09467302910810041,
+        "program_id": 108,
         "latitude": 32.79025,
         "longitude": -79.95764
     },
@@ -5386,6 +5495,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": 0.6679983502897748,
+        "program_id": 109,
         "latitude": 32.79025,
         "longitude": -79.95764
     },
@@ -5435,6 +5545,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": 0.37431676366607647,
+        "program_id": 110,
         "latitude": 29.71339,
         "longitude": -95.39605
     },
@@ -5484,6 +5595,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": 0.37431676366607647,
+        "program_id": 111,
         "latitude": 38.63616,
         "longitude": -90.44631
     },
@@ -5533,6 +5645,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": 0.14950597155479559,
+        "program_id": 112,
         "latitude": 33.50649,
         "longitude": -86.80258
     },
@@ -5582,6 +5695,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": 0.22244599973608692,
+        "program_id": 113,
         "latitude": 40.0076,
         "longitude": -105.2691
     },
@@ -5631,6 +5745,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": 0.7266303451958513,
+        "program_id": 114,
         "latitude": 41.25508,
         "longitude": -95.97695
     },
@@ -5680,6 +5795,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": 0.19690332479231976,
+        "program_id": 115,
         "latitude": 35.08663,
         "longitude": -106.62021
     },
@@ -5729,6 +5845,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": 0.539825638210329,
+        "program_id": 116,
         "latitude": 40.79031,
         "longitude": -73.9521
     },
@@ -5778,6 +5895,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": 0.5250056748770033,
+        "program_id": 117,
         "latitude": 47.65543,
         "longitude": -122.30017
     },
@@ -5827,6 +5945,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": 0.16766028918858755,
+        "program_id": 118,
         "latitude": 41.79041,
         "longitude": -87.60488
     },
@@ -5876,6 +5995,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": 0.5292896422511849,
+        "program_id": 119,
         "latitude": 32.2357,
         "longitude": -110.95174
     },
@@ -5925,6 +6045,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": 0.2517811812238186,
+        "program_id": 120,
         "latitude": 29.71324,
         "longitude": -95.3982
     },
@@ -5974,6 +6095,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": 0.18477834956316286,
+        "program_id": 121,
         "latitude": 42.98256,
         "longitude": -77.40888
     },
@@ -6023,6 +6145,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": 0.3929807295890783,
+        "program_id": 122,
         "latitude": 40.77255,
         "longitude": -111.8348
     },
@@ -6072,6 +6195,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": 0.26343989092944037,
+        "program_id": 123,
         "latitude": 39.95221,
         "longitude": -75.19557
     },
@@ -6121,6 +6245,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": 0.23519680455970074,
+        "program_id": 124,
         "latitude": 43.07638,
         "longitude": -89.432
     },
@@ -6170,6 +6295,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": 0.33032333814378867,
+        "program_id": 125,
         "latitude": 34.74816,
         "longitude": -92.31996
     },
@@ -6219,6 +6345,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": 0.6787294802982443,
+        "program_id": 126,
         "latitude": 40.88009,
         "longitude": -73.87984
     },
@@ -6268,6 +6395,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": 0.46839317660983715,
+        "program_id": 127,
         "latitude": 33.9653,
         "longitude": -83.40317
     },
@@ -6317,6 +6445,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": 0.2999219886224802,
+        "program_id": 128,
         "latitude": 36.02976,
         "longitude": -78.92355
     },
@@ -6366,6 +6495,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": 0.24300424653345376,
+        "program_id": 129,
         "latitude": 43.65816,
         "longitude": -79.39063
     },
@@ -6415,6 +6545,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": 0.22847827166950277,
+        "program_id": 130,
         "latitude": 43.04387,
         "longitude": -88.02245
     },
@@ -6464,6 +6595,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": 0.1605031281215474,
+        "program_id": 131,
         "latitude": 40.0057,
         "longitude": -83.02866
     },
@@ -6513,6 +6645,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": 0.24300424653345376,
+        "program_id": 132,
         "latitude": 43.72275,
         "longitude": -79.37554
     },
@@ -6562,6 +6695,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": 0.5069699528868957,
+        "program_id": 133,
         "latitude": 43.04347,
         "longitude": -76.1383
     },
@@ -6611,6 +6745,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": 0.24341878604316655,
+        "program_id": 134,
         "latitude": 33.65788,
         "longitude": -111.95477
     },
@@ -6660,6 +6795,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": 0.1369832063677254,
+        "program_id": 135,
         "latitude": 49.26185,
         "longitude": -123.11901
     },
@@ -6709,6 +6845,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": 0.5351574020160017,
+        "program_id": 136,
         "latitude": 41.69361,
         "longitude": -73.93482
     },
@@ -6758,6 +6895,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": 0.24232072535049518,
+        "program_id": 137,
         "latitude": 49.90336,
         "longitude": -97.15823
     },
@@ -6807,6 +6945,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": 0.1308928723171646,
+        "program_id": 138,
         "latitude": 32.81204,
         "longitude": -96.84172
     },
@@ -6856,6 +6995,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": 0.4570475776015052,
+        "program_id": 139,
         "latitude": 40.45309,
         "longitude": -80.0043
     },
@@ -6905,6 +7045,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": 0.43685829190500114,
+        "program_id": 140,
         "latitude": 47.80766,
         "longitude": -122.32465
     },
@@ -6954,6 +7095,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": 0.6359974870026638,
+        "program_id": 141,
         "latitude": 40.88371,
         "longitude": -74.05594
     },
@@ -7003,6 +7145,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": 0.22958500287880934,
+        "program_id": 142,
         "latitude": 45.40181,
         "longitude": -75.64649
     },
@@ -7052,6 +7195,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": null,
+        "program_id": 143,
         "latitude": 40.45309,
         "longitude": -80.0043
     },
@@ -7101,6 +7245,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": 0.7783901870975687,
+        "program_id": 144,
         "latitude": 32.6075,
         "longitude": -97.41943
     },
@@ -7150,6 +7295,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": 0.33408864035782176,
+        "program_id": 145,
         "latitude": 39.18024,
         "longitude": -86.50935
     },
@@ -7199,6 +7345,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": 0.20036379367865823,
+        "program_id": 146,
         "latitude": 43.23953,
         "longitude": -79.84579
     },
@@ -7248,6 +7395,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": 1.0,
+        "program_id": 147,
         "latitude": 40.49651,
         "longitude": -74.44861
     },
@@ -7297,6 +7445,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": 0.42506822898818314,
+        "program_id": 148,
         "latitude": 29.50487,
         "longitude": -98.57612
     },
@@ -7346,6 +7495,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": 0.14092666560393852,
+        "program_id": 149,
         "latitude": 44.22281,
         "longitude": -76.49189
     },
@@ -7395,6 +7545,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": 0.17494701035973637,
+        "program_id": 150,
         "latitude": 42.95859,
         "longitude": -81.22464
     },
@@ -7444,6 +7595,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": null,
+        "program_id": 151,
         "latitude": 38.62541,
         "longitude": -90.19001
     },
@@ -7493,6 +7645,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": null,
+        "program_id": 152,
         "latitude": 46.80833,
         "longitude": -100.78374
     },
@@ -7542,6 +7695,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": null,
+        "program_id": 153,
         "latitude": 39.75895,
         "longitude": -84.19161
     },
@@ -7591,6 +7745,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": 0.1951514091826842,
+        "program_id": 154,
         "latitude": 35.47974,
         "longitude": -97.5
     },
@@ -7640,6 +7795,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": null,
+        "program_id": 155,
         "latitude": 40.85593,
         "longitude": -73.20067
     },
@@ -7689,6 +7845,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": null,
+        "program_id": 156,
         "latitude": 39.17462,
         "longitude": -84.2959
     },
@@ -7738,6 +7895,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": null,
+        "program_id": 157,
         "latitude": 43.45629,
         "longitude": -80.51205
     },
@@ -7787,6 +7945,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": null,
+        "program_id": 158,
         "latitude": 44.6385,
         "longitude": -63.58384
     },
@@ -7836,6 +7995,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": 0.3814119739008888,
+        "program_id": 159,
         "latitude": 30.34919,
         "longitude": -81.66279
     },
@@ -7885,6 +8045,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": null,
+        "program_id": 160,
         "latitude": 30.32622,
         "longitude": -81.65792
     },
@@ -7934,6 +8095,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": 0.20936451913847473,
+        "program_id": 161,
         "latitude": 41.50217,
         "longitude": -81.61982
     },
@@ -7983,6 +8145,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": null,
+        "program_id": 162,
         "latitude": 53.51818,
         "longitude": -113.53105
     },
@@ -8032,6 +8195,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": null,
+        "program_id": 163,
         "latitude": 40.76444,
         "longitude": -73.95695
     },
@@ -8081,6 +8245,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": null,
+        "program_id": 164,
         "latitude": 41.61948,
         "longitude": -83.62089
     },
@@ -8130,6 +8295,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": null,
+        "program_id": 165,
         "latitude": 27.95205,
         "longitude": -82.80158
     },
@@ -8179,6 +8345,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": null,
+        "program_id": 166,
         "latitude": 30.4498,
         "longitude": -90.14241
     },
@@ -8228,6 +8395,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": 0.13760273491044397,
+        "program_id": 167,
         "latitude": 29.64119,
         "longitude": -82.35623
     },
@@ -8277,6 +8445,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": 0.6523158721426199,
+        "program_id": 168,
         "latitude": 28.06407,
         "longitude": -82.42173
     },
@@ -8326,6 +8495,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": null,
+        "program_id": 169,
         "latitude": 38.03018,
         "longitude": -84.5076
     },
@@ -8375,6 +8545,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": null,
+        "program_id": 170,
         "latitude": 33.75447,
         "longitude": -84.38982
     },
@@ -8424,6 +8595,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": 0.6288774385768975,
+        "program_id": 171,
         "latitude": 34.07088,
         "longitude": -118.44685
     },
@@ -8473,6 +8645,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": 0.7972420949613898,
+        "program_id": 172,
         "latitude": 39.74607,
         "longitude": -105.00177
     },
@@ -8522,6 +8695,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": null,
+        "program_id": 173,
         "latitude": 38.03018,
         "longitude": -84.5076
     },
@@ -8571,6 +8745,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": 0.43221291591842703,
+        "program_id": 174,
         "latitude": 40.76701,
         "longitude": -73.9547
     },
@@ -8620,6 +8795,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": 0.24239096642230695,
+        "program_id": 175,
         "latitude": 41.87464,
         "longitude": -87.66913
     },
@@ -8669,6 +8845,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": null,
+        "program_id": 176,
         "latitude": null,
         "longitude": null
     },
@@ -8718,6 +8895,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": null,
+        "program_id": 177,
         "latitude": 30.26047,
         "longitude": -81.44479
     },
@@ -8767,6 +8945,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": 0.7501329984207782,
+        "program_id": 178,
         "latitude": 39.95221,
         "longitude": -75.19557
     },
@@ -8816,6 +8995,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": null,
+        "program_id": 179,
         "latitude": 29.71054,
         "longitude": -95.39581
     },
@@ -8865,6 +9045,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": 0.4043578728522171,
+        "program_id": 180,
         "latitude": 40.07127,
         "longitude": -75.09098
     },
@@ -8914,6 +9095,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": null,
+        "program_id": 181,
         "latitude": 42.51387,
         "longitude": -83.19288
     },
@@ -8963,6 +9145,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": null,
+        "program_id": 182,
         "latitude": 32.71571,
         "longitude": -117.16383
     },
@@ -9012,6 +9195,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": null,
+        "program_id": 183,
         "latitude": 45.43184,
         "longitude": -73.94529
     },
@@ -9061,6 +9245,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": null,
+        "program_id": 184,
         "latitude": 40.76444,
         "longitude": -73.95695
     },
@@ -9110,6 +9295,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": null,
+        "program_id": 185,
         "latitude": 42.48531,
         "longitude": -83.37716
     },
@@ -9159,6 +9345,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": null,
+        "program_id": 186,
         "latitude": 44.9773,
         "longitude": -93.26547
     },
@@ -9208,6 +9395,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": null,
+        "program_id": 187,
         "latitude": 46.46664,
         "longitude": -80.97387
     },
@@ -9257,6 +9445,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": 0.21976449792574151,
+        "program_id": 188,
         "latitude": 35.04887,
         "longitude": -85.29057
     },
@@ -9306,6 +9495,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": null,
+        "program_id": 189,
         "latitude": 40.90827,
         "longitude": -73.11519
     },
@@ -9355,6 +9545,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": null,
+        "program_id": 190,
         "latitude": 40.90827,
         "longitude": -73.11519
     },
@@ -9404,6 +9595,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": null,
+        "program_id": 191,
         "latitude": 39.63484,
         "longitude": -79.95421
     },
@@ -9453,6 +9645,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": null,
+        "program_id": 192,
         "latitude": 41.55712,
         "longitude": -83.62793
     },
@@ -9502,6 +9695,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": 0.1369832063677254,
+        "program_id": 193,
         "latitude": 49.03709,
         "longitude": -122.31141
     },
@@ -9551,6 +9745,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": 0.1369832063677254,
+        "program_id": 194,
         "latitude": 49.87406,
         "longitude": -119.49501
     },
@@ -9600,6 +9795,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": 0.1369832063677254,
+        "program_id": 195,
         "latitude": 53.91298,
         "longitude": -122.76439
     },
@@ -9649,6 +9845,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": 0.1369832063677254,
+        "program_id": 196,
         "latitude": 49.17664,
         "longitude": -122.84136
     },
@@ -9698,6 +9895,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": 0.1369832063677254,
+        "program_id": 197,
         "latitude": 48.52273,
         "longitude": -123.36867
     },
@@ -9747,6 +9945,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": null,
+        "program_id": 198,
         "latitude": 42.51387,
         "longitude": -83.19288
     },
@@ -9796,6 +9995,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": 0.15490748560432924,
+        "program_id": 199,
         "latitude": 32.77627,
         "longitude": -96.79686
     },
@@ -9845,6 +10045,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": null,
+        "program_id": 200,
         "latitude": 36.16228,
         "longitude": -86.7743
     },
@@ -9894,6 +10095,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": null,
+        "program_id": 201,
         "latitude": 40.76444,
         "longitude": -73.95695
     },
@@ -9943,6 +10145,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": null,
+        "program_id": 202,
         "latitude": 36.84841,
         "longitude": -76.3138
     },
@@ -9992,6 +10195,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": null,
+        "program_id": 203,
         "latitude": 49.26087,
         "longitude": -123.11395
     },
@@ -10041,6 +10245,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": 0.24982454357061828,
+        "program_id": 204,
         "latitude": 34.09772,
         "longitude": -118.29757
     },
@@ -10090,6 +10295,7 @@
         "positions_this_year": null,
         "positions_raw": null,
         "historical_desirability": 0.0,
+        "program_id": 205,
         "latitude": 40.16314,
         "longitude": -75.13277
     }

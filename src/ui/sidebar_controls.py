@@ -89,7 +89,7 @@ def render_sidebar_controls() -> tuple[SimulationConfig, bool, bool]:
 
     # render_theme_toggle()
     st.sidebar.caption(f"MedPhys Match Simulator · v{get_version()}")
-    st.sidebar.link_button("☕ Support This Project", "https://ko-fi.com", use_container_width=True)
+    st.sidebar.link_button("☕ Support This Project", "https://ko-fi.com", width='stretch')
 
     with st.sidebar.expander("📄 Methodology & Citation", expanded=False):
         st.markdown(

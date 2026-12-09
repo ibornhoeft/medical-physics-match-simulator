@@ -1,452 +1,150 @@
 ﻿"""
-Primary simulation driver.
+simulation.py
+
+Fast Monte Carlo simulation driver with vectorized synthetic applicant preferences
+and paired Common Random Numbers support for ROL comparisons.
 """
 
+from copy import deepcopy
 import random
-import time
 import numpy as np
 
-from functools import lru_cache
-
+from src.analysis.calibration_metrics import compute_calibration_metrics
+from src.data.applicant_loader import load_applicant_preferences
+from src.data.program_loader import load_programs
 from src.models.applicant import Applicant
 from src.models.program import Program
+from src.simulation.interview import conduct_interviews, count_interviews_received
 from src.simulation.matching import run_matching
-from src.simulation.interview import (
-    conduct_interviews,
-    count_interviews_received,
-)
-from src.simulation.preference_generation import (
-    generate_strength,
-)
-from src.analysis.diagnostics import (
-    summarize_programs,
-    summarize_applicant,
-    summarize_market,
-)
-from src.data.program_loader import load_programs
-from src.data.applicant_loader import load_applicant_preferences
-from src.analysis.calibration_metrics import compute_calibration_metrics
+from src.simulation.personal_applicant import apply_personal_ranking, get_matched_rank, submit_personal_applications
+from src.simulation.preference_generation import generate_strength
 
 
-def submit_personal_applications(
-    applicants,
-    programs,
-    preferences,
-):
-    """
-    Applicant 0 applies to every
-    program present in the ranking list.
-    """
+def submit_applications(applicants: dict[int, Applicant], programs: dict[int, Program], config) -> None:
+    prog_list = list(programs.values())
+    if not prog_list:
+        return
+    base_des = np.array([p.desirability for p in prog_list], dtype=np.float64)
+    phd_req = np.array([bool(getattr(p, "phd_required", False)) for p in prog_list], dtype=bool)
+    eng_ids = np.array([p.id for p in prog_list], dtype=np.int64)
 
-    applicant = applicants.get(0)
-    if applicant is None:
+    syn_apps = [a for a in applicants.values() if not (a.id == 0 and a.preference_noise_std == 0.0)]
+    if not syn_apps:
         return
 
-    for program in programs.values():
-        if applicant.id in program.applicants:
-            program.applicants.remove(applicant.id)
+    stds = np.array([a.preference_noise_std for a in syn_apps], dtype=np.float64)[:, None]
+    scores = base_des[None, :] + np.random.normal(0.0, 1.0, size=(len(syn_apps), len(prog_list))) * stds
+    no_phd_mask = np.array([not a.has_phd for a in syn_apps], dtype=bool)[:, None] & phd_req[None, :]
+    scores[no_phd_mask] = -1e9
+    order = np.argsort(-scores, axis=1)
 
-    ranking = []
-    ranked_names = preferences.get("ranking", [])
-
-    for program_id, program in programs.items():
-        if program.name in ranked_names:
-            ranking.append(program_id)
-
-    applicant.applied_programs = ranking.copy()
-    applicant.ranked_programs = ranking.copy()
-
-    for program_id in ranking:
-        programs[program_id].applicants.append(applicant.id)
-
-
-def apply_personal_ranking(
-    applicants,
-    programs,
-    preferences,
-):
-    """
-    Replace Applicant 0's simulated rankings
-    with their actual ranking list, keeping
-    only programs that interviewed them.
-    """
-
-    applicant = applicants.get(0)
-    if applicant is None:
-        return
-
-    ranked_names = preferences.get("ranking", [])
-
-    name_to_program = {
-        program.name: program_id
-        for program_id, program in programs.items()
-    }
-
-    final_ranking = []
-
-    for name in ranked_names:
-        if name not in name_to_program:
+    for idx, app in enumerate(syn_apps):
+        max_elig = int(np.sum(~no_phd_mask[idx]))
+        if max_elig == 0:
             continue
-
-        program_id = name_to_program[name]
-
-        if program_id in applicant.ranked_programs:
-            final_ranking.append(program_id)
-
-    applicant.ranked_programs = final_ranking
-
-
-def applicant_program_preferences(
-    applicant,
-    programs,
-):
-    """
-    Applicants generally prefer more desirable programs,
-    but vary in how strongly they care about desirability.
-    Enforces PhD-only eligibility.
-    """
-
-    scored_programs = []
-
-    for program in programs.values():
-        if (
-            getattr(program, "phd_required", False)
-            and not applicant.has_phd
-        ):
-            continue
-
-        score = (
-            program.desirability
-            + random.gauss(
-                0,
-                applicant.preference_noise_std,
-            )
-        )
-
-        scored_programs.append((program.id, score))
-
-    scored_programs.sort(
-        key=lambda pair: pair[1],
-        reverse=True,
-    )
-
-    return [
-        program_id
-        for program_id, _ in scored_programs
-    ]
-
-
-@lru_cache(maxsize=32)
-def _cached_calibrated_draw_mean(
-    target_mean: float,
-    num_applicants: int,
-    phd_rate: float,
-    total_programs: int,
-    phd_only_programs: int,
-    dist_name: str,
-    std_val: float,
-    dispersion: float,
-) -> float:
-    non_phd_eligible = max(1, total_programs - phd_only_programs)
-    n_phd = int(round(num_applicants * phd_rate))
-    n_non_phd = max(0, num_applicants - n_phd)
-    sample_caps = np.array(
-        [total_programs] * n_phd + [non_phd_eligible] * n_non_phd,
-        dtype=int,
-    )
-    if len(sample_caps) == 0:
-        return target_mean
-
-    max_possible = float(sample_caps.mean())
-    target = min(float(target_mean), max_possible)
-
-    low, high = 0.5, max(target * 2.5, 120.0)
-    rng = np.random.default_rng(42)
-
-    for _ in range(20):
-        mid = 0.5 * (low + high)
-        if dist_name == "normal":
-            draws = np.rint(rng.normal(mid, std_val, size=len(sample_caps))).astype(int)
-        else:
-            p = dispersion / (dispersion + mid)
-            draws = rng.negative_binomial(dispersion, p, size=len(sample_caps))
-        clamped = np.clip(draws, 1, sample_caps)
-        if float(clamped.mean()) < target:
-            low = mid
-        else:
-            high = mid
-
-    return 0.5 * (low + high)
-
-
-def submit_applications(
-    applicants,
-    programs,
-    config,
-):
-    """
-    Applicants submit applications according to the configured distribution
-    and PhD-only eligibility.
-    """
-    for applicant in applicants.values():
-        ranking = applicant_program_preferences(applicant, programs)
-        max_eligible = max(1, len(ranking))
-
         if config.application_distribution == "normal":
-            number_to_apply = round(
-                random.gauss(
-                    config.avg_applications_per_applicant,
-                    config.application_count_std,
-                )
-            )
+            n_apply = round(random.gauss(config.avg_applications_per_applicant, config.application_count_std))
         elif config.application_distribution == "negative_binomial":
-            mean_val = float(config.avg_applications_per_applicant)
-            dispersion = float(config.application_dispersion)
-            p = dispersion / (dispersion + mean_val)
-            number_to_apply = int(
-                np.random.negative_binomial(dispersion, p)
-            )
+            m, d = float(config.avg_applications_per_applicant), float(config.application_dispersion)
+            n_apply = int(np.random.negative_binomial(d, d / (d + m)))
         else:
             raise ValueError("Unknown application distribution.")
-
-        number_to_apply = max(1, min(max_eligible, number_to_apply))
-        chosen = ranking[:number_to_apply]
-
-        applicant.applied_programs = chosen.copy()
-        applicant.ranked_programs = chosen.copy()
-
-        for program_id in chosen:
-            programs[program_id].applicants.append(applicant.id)
+        chosen = eng_ids[order[idx, : max(1, min(max_elig, n_apply))]].tolist()
+        app.applied_programs, app.ranked_programs = chosen, chosen.copy()
+        for eid in chosen:
+            programs[eid].applicants.append(app.id)
 
 
-def create_applicants(config, personalized: bool = True):
-    """
-    Creates the applicant pool. When personalized=True, Applicant 0 represents
-    the user and is included in the N total applicants. When personalized=False
-    (calibration mode), exactly N synthetic applicants (IDs 1..N) are created.
-    """
+def create_applicants(config, personalized: bool = True) -> dict[int, Applicant]:
     applicants = {}
-
     if personalized:
-        if getattr(config, "use_two_factor_strength", False):
-            r0 = config.research_strength
-            c0 = config.clinical_strength
-        else:
-            r0 = config.applicant_strength
-            c0 = config.applicant_strength
-
-        applicants[0] = Applicant(
-            id=0,
-            strength=config.applicant_strength,
-            preference_noise_std=0.0,
-            has_phd=True,
-            research_strength=r0,
-            clinical_strength=c0,
-        )
-        synthetic_ids = range(1, config.num_applicants)
+        r0 = config.research_strength if getattr(config, "use_two_factor_strength", False) else config.applicant_strength
+        c0 = config.clinical_strength if getattr(config, "use_two_factor_strength", False) else config.applicant_strength
+        applicants[0] = Applicant(id=0, strength=config.applicant_strength, preference_noise_std=0.0, has_phd=True, research_strength=r0, clinical_strength=c0)
+        syn_ids = range(1, config.num_applicants)
     else:
-        synthetic_ids = range(1, config.num_applicants + 1)
-
-    for applicant_id in synthetic_ids:
-        base_s = generate_strength()
-        applicants[applicant_id] = Applicant(
-            id=applicant_id,
-            strength=base_s,
-            preference_noise_std=random.uniform(
-                config.preference_noise_min,
-                config.preference_noise_max,
-            ),
+        syn_ids = range(1, config.num_applicants + 1)
+    for app_id in syn_ids:
+        applicants[app_id] = Applicant(
+            id=app_id, strength=generate_strength(),
+            preference_noise_std=random.uniform(config.preference_noise_min, config.preference_noise_max),
             has_phd=(random.random() < config.phd_applicant_rate),
-            research_strength=generate_strength(),
-            clinical_strength=generate_strength(),
+            research_strength=generate_strength(), clinical_strength=generate_strength(),
         )
-
     return applicants
 
 
-def remove_unranked_programs(
-    applicants,
-    programs,
-    config=None,
-    personalized: bool = False,
-):
-    """
-    Keep programs that ranked the applicant, applying noisy applicant-side
-    selectivity (applicant_rank_rate) to simulated applicants.
-    """
+def remove_unranked_programs(applicants, programs, config=None, personalized: bool = False) -> None:
     base_rate = float(getattr(config, "applicant_rank_rate", 1.0)) if config else 1.0
     rate_std = float(getattr(config, "applicant_rank_rate_std", 0.0)) if config else 0.0
-
-    for applicant in applicants.values():
-        # Preserve exact user rank list when personalized=True
-        if personalized and applicant.id == 0:
-            app_keep_rate = 1.0
-        else:
-            app_keep_rate = max(0.0, min(1.0, random.gauss(base_rate, rate_std)))
-
-        valid_programs = [
-            program_id
-            for program_id in applicant.ranked_programs
-            if applicant.id in programs[program_id].ranked_applicants
-            and (app_keep_rate >= 1.0 or random.random() <= app_keep_rate)
+    for app in applicants.values():
+        keep_rate = 1.0 if (personalized and app.id == 0) else max(0.0, min(1.0, random.gauss(base_rate, rate_std)))
+        app.ranked_programs = [
+            eid for eid in app.ranked_programs
+            if app.id in programs[eid].ranked_applicants and (keep_rate >= 1.0 or random.random() <= keep_rate)
         ]
-        applicant.ranked_programs = valid_programs
 
 
-def get_matched_rank(
-    matched_program_name,
-    preferences,
-):
-    """
-    Returns 1-based rank of the matched program
-    in the user's ranking list.
-    """
-
-    if matched_program_name is None or preferences is None:
-        return None
-
-    try:
-        return preferences["ranking"].index(matched_program_name) + 1
-    except ValueError:
-        return None
+def _extract_user_outcome(applicants: dict, programs: dict, prefs: dict | None, personalized: bool) -> dict:
+    user_app = applicants.get(0)
+    matched_pid = programs[user_app.matched_program].program_id if (user_app and user_app.matched_program is not None) else None
+    return {
+        "matched": matched_pid is not None, "matched_program": matched_pid,
+        "matched_rank": get_matched_rank(matched_pid, prefs) if personalized else None,
+        "interviews": count_interviews_received(0, programs),
+        "interviewed_programs": [p.program_id for p in programs.values() if 0 in p.interviewees],
+    }
 
 
 def run_single_simulation(
-    config,
-    diagnostics=False,
-    preferences=None,
-    personalized=False,
-    run_validation=False,
-):
-    timings = {}
-
-    start = time.perf_counter()
-
-    programs = load_programs(
-        year=config.year,
-        config=config,
-    )
-
+    config, diagnostics: bool = False, preferences: dict | None = None,
+    personalized: bool = False, run_validation: bool = False,
+) -> dict:
+    programs = load_programs(year=config.year, config=config)
     if config.use_desirability_noise:
-        for program in programs.values():
-            std = getattr(
-                program,
-                "desirability_std",
-                config.default_desirability_std,
-            )
-            program.desirability = max(
-                0.01,
-                min(1.0, program.desirability + random.gauss(0, std)),
-            )
+        for p in programs.values():
+            p.desirability = max(0.01, min(1.0, p.desirability + random.gauss(0, getattr(p, "desirability_std", config.default_desirability_std))))
 
-    timings["load_programs"] = time.perf_counter() - start
-
-    start = time.perf_counter()
     applicants = create_applicants(config, personalized=personalized)
-
     if not personalized:
         applicants.pop(0, None)
-
-    if personalized and preferences is None:
+    elif preferences is None:
         preferences = load_applicant_preferences()
 
-    timings["create_applicants"] = time.perf_counter() - start
-
-    start = time.perf_counter()
-    submit_applications(
-        applicants,
-        programs,
-        config,
-    )
-
+    submit_applications(applicants, programs, config)
     if personalized:
-        submit_personal_applications(
-            applicants,
-            programs,
-            preferences,
-        )
-
-    timings["submit_applications"] = time.perf_counter() - start
-
-    start = time.perf_counter()
-    conduct_interviews(
-        applicants,
-        programs,
-        config,
-    )
-    timings["conduct_interviews"] = time.perf_counter() - start
-
-    start = time.perf_counter()
-    remove_unranked_programs(
-        applicants,
-        programs,
-        config=config,
-        personalized=personalized,
-    )
-
+        submit_personal_applications(applicants, programs, preferences)
+    conduct_interviews(applicants, programs, config)
+    remove_unranked_programs(applicants, programs, config=config, personalized=personalized)
     if personalized:
-        apply_personal_ranking(
-            applicants,
-            programs,
-            preferences,
-        )
+        apply_personal_ranking(applicants, programs, preferences)
+    run_matching(applicants, programs)
 
-    timings["remove_unranked_programs"] = time.perf_counter() - start
+    cal = compute_calibration_metrics(applicants, programs, year=min(config.year, 2026), exclude_applicant_zero=personalized) if run_validation else None
+    out = _extract_user_outcome(applicants, programs, preferences, personalized)
+    out["calibration_metrics"] = cal
+    out["program_app_counts"] = {p.name: len(p.applicants) for p in programs.values()}
+    return out
 
-    start = time.perf_counter()
-    run_matching(
-        applicants,
-        programs,
-    )
 
-    calibration_metrics = None
-    if run_validation:
-        calibration_metrics = compute_calibration_metrics(
-            applicants,
-            programs,
-            year=min(config.year, 2026),
-            exclude_applicant_zero=personalized,
-        )
+def run_paired_simulation(config, base_prefs: dict, wi_prefs: dict) -> tuple[dict, dict]:
+    programs = load_programs(year=config.year, config=config)
+    if config.use_desirability_noise:
+        for p in programs.values():
+            p.desirability = max(0.01, min(1.0, p.desirability + random.gauss(0, getattr(p, "desirability_std", config.default_desirability_std))))
 
-    timings["run_matching"] = time.perf_counter() - start
+    applicants = create_applicants(config, personalized=True)
+    submit_applications(applicants, programs, config)
+    union_prefs = {**base_prefs, "ranking": list(dict.fromkeys(list(base_prefs.get("ranking", [])) + list(wi_prefs.get("ranking", []))))}
+    submit_personal_applications(applicants, programs, union_prefs)
+    conduct_interviews(applicants, programs, config)
+    remove_unranked_programs(applicants, programs, config=config, personalized=True)
 
-    if diagnostics:
-        print("\nTiming Summary\n")
-        for name, value in timings.items():
-            print(f"{name}: {value:.4f} s")
-        print()
-        summarize_programs(programs)
-        summarize_applicant(0, applicants, programs)
-        summarize_market(applicants, programs)
+    apps_a, progs_a = deepcopy(applicants), deepcopy(programs)
+    apply_personal_ranking(apps_a, progs_a, base_prefs)
+    run_matching(apps_a, progs_a)
 
-    user_applicant = applicants.get(0)
-
-    matched_program_name = None
-    if user_applicant is not None and user_applicant.matched_program is not None:
-        matched_program_name = programs[user_applicant.matched_program].name
-
-    matched_rank = None
-    if personalized:
-        matched_rank = get_matched_rank(
-            matched_program_name,
-            preferences,
-        )
-
-    interviewed_programs = [
-        program.name
-        for program in programs.values()
-        if 0 in program.interviewees
-    ]
-
-    return {
-        "matched": (
-            user_applicant is not None
-            and user_applicant.matched_program is not None
-        ),
-        "matched_program": matched_program_name,
-        "matched_rank": matched_rank,
-        "interviews": count_interviews_received(0, programs),
-        "interviewed_programs": interviewed_programs,
-        "calibration_metrics": calibration_metrics,
-        "program_app_counts": {p.name: len(p.applicants) for p in programs.values()},
-    }
+    apps_b, progs_b = deepcopy(applicants), deepcopy(programs)
+    apply_personal_ranking(apps_b, progs_b, wi_prefs)
+    run_matching(apps_b, progs_b)
+    return _extract_user_outcome(apps_a, progs_a, base_prefs, True), _extract_user_outcome(apps_b, progs_b, wi_prefs, True)

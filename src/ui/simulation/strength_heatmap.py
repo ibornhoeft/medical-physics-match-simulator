@@ -1,70 +1,87 @@
 """
 strength_heatmap.py
 
-Theme-adaptive 2D HTML heatmap for two-factor strength sensitivity sweeps.
+Interactive 2D strength matrix with highest Research at the top and reliable click drill-down.
 """
 
-import numpy as np
 import pandas as pd
+import plotly.graph_objects as go
 import streamlit as st
 
 
-def render_strength_heatmap(sweep_df: pd.DataFrame) -> None:
-    st.markdown("#### 2D Strength Matrix & Heatmap")
-    color_metric = st.selectbox(
-        "Color Heatmap By",
-        options=("Match Odds (%)", "Avg Interviews", "Avg Matched Rank", "Unmatched Risk (%)"),
-        key="sweep_heatmap_color_metric",
-    )
-
+def render_strength_heatmap(
+    sweep_df: pd.DataFrame,
+    is_live: bool = False,
+    live_step: int = 0,
+) -> tuple[float, float] | None:
+    color_metric = st.session_state.get("sweep_heatmap_color_metric", "Match Odds (%)")
     color_grid = sweep_df.pivot(index="Research", columns="Clinical", values=color_metric).sort_index(ascending=False)
     odds_grid = sweep_df.pivot(index="Research", columns="Clinical", values="Match Odds (%)").sort_index(ascending=False)
     int_grid = sweep_df.pivot(index="Research", columns="Clinical", values="Avg Interviews").sort_index(ascending=False)
     rank_grid = sweep_df.pivot(index="Research", columns="Clinical", values="Avg Matched Rank").sort_index(ascending=False)
     trials_grid = sweep_df.pivot(index="Research", columns="Clinical", values="Total Trials").sort_index(ascending=False)
 
-    display_grid = pd.DataFrame(index=odds_grid.index, columns=odds_grid.columns, dtype=object)
-    for r_idx in odds_grid.index:
-        for c_idx in odds_grid.columns:
-            rk_val = rank_grid.loc[r_idx, c_idx]
-            rk_str = f"#{rk_val:.1f}" if pd.notna(rk_val) else "N/A"
-            display_grid.loc[r_idx, c_idx] = (
-                f"<b>{odds_grid.loc[r_idx, c_idx]:.1f}% Match</b><br>"
-                f"<span style='font-size:0.84em; opacity:0.88;'>"
-                f"{int_grid.loc[r_idx, c_idx]:.1f} Int | {rk_str} | n={int(trials_grid.loc[r_idx, c_idx]):,}</span>"
-            )
+    r_vals, c_vals = list(odds_grid.index), list(odds_grid.columns)
+    x_labels = [f"Clinical = {c:.2f}" for c in c_vals]
+    y_labels = [f"Research = {r:.2f}" for r in r_vals]
 
-    row_labels = [f"Research = {r:.2f}" for r in display_grid.index]
-    col_labels = [f"Clinical = {c:.2f}" for c in display_grid.columns]
-    display_grid.index = color_grid.index = row_labels
-    display_grid.columns = color_grid.columns = col_labels
+    text_matrix, scatter_x, scatter_y, scatter_custom = [], [], [], []
+    for r in r_vals:
+        row_txt = []
+        for c in c_vals:
+            o_val = odds_grid.loc[r, c]
+            if pd.isna(o_val):
+                row_txt.append("Pending...")
+            else:
+                rk = rank_grid.loc[r, c]
+                rk_str = f"#{rk:.1f}" if pd.notna(rk) else "N/A"
+                row_txt.append(f"<b>{o_val:.1f}% Match</b><br>{int_grid.loc[r, c]:.1f} Int | {rk_str}<br>n={int(trials_grid.loc[r, c]):,}")
+                scatter_x.append(f"Clinical = {c:.2f}")
+                scatter_y.append(f"Research = {r:.2f}")
+                scatter_custom.append([round(float(r), 2), round(float(c), 2)])
+        text_matrix.append(row_txt)
 
-    vals = color_grid.to_numpy(dtype=float)
-    v_min, v_max = float(np.nanmin(vals)), float(np.nanmax(vals))
-    span = max(1e-9, v_max - v_min)
-    rgb = {"Avg Interviews": "2, 132, 199", "Unmatched Risk (%)": "220, 38, 38"}.get(color_metric, "22, 163, 74")
-    invert = color_metric == "Avg Matched Rank"
+    colorscale = "Reds" if color_metric == "Unmatched Risk (%)" else ("Blues" if color_metric == "Avg Interviews" else "Tealgrn")
+    reversescale = color_metric == "Avg Matched Rank"
 
-    def _shade(_df: pd.DataFrame) -> pd.DataFrame:
-        styles = pd.DataFrame("", index=_df.index, columns=_df.columns)
-        for r_name in _df.index:
-            for c_name in _df.columns:
-                raw = color_grid.loc[r_name, c_name]
-                norm = 0.0 if pd.isna(raw) else (float(raw) - v_min) / span
-                if invert and not pd.isna(raw):
-                    norm = 1.0 - norm
-                alpha = 0.08 if pd.isna(raw) else (0.10 + 0.36 * norm)
-                styles.loc[r_name, c_name] = f"background-color: rgba({rgb}, {alpha:.3f}); color: var(--text-color);"
-        return styles
-
-    styled = (
-        display_grid.style.apply(_shade, axis=None)
-        .set_properties(**{"text-align": "center", "padding": "10px 14px", "border": "1px solid rgba(128,128,128,0.28)", "line-height": "1.35"})
-        .set_table_styles([
-            {"selector": "th", "props": [("background-color", "var(--secondary-background-color)"), ("color", "var(--text-color)"), ("font-weight", "600"), ("padding", "8px 12px"), ("border", "1px solid rgba(128,128,128,0.28)"), ("text-align", "center")]},
-            {"selector": "table", "props": [("background-color", "transparent"), ("border-collapse", "collapse"), ("width", "100%"), ("margin-bottom", "12px")]},
-        ])
+    fig = go.Figure()
+    fig.add_trace(
+        go.Heatmap(
+            z=color_grid.to_numpy(dtype=float), x=x_labels, y=y_labels,
+            text=text_matrix, texttemplate="%{text}", textfont={"size": 12},
+            colorscale=colorscale, reversescale=reversescale, hoverinfo="skip",
+            colorbar={"title": color_metric},
+        )
     )
-    st.markdown(styled.to_html(), unsafe_allow_html=True)
+    fig.add_trace(
+        go.Scatter(
+            x=scatter_x, y=scatter_y, customdata=scatter_custom, mode="markers",
+            marker={"size": 65, "symbol": "square", "opacity": 0.02, "color": "#14B8A6"},
+            hovertemplate="<b>%{y}</b><br><b>%{x}</b><br>Click to inspect full funnel<extra></extra>",
+            showlegend=False,
+        )
+    )
+    fig.update_layout(
+        height=max(320, 85 * len(r_vals) + 110),
+        margin=dict(l=10, r=10, t=20, b=10),
+        paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)",
+        xaxis={"side": "top"}, yaxis={"autorange": "reversed"}, clickmode="event+select",
+    )
+
+    if is_live:
+        st.plotly_chart(fig, width="stretch", key=f"strength_matrix_plot_live_{live_step}")
+        return None
+
+    selection = st.plotly_chart(fig, width="stretch", on_select="rerun", selection_mode="points", key="strength_matrix_plot")
+    points = selection.get("selection", {}).get("points", []) if isinstance(selection, dict) else []
+    if points:
+        cdata = points[0].get("customdata")
+        if isinstance(cdata, (list, tuple)) and len(cdata) == 2:
+            cell = (round(float(cdata[0]), 2), round(float(cdata[1]), 2))
+            st.session_state["selected_sweep_cell"] = cell
+            st.session_state["sweep_inspect_selectbox"] = cell
+
     with st.expander("View Raw Sweep Table"):
         st.dataframe(sweep_df, width="stretch", hide_index=True)
+
+    return st.session_state.get("selected_sweep_cell")

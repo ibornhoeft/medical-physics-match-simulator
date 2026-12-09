@@ -1,8 +1,7 @@
 """
 program_map.py
 
-Interactive North America residency program map for both Program Explorer
-(pipeline status) and Simulation Results (match probability heatmap).
+Interactive North America residency program map keyed by canonical program_id.
 """
 
 import pandas as pd
@@ -23,36 +22,40 @@ def render_program_map(
     if geo_df.empty:
         return
 
-    ranking_set = set(prefs.get("ranking", []))
-    applied_set = set(prefs.get("applied_programs", []))
-    interested_set = set(prefs.get("interested_programs", []))
+    if "program_id" not in geo_df.columns:
+        geo_df["program_id"] = geo_df.index.astype(int)
+    geo_df["program_id"] = geo_df["program_id"].astype(int)
 
-    def _status(name: str) -> str:
-        if name in ranking_set:
+    ranking_set = {int(x) for x in prefs.get("ranking", [])}
+    applied_set = {int(x) for x in prefs.get("applied_programs", [])}
+    interested_set = {int(x) for x in prefs.get("interested_programs", [])}
+
+    def _status(pid: int) -> str:
+        if pid in ranking_set:
             return "In Match ROL"
-        if name in applied_set:
+        if pid in applied_set:
             return "Applied"
-        if name in interested_set:
+        if pid in interested_set:
             return "Interested"
         return "Other"
 
-    geo_df["Status"] = geo_df["program_name"].map(_status)
+    geo_df["Status"] = geo_df["program_id"].map(_status)
     geo_df["Positions"] = geo_df.get("positions_2027", 0).fillna(0).astype(int)
 
     if sim_res is not None and not sim_res.get("calibration_mode", False):
         n_trials = max(1, int(sim_res["trials"]))
-        matched_map = sim_res.get("matched_programs", {})
-        int_map = sim_res.get("interviewed_programs", {})
+        matched_map = {int(k): v for k, v in sim_res.get("matched_programs", {}).items()}
+        int_map = {int(k): v for k, v in sim_res.get("interviewed_programs", {}).items()}
 
-        geo_df = geo_df[geo_df["program_name"].isin(ranking_set)].copy()
+        geo_df = geo_df[geo_df["program_id"].isin(ranking_set)].copy()
         if geo_df.empty:
             return
 
-        geo_df["Match %"] = geo_df["program_name"].map(
-            lambda n: round(100.0 * matched_map.get(n, 0) / n_trials, 1)
+        geo_df["Match %"] = geo_df["program_id"].map(
+            lambda pid: round(100.0 * matched_map.get(int(pid), 0) / n_trials, 1)
         )
-        geo_df["Interview %"] = geo_df["program_name"].map(
-            lambda n: round(100.0 * int_map.get(n, 0) / n_trials, 1)
+        geo_df["Interview %"] = geo_df["program_id"].map(
+            lambda pid: round(100.0 * int_map.get(int(pid), 0) / n_trials, 1)
         )
         geo_df["Marker Size"] = geo_df["Match %"].clip(lower=1.0)
 
@@ -117,4 +120,4 @@ def render_program_map(
         paper_bgcolor="rgba(0,0,0,0)",
         plot_bgcolor="rgba(0,0,0,0)",
     )
-    st.plotly_chart(fig, use_container_width=True)
+    st.plotly_chart(fig, width="stretch")

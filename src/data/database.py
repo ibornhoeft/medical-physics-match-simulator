@@ -1,7 +1,7 @@
 ﻿"""
 database.py
 
-Deterministic SQLite storage layer with exact trial pooling for matching parameter sets.
+Deterministic SQLite storage layer with exact trial pooling keyed by canonical program_id.
 """
 
 from collections import Counter
@@ -28,35 +28,26 @@ def compute_config_hash(
     preferences: dict,
     personalized: bool = True,
 ) -> tuple[str, dict]:
-    """
-    Produces a deterministic SHA-256 hash and canonical payload of all parameters
-    that govern simulation outcomes so identical runs can be pooled accurately.
-    """
     cfg_dict = asdict(config)
-    # Exclude trial count so a 500-trial run and a 2,000-trial run share the same hash
     cfg_dict.pop("trials", None)
-    # Sort overrides dictionary for deterministic serialization
+    raw_overrides = cfg_dict.get("program_weight_overrides", {})
     cfg_dict["program_weight_overrides"] = dict(
-        sorted(cfg_dict.get("program_weight_overrides", {}).items())
+        sorted((int(k), float(v)) for k, v in raw_overrides.items())
     )
 
     canonical_payload = {
         "simulator_version": get_version(),
         "personalized": personalized,
         "config": cfg_dict,
-        "ranking": list(preferences.get("ranking", [])) if personalized else [],
+        "ranking": [int(x) for x in preferences.get("ranking", [])] if personalized else [],
     }
-
     serialized = json.dumps(canonical_payload, sort_keys=True, separators=(",", ":"))
-    digest = hashlib.sha256(serialized.encode("utf-8")).hexdigest()
-    return digest, canonical_payload
+    return hashlib.sha256(serialized.encode("utf-8")).hexdigest(), canonical_payload
 
 
 def initialize_database() -> None:
     conn = get_connection()
-    cursor = conn.cursor()
-
-    cursor.execute(
+    conn.execute(
         """
         CREATE TABLE IF NOT EXISTS simulation_runs (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -66,8 +57,6 @@ def initialize_database() -> None:
             personalized INTEGER NOT NULL,
             year INTEGER NOT NULL,
             trials INTEGER NOT NULL,
-
-            -- Key applicant & model parameters (easy SQL querying)
             use_two_factor_strength INTEGER NOT NULL,
             applicant_strength REAL NOT NULL,
             research_strength REAL NOT NULL,
@@ -78,14 +67,10 @@ def initialize_database() -> None:
             program_rank_rate REAL NOT NULL,
             phd_applicant_rate REAL NOT NULL,
             ranking_count INTEGER NOT NULL,
-
-            -- Summary metrics
             match_probability REAL NOT NULL,
             avg_interviews REAL NOT NULL,
             avg_matched_rank REAL,
             runtime_seconds REAL NOT NULL,
-
-            -- Exact raw counts for lossless trial pooling
             matches_count INTEGER NOT NULL,
             total_interviews INTEGER NOT NULL,
             total_matched_rank REAL NOT NULL,
@@ -93,40 +78,19 @@ def initialize_database() -> None:
             interviewed_counts_json TEXT NOT NULL,
             matched_counts_json TEXT NOT NULL,
             matched_ranks_json TEXT NOT NULL,
-
-            -- Full deterministic parameter snapshot
             full_params_json TEXT NOT NULL
         )
         """
     )
-
-    cursor.execute(
-        """
-        CREATE INDEX IF NOT EXISTS idx_simulation_runs_hash
-        ON simulation_runs (config_hash)
-        """
-    )
-
+    conn.execute("CREATE INDEX IF NOT EXISTS idx_simulation_runs_hash ON simulation_runs (config_hash)")
     conn.commit()
     conn.close()
 
 
-def save_simulation_run(
-    config: SimulationConfig,
-    preferences: dict,
-    sim_res: dict,
-) -> str:
-    """
-    Persists a completed simulation run with exact raw counts and full deterministic metadata.
-    Returns the config_hash for this parameter set.
-    """
+def save_simulation_run(config: SimulationConfig, preferences: dict, sim_res: dict) -> str:
     initialize_database()
     personalized = not bool(sim_res.get("calibration_mode", False))
-    config_hash, canonical_payload = compute_config_hash(
-        config=config,
-        preferences=preferences,
-        personalized=personalized,
-    )
+    config_hash, canonical_payload = compute_config_hash(config, preferences, personalized=personalized)
 
     trials = int(sim_res["trials"])
     matches_count = int(sim_res["matches"])
@@ -134,45 +98,19 @@ def save_simulation_run(
     matched_ranks_list = list(sim_res.get("matched_ranks_list", []))
     ranked_matches_count = len(matched_ranks_list)
     total_matched_rank = float(sum(matched_ranks_list))
-    avg_matched_rank = (
-        total_matched_rank / ranked_matches_count
-        if ranked_matches_count > 0
-        else None
-    )
+    avg_matched_rank = total_matched_rank / ranked_matches_count if ranked_matches_count > 0 else None
 
     conn = get_connection()
-    cursor = conn.cursor()
-    cursor.execute(
+    conn.execute(
         """
         INSERT INTO simulation_runs (
-            timestamp,
-            simulator_version,
-            config_hash,
-            personalized,
-            year,
-            trials,
-            use_two_factor_strength,
-            applicant_strength,
-            research_strength,
-            clinical_strength,
-            num_applicants,
-            avg_applications,
-            interviews_per_position,
-            program_rank_rate,
-            phd_applicant_rate,
-            ranking_count,
-            match_probability,
-            avg_interviews,
-            avg_matched_rank,
-            runtime_seconds,
-            matches_count,
-            total_interviews,
-            total_matched_rank,
-            ranked_matches_count,
-            interviewed_counts_json,
-            matched_counts_json,
-            matched_ranks_json,
-            full_params_json
+            timestamp, simulator_version, config_hash, personalized, year, trials,
+            use_two_factor_strength, applicant_strength, research_strength, clinical_strength,
+            num_applicants, avg_applications, interviews_per_position, program_rank_rate,
+            phd_applicant_rate, ranking_count, match_probability, avg_interviews,
+            avg_matched_rank, runtime_seconds, matches_count, total_interviews,
+            total_matched_rank, ranked_matches_count, interviewed_counts_json,
+            matched_counts_json, matched_ranks_json, full_params_json
         )
         VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
         """,
@@ -201,8 +139,8 @@ def save_simulation_run(
             total_interviews,
             total_matched_rank,
             ranked_matches_count,
-            json.dumps(sim_res.get("interviewed_programs", {})),
-            json.dumps(sim_res.get("matched_programs", {})),
+            json.dumps({str(k): v for k, v in sim_res.get("interviewed_programs", {}).items()}),
+            json.dumps({str(k): v for k, v in sim_res.get("matched_programs", {}).items()}),
             json.dumps(matched_ranks_list),
             json.dumps(canonical_payload),
         ),
@@ -213,50 +151,32 @@ def save_simulation_run(
 
 
 def load_pooled_results(config_hash: str) -> dict | None:
-    """
-    Combines all stored simulation runs matching `config_hash` into a single
-    high-precision aggregate result dictionary.
-    """
     initialize_database()
     conn = get_connection()
     conn.row_factory = sqlite3.Row
-    cursor = conn.cursor()
-
-    rows = cursor.execute(
-        """
-        SELECT *
-        FROM simulation_runs
-        WHERE config_hash = ?
-        ORDER BY id ASC
-        """,
+    rows = conn.execute(
+        "SELECT * FROM simulation_runs WHERE config_hash = ? ORDER BY id ASC",
         (config_hash,),
     ).fetchall()
     conn.close()
-
     if not rows:
         return None
 
-    total_trials = 0
-    total_matches = 0
-    total_interviews = 0
-    total_matched_rank = 0.0
-    ranked_matches_count = 0
-    interviewed_counter = Counter()
-    matched_counter = Counter()
-    all_matched_ranks = []
-    total_runtime = 0.0
+    total_trials = sum(int(r["trials"]) for r in rows)
+    total_matches = sum(int(r["matches_count"]) for r in rows)
+    total_interviews = sum(int(r["total_interviews"]) for r in rows)
+    total_matched_rank = sum(float(r["total_matched_rank"]) for r in rows)
+    ranked_matches_count = sum(int(r["ranked_matches_count"]) for r in rows)
+    total_runtime = sum(float(r["runtime_seconds"]) for r in rows)
 
-    for row in rows:
-        total_trials += int(row["trials"])
-        total_matches += int(row["matches_count"])
-        total_interviews += int(row["total_interviews"])
-        total_matched_rank += float(row["total_matched_rank"])
-        ranked_matches_count += int(row["ranked_matches_count"])
-        total_runtime += float(row["runtime_seconds"])
+    interviewed_counter: Counter[int] = Counter()
+    matched_counter: Counter[int] = Counter()
+    all_matched_ranks: list[int] = []
 
-        interviewed_counter.update(json.loads(row["interviewed_counts_json"]))
-        matched_counter.update(json.loads(row["matched_counts_json"]))
-        all_matched_ranks.extend(json.loads(row["matched_ranks_json"]))
+    for r in rows:
+        interviewed_counter.update({int(k): v for k, v in json.loads(r["interviewed_counts_json"]).items()})
+        matched_counter.update({int(k): v for k, v in json.loads(r["matched_counts_json"]).items()})
+        all_matched_ranks.extend(json.loads(r["matched_ranks_json"]))
 
     latest = rows[-1]
     return {
@@ -268,11 +188,7 @@ def load_pooled_results(config_hash: str) -> dict | None:
         "matches": total_matches,
         "match_probability": total_matches / total_trials if total_trials > 0 else 0.0,
         "average_interviews": total_interviews / total_trials if total_trials > 0 else 0.0,
-        "average_matched_rank": (
-            total_matched_rank / ranked_matches_count
-            if ranked_matches_count > 0
-            else None
-        ),
+        "average_matched_rank": total_matched_rank / ranked_matches_count if ranked_matches_count > 0 else None,
         "matched_programs": dict(matched_counter),
         "interviewed_programs": dict(interviewed_counter),
         "matched_ranks_list": all_matched_ranks,
