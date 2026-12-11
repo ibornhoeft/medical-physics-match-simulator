@@ -16,9 +16,10 @@ from src.models.applicant import Applicant
 from src.models.program import Program
 from src.simulation.interview import conduct_interviews, count_interviews_received
 from src.simulation.matching import run_matching
-from src.simulation.personal_applicant import apply_personal_ranking, get_matched_rank, submit_personal_applications
+from src.simulation.personal_applicant import (
+    apply_personal_ranking, get_confirmed_invite_engine_ids, get_matched_rank, submit_personal_applications,
+)
 from src.simulation.preference_generation import generate_strength
-
 
 def submit_applications(applicants: dict[int, Applicant], programs: dict[int, Program], config) -> None:
     prog_list = list(programs.values())
@@ -54,7 +55,6 @@ def submit_applications(applicants: dict[int, Applicant], programs: dict[int, Pr
         for eid in chosen:
             programs[eid].applicants.append(app.id)
 
-
 def create_applicants(config, personalized: bool = True) -> dict[int, Applicant]:
     applicants = {}
     if personalized:
@@ -73,7 +73,6 @@ def create_applicants(config, personalized: bool = True) -> dict[int, Applicant]
         )
     return applicants
 
-
 def remove_unranked_programs(applicants, programs, config=None, personalized: bool = False) -> None:
     base_rate = float(getattr(config, "applicant_rank_rate", 1.0)) if config else 1.0
     rate_std = float(getattr(config, "applicant_rank_rate_std", 0.0)) if config else 0.0
@@ -84,7 +83,6 @@ def remove_unranked_programs(applicants, programs, config=None, personalized: bo
             if app.id in programs[eid].ranked_applicants and (keep_rate >= 1.0 or random.random() <= keep_rate)
         ]
 
-
 def _extract_user_outcome(applicants: dict, programs: dict, prefs: dict | None, personalized: bool) -> dict:
     user_app = applicants.get(0)
     matched_pid = programs[user_app.matched_program].program_id if (user_app and user_app.matched_program is not None) else None
@@ -94,7 +92,6 @@ def _extract_user_outcome(applicants: dict, programs: dict, prefs: dict | None, 
         "interviews": count_interviews_received(0, programs),
         "interviewed_programs": [p.program_id for p in programs.values() if 0 in p.interviewees],
     }
-
 
 def run_single_simulation(
     config, diagnostics: bool = False, preferences: dict | None = None,
@@ -111,13 +108,15 @@ def run_single_simulation(
     elif preferences is None:
         preferences = load_applicant_preferences()
 
+    cond = bool(getattr(config, "condition_on_outcomes", True)) and personalized
     submit_applications(applicants, programs, config)
     if personalized:
-        submit_personal_applications(applicants, programs, preferences)
-    conduct_interviews(applicants, programs, config)
+        submit_personal_applications(applicants, programs, preferences, condition_on_outcomes=cond)
+    confirmed = get_confirmed_invite_engine_ids(programs, preferences, cond)
+    conduct_interviews(applicants, programs, config, confirmed_invites=confirmed)
     remove_unranked_programs(applicants, programs, config=config, personalized=personalized)
     if personalized:
-        apply_personal_ranking(applicants, programs, preferences)
+        apply_personal_ranking(applicants, programs, preferences, condition_on_outcomes=cond)
     run_matching(applicants, programs)
 
     cal = compute_calibration_metrics(applicants, programs, year=min(config.year, 2026), exclude_applicant_zero=personalized) if run_validation else None
@@ -126,25 +125,26 @@ def run_single_simulation(
     out["program_app_counts"] = {p.name: len(p.applicants) for p in programs.values()}
     return out
 
-
 def run_paired_simulation(config, base_prefs: dict, wi_prefs: dict) -> tuple[dict, dict]:
     programs = load_programs(year=config.year, config=config)
     if config.use_desirability_noise:
         for p in programs.values():
             p.desirability = max(0.01, min(1.0, p.desirability + random.gauss(0, getattr(p, "desirability_std", config.default_desirability_std))))
 
+    cond = bool(getattr(config, "condition_on_outcomes", True))
     applicants = create_applicants(config, personalized=True)
     submit_applications(applicants, programs, config)
     union_prefs = {**base_prefs, "ranking": list(dict.fromkeys(list(base_prefs.get("ranking", [])) + list(wi_prefs.get("ranking", []))))}
-    submit_personal_applications(applicants, programs, union_prefs)
-    conduct_interviews(applicants, programs, config)
+    submit_personal_applications(applicants, programs, union_prefs, condition_on_outcomes=cond)
+    confirmed = get_confirmed_invite_engine_ids(programs, union_prefs, cond)
+    conduct_interviews(applicants, programs, config, confirmed_invites=confirmed)
     remove_unranked_programs(applicants, programs, config=config, personalized=True)
 
     apps_a, progs_a = deepcopy(applicants), deepcopy(programs)
-    apply_personal_ranking(apps_a, progs_a, base_prefs)
+    apply_personal_ranking(apps_a, progs_a, base_prefs, condition_on_outcomes=cond)
     run_matching(apps_a, progs_a)
 
     apps_b, progs_b = deepcopy(applicants), deepcopy(programs)
-    apply_personal_ranking(apps_b, progs_b, wi_prefs)
+    apply_personal_ranking(apps_b, progs_b, wi_prefs, condition_on_outcomes=cond)
     run_matching(apps_b, progs_b)
     return _extract_user_outcome(apps_a, progs_a, base_prefs, True), _extract_user_outcome(apps_b, progs_b, wi_prefs, True)

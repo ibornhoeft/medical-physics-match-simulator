@@ -106,15 +106,17 @@ def _applicant_program_priority(
     applicant: Applicant,
     prog_id: int,
     program: Program,
+    confirmed_invites: set[int] | None = None,
 ) -> float:
     """
     Higher score = higher priority when an applicant must drop excess interviews.
     Uses explicit ranked_programs when populated (e.g. personalized user),
     otherwise falls back to program_affinity / desirability.
     """
+    if applicant.id == 0 and confirmed_invites and prog_id in confirmed_invites:
+        return 10000.0
     if applicant.ranked_programs and prog_id in applicant.ranked_programs:
-        idx = applicant.ranked_programs.index(prog_id)
-        return 1000.0 - float(idx)
+        return 1000.0 - float(applicant.ranked_programs.index(prog_id))
     if applicant.program_affinity and prog_id in applicant.program_affinity:
         return float(applicant.program_affinity[prog_id])
     return float(getattr(program, "desirability", 0.5))
@@ -145,6 +147,7 @@ def conduct_interviews(
     applicants: dict[int, Applicant],
     programs: dict[int, Program],
     config: SimulationConfig,
+    confirmed_invites: set[int] | None = None,
 ) -> None:
     """
     Complete interview cycle with per-applicant interview cap and waitlist backfill.
@@ -161,6 +164,8 @@ def conduct_interviews(
         if len(program.applicants) == 0:
             continue
         ordered_ids, target_slots = _score_program_waitlist(program, applicants, config)
+        if confirmed_invites and prog_id in confirmed_invites and 0 in ordered_ids:
+            ordered_ids = [0] + [aid for aid in ordered_ids if aid != 0]
         waitlists[prog_id] = ordered_ids
         capacities[prog_id] = target_slots
         next_idx[prog_id] = 0
@@ -192,7 +197,7 @@ def conduct_interviews(
             app_obj = applicants[cand_id]
             prog_ids.sort(
                 key=lambda pid: _applicant_program_priority(
-                    app_obj, pid, programs[pid]
+                    app_obj, pid, programs[pid], confirmed_invites
                 ),
                 reverse=True,
             )

@@ -6,6 +6,7 @@ from dataclasses import dataclass, field
 class SimulationConfig:
 
     year: int = 2027
+    condition_on_outcomes: bool = True
 
     # Market size
     # num_programs: int = 140

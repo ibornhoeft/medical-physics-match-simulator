@@ -17,6 +17,8 @@ from src.simulation.version import get_version
 
 DATABASE_FILE = Path("data/database/simulation_results.db")
 
+ACTIVE_CONDITION_OUTCOMES = {"Invited", "Rejected", "Rejected Outright", "Ghosted"}
+
 
 def get_connection() -> sqlite3.Connection:
     DATABASE_FILE.parent.mkdir(parents=True, exist_ok=True)
@@ -35,11 +37,25 @@ def compute_config_hash(
         sorted((int(k), float(v)) for k, v in raw_overrides.items())
     )
 
+    cond_enabled = bool(getattr(config, "condition_on_outcomes", True))
+    active_outcomes = (
+        dict(
+            sorted(
+                (int(k), str(v))
+                for k, v in preferences.get("interview_outcomes", {}).items()
+                if str(v) in ACTIVE_CONDITION_OUTCOMES
+            )
+        )
+        if (personalized and cond_enabled)
+        else {}
+    )
+
     canonical_payload = {
         "simulator_version": get_version(),
         "personalized": personalized,
         "config": cfg_dict,
         "ranking": [int(x) for x in preferences.get("ranking", [])] if personalized else [],
+        "conditioned_outcomes": active_outcomes,
     }
     serialized = json.dumps(canonical_payload, sort_keys=True, separators=(",", ":"))
     return hashlib.sha256(serialized.encode("utf-8")).hexdigest(), canonical_payload

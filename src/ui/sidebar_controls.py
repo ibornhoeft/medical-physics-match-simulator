@@ -53,7 +53,11 @@ def render_sidebar_controls() -> tuple[SimulationConfig, bool, bool]:
     cfg.num_applicants = c_app.number_input("Applicants", 100, 1000, cfg.num_applicants, 1)
     cfg.trials = c_tri.number_input("Trials", 10, 10000, 250, 10)
     pool_runs = st.sidebar.checkbox("Pool with matching SQLite runs", value=True)
-
+    cfg.condition_on_outcomes = st.sidebar.checkbox(
+        "Condition on Observed Outcomes",
+        value=cfg.condition_on_outcomes,
+        help="Locks in confirmed Match invites and excludes Rejected/Ghosted programs without deleting them from your ROL.",
+    )
 
     cal_mode = False
     if is_dev_mode():
@@ -93,7 +97,7 @@ def render_sidebar_controls() -> tuple[SimulationConfig, bool, bool]:
 
     with st.sidebar.expander("📄 Methodology & Citation", expanded=False):
         st.markdown(
-            "📄 **[arXiv Preprint](https://arxiv.org)**  \n"
+            "📄 **[Zenodo Preprint](https://doi.org/10.5281/zenodo.24956645)**  \n"
             "💾 **[Zenodo Archive](https://doi.org/10.5281/zenodo.24755159)**"
         )
         st.code(
