@@ -31,6 +31,7 @@ def save_preferences(preferences: dict) -> None:
         "program_weight_overrides": {str(k): float(v) for k, v in norm["program_weight_overrides"].items()},
         "whatif_ranking": [int(x) for x in norm["whatif_ranking"]],
         "whatif_t1": int(norm["whatif_t1"]), "whatif_t2": int(norm["whatif_t2"]),
+        "app_settings": dict(norm["app_settings"]),
     }
     target = resolve_preferences_path()
     target.parent.mkdir(parents=True, exist_ok=True)

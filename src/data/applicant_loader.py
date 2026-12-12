@@ -29,8 +29,8 @@ def generate_random_starter_preferences(target_path: Path = DEFAULT_USER_PREFERE
         "interested_programs": list(picked), "applied_programs": list(picked),
         "program_statuses": {str(pid): "Applied" for pid in picked},
         "interview_outcomes": {}, "program_weight_overrides": {},
-        "whatif_ranking": list(picked),
-        "whatif_t1": min(8, len(picked)), "whatif_t2": min(10, len(picked)),
+        "whatif_ranking": list(picked), "whatif_t1": min(8, len(picked)), "whatif_t2": min(10, len(picked)),
+        "app_settings": {},
     }
     target_path.parent.mkdir(parents=True, exist_ok=True)
     with open(target_path, "w", encoding="utf-8") as f:
@@ -70,8 +70,7 @@ def _to_id_dict(mapping: dict, name_to_id: dict[str, int]) -> dict[int, object]:
 def normalize_preferences_dict(data: dict) -> dict:
     name_to_id = get_name_to_id_map()
     ranking = _to_id_list(data.get("ranking", []), name_to_id)
-    t1 = int(data.get("tier1_cutoff", 15))
-    t2 = int(data.get("tier2_cutoff", 20))
+    t1, t2 = int(data.get("tier1_cutoff", 15)), int(data.get("tier2_cutoff", 20))
     wi_raw = data.get("whatif_ranking")
     wi_ranking = _to_id_list(wi_raw, name_to_id) if wi_raw is not None else list(ranking)
     return {
@@ -82,9 +81,8 @@ def normalize_preferences_dict(data: dict) -> dict:
         "program_statuses": _to_id_dict(data.get("program_statuses", {}), name_to_id),
         "interview_outcomes": _to_id_dict(data.get("interview_outcomes", {}), name_to_id),
         "program_weight_overrides": {pid: float(w) for pid, w in _to_id_dict(data.get("program_weight_overrides", {}), name_to_id).items()},
-        "whatif_ranking": wi_ranking,
-        "whatif_t1": int(data.get("whatif_t1", t1)),
-        "whatif_t2": int(data.get("whatif_t2", t2)),
+        "whatif_ranking": wi_ranking, "whatif_t1": int(data.get("whatif_t1", t1)), "whatif_t2": int(data.get("whatif_t2", t2)),
+        "app_settings": dict(data.get("app_settings", {})),
     }
 
 def load_applicant_preferences(path: Path | None = None) -> dict:

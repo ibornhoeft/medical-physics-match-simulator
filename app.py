@@ -19,21 +19,25 @@ from src.ui.sidebar_controls import render_sidebar_controls
 from src.ui.simulation.runner_view import render_simulation_runner_view
 from src.ui.simulation.sweep_view import render_strength_sweep_tab
 from src.ui.guide_expander import render_guide_expander
+from src.ui.calibration.runtime_benchmark_view import render_runtime_benchmark_view
 
 
 st.set_page_config(page_title="Medical Physics Match Simulator", layout="wide")
 st.caption(
     f"Simulator Version {get_version()} · "
-    "For informational and educational purposes only; simulation outputs do not constitute advising or admission guarantees."
+    "This is for informational and educational purposes only; simulation outputs do not constitute advising or admission guarantees."
 )
 render_guide_expander()
 
 current_cfg, calibration_mode, pool_matching_runs = render_sidebar_controls()
 
-tab_names = ["Simulate Match"]
-if not calibration_mode:
-    tab_names.append("Strength Sweep")
-tab_names.extend(["Program Explorer & Tracker", "My Rank Order List", "Strength Estimator"])
+tab_names = [
+    "Simulate Match",
+    "Strength Sweep",
+    "Program Explorer & Tracker",
+    "My Rank Order List",
+    "Strength Estimator",
+]
 if calibration_mode:
     tab_names.append("Calibration & Validation")
 
@@ -46,9 +50,8 @@ with tabs["Simulate Match"]:
         pool_matching_runs=pool_matching_runs,
     )
 
-if "Strength Sweep" in tabs:
-    with tabs["Strength Sweep"]:
-        render_strength_sweep_tab(current_cfg=current_cfg, pool_matching_runs=pool_matching_runs)
+with tabs["Strength Sweep"]:
+    render_strength_sweep_tab(current_cfg=current_cfg, pool_matching_runs=pool_matching_runs)
 
 with tabs["Program Explorer & Tracker"]:
     render_program_explorer()
@@ -69,6 +72,7 @@ if "Calibration & Validation" in tabs:
                 "Historical Demand Validation",
                 "Historical Distributions (2020-2026)",
                 "Distribution Fit Analysis",
+                "Runtime Benchmarks",
             ),
             horizontal=True,
         )
@@ -83,3 +87,5 @@ if "Calibration & Validation" in tabs:
             render_historical_distribution_dashboard()
         elif view == "Distribution Fit Analysis":
             render_distribution_fit_dashboard()
+        elif view == "Runtime Benchmarks":
+            render_runtime_benchmark_view()

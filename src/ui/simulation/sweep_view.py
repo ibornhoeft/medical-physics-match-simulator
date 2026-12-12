@@ -1,7 +1,8 @@
 """
 sweep_view.py
 
-Dedicated Strength Sweep tab with parallel wave convergence and top progress bar.
+Dedicated Strength Sweep tab with warm cached ProcessPoolExecutor, non-blocking waves,
+immediate SQLite pooling, and live interactive cell drill-down while running.
 """
 
 from concurrent.futures import ProcessPoolExecutor
@@ -12,9 +13,7 @@ import streamlit as st
 
 from src.data.program_loader import load_programs
 from src.models.config import SimulationConfig
-from src.simulation.power import keep_awake
 from src.ui.programs.preferences_editor import load_preferences
-from src.ui.simulation.strength_heatmap import render_strength_heatmap
 from src.ui.simulation.sweep_controls import render_sweep_grid_controls
 from src.ui.simulation.sweep_drilldown import render_sweep_results_and_drilldown
 from src.ui.simulation.sweep_engine import (
@@ -22,50 +21,35 @@ from src.ui.simulation.sweep_engine import (
 )
 from src.ui.simulation.sweep_export import SWEEP_CSV, export_cell_funnel_csv, save_sweep_summary_csv, summary_row
 
+@st.cache_resource
+def _get_warm_worker_pool() -> ProcessPoolExecutor:
+    return ProcessPoolExecutor(max_workers=max(1, (os.cpu_count() or 2) - 1))
 
-def _render_live_grid(grid_pairs: list[tuple[float, float]], cells: dict, display_box, live_step: int) -> None:
-    df = pd.DataFrame([summary_row(r, c, cells.get((r, c))) for r, c in grid_pairs])
-    with display_box.container():
-        if df["Research"].nunique() > 1 and df["Clinical"].nunique() > 1:
-            render_strength_heatmap(df, is_live=True, live_step=live_step)
+def _advance_one_wave(job: dict, prefs: dict, pool_runs: bool, prog_meta: dict) -> None:
+    w = job["wave"]
+    batch = min(job["wave_size"], job["total_trials"] - w * job["wave_size"])
+    tasks = [(job["cfg"], r, c, batch, prefs) for r, c in job["grid_pairs"]]
+    pool = _get_warm_worker_pool()
+    for rc, raw_pt in pool.map(run_wave_batch_task, tasks):
+        job["new_runs"][rc] = merge_snapshots(job["new_runs"].get(rc), raw_pt)
 
+    job["wave"] = w + 1
+    is_done = job["wave"] >= job["n_waves"]
+    cells = {}
+    for r_val, c_val in job["grid_pairs"]:
+        rc = (r_val, c_val)
+        if is_done:
+            pt = finalize_sweep_cell(job["cfg"], r_val, c_val, job["new_runs"][rc], prefs, pool_runs)
+            export_cell_funnel_csv(r_val, c_val, pt, prefs, prog_meta)
+        else:
+            pt = merge_snapshots(job["cached_map"].get(rc), job["new_runs"][rc]) if pool_runs else job["new_runs"][rc]
+        cells[rc] = pt
 
-def _execute_wave_sweep(
-    base_config: SimulationConfig, grid_pairs: list[tuple[float, float]], total_trials: int,
-    prefs: dict, pool_matching_runs: bool, prog_meta: dict, cached_map: dict, status_box, display_box,
-) -> tuple[pd.DataFrame, dict]:
-    wave_size = max(10, total_trials // 5)
-    n_waves = (total_trials + wave_size - 1) // wave_size
-    new_runs: dict[tuple[float, float], dict] = {}
-    t0 = time.perf_counter()
-    bar = status_box.progress(0, text=f"Wave 0 / {n_waves} (0 / {total_trials} trials/box)...")
-
-    if pool_matching_runs and cached_map:
-        _render_live_grid(grid_pairs, cached_map, display_box, live_step=0)
-
-    workers = min(len(grid_pairs), max(1, (os.cpu_count() or 2) - 1))
-    with ProcessPoolExecutor(max_workers=workers) as pool:
-        for w in range(n_waves):
-            batch = min(wave_size, total_trials - w * wave_size)
-            tasks = [(base_config, r, c, batch, prefs) for r, c in grid_pairs]
-            for rc, raw_pt in pool.map(run_wave_batch_task, tasks):
-                new_runs[rc] = merge_snapshots(new_runs.get(rc), raw_pt)
-
-            done_trials = min(total_trials, (w + 1) * wave_size)
-            bar.progress((w + 1) / n_waves, text=f"Wave {w + 1} / {n_waves} — {done_trials} / {total_trials} trials/box ({time.perf_counter() - t0:.1f}s)")
-            if w + 1 < n_waves:
-                live_cells = {rc: (merge_snapshots(cached_map.get(rc), new_runs[rc]) if pool_matching_runs else new_runs[rc]) for rc in grid_pairs}
-                _render_live_grid(grid_pairs, live_cells, display_box, live_step=w + 1)
-
-    cell_results = dict(cached_map) if pool_matching_runs else {}
-    for r_val, c_val in grid_pairs:
-        final_pt = finalize_sweep_cell(base_config, r_val, c_val, new_runs[(r_val, c_val)], prefs, pool_matching_runs)
-        cell_results[(r_val, c_val)] = final_pt
-        export_cell_funnel_csv(r_val, c_val, final_pt, prefs, prog_meta)
-
-    status_box.empty()
-    return pd.DataFrame([summary_row(r, c, cell_results[(r, c)]) for r, c in grid_pairs]), cell_results
-
+    df = pd.DataFrame([summary_row(r, c, cells[(r, c)]) for r, c in job["grid_pairs"]])
+    st.session_state["sweep_df"], st.session_state["sweep_cell_results"] = df, cells
+    if is_done:
+        save_sweep_summary_csv(df)
+        st.session_state.pop("active_sweep_job", None)
 
 def render_strength_sweep_tab(current_cfg: SimulationConfig, pool_matching_runs: bool = True) -> None:
     st.subheader("Strength Sensitivity Sweep (2027 Strategy)")
@@ -73,31 +57,37 @@ def render_strength_sweep_tab(current_cfg: SimulationConfig, pool_matching_runs:
     current_cfg.program_weight_overrides = dict(prefs.get("program_weight_overrides", {}))
     grid_pairs, sweep_trials = render_sweep_grid_controls(current_cfg)
     cached_map = find_all_cached_sweep_points(current_cfg, prefs)
+    prog_meta = {p.program_id: p for p in load_programs(year=2027, match_only=False).values()}
 
     c_opt, c_btn1, c_btn2 = st.columns((1.4, 1.1, 1.7))
     c_opt.selectbox("Color Heatmap By", options=("Match Odds (%)", "Avg Interviews", "Avg Matched Rank", "Unmatched Risk (%)"), key="sweep_heatmap_color_metric")
     c_btn1.write("")
-    run_sweep = c_btn1.button("Run Strength Sweep", type="primary", key="run_sweep_btn")
+    active_job = st.session_state.get("active_sweep_job")
+    if active_job:
+        if c_btn1.button("Stop Sweep", type="secondary", key="stop_sweep_btn"):
+            st.session_state.pop("active_sweep_job", None)
+            st.rerun()
+    elif c_btn1.button("Run Strength Sweep", type="primary", key="run_sweep_btn"):
+        wave_sz = max(10, sweep_trials // 5)
+        n_waves = (sweep_trials + wave_sz - 1) // wave_sz
+        init_cells = {rc: (cached_map.get(rc) if pool_matching_runs else None) for rc in grid_pairs}
+        st.session_state["sweep_df"] = pd.DataFrame([summary_row(r, c, init_cells[(r, c)]) for r, c in grid_pairs])
+        st.session_state["sweep_cell_results"] = {k: v for k, v in init_cells.items() if v is not None}
+        st.session_state["active_sweep_job"] = {
+            "cfg": current_cfg, "grid_pairs": grid_pairs, "total_trials": sweep_trials, "wave_size": wave_sz,
+            "n_waves": n_waves, "wave": 0, "new_runs": {}, "cached_map": cached_map, "t0": time.perf_counter(),
+        }
+        # st.rerun()
+
     c_btn2.write("")
-    load_sweep = c_btn2.button(f"Load All Stored Pooled ({len(cached_map)} pts)", key="load_sweep_btn") if cached_map else False
-
-    status_box = st.empty()
-    display_box = st.empty()
-    prog_meta = {p.program_id: p for p in load_programs(year=2027, match_only=False).values()}
-
-    if load_sweep and cached_map:
-        for (r, c), disp in cached_map.items():
-            export_cell_funnel_csv(r, c, disp, prefs, prog_meta)
+    if not active_job and cached_map and c_btn2.button(f"Load All Stored Pooled ({len(cached_map)} pts)", key="load_sweep_btn"):
         st.session_state["sweep_df"] = pd.DataFrame([summary_row(r, c, d) for (r, c), d in cached_map.items()])
         st.session_state["sweep_cell_results"] = dict(cached_map)
-        st.session_state.pop("selected_sweep_cell", None)
 
-    if run_sweep:
-        with keep_awake():
-            final_df, cell_results = _execute_wave_sweep(current_cfg, grid_pairs, sweep_trials, prefs, pool_matching_runs, prog_meta, cached_map, status_box, display_box)
-            st.session_state["sweep_df"], st.session_state["sweep_cell_results"] = final_df, cell_results
-            st.session_state.pop("selected_sweep_cell", None)
-            save_sweep_summary_csv(final_df)
+    if active_job:
+        w, nw = active_job["wave"], active_job["n_waves"]
+        done_t = min(active_job["total_trials"], w * active_job["wave_size"])
+        st.progress(w / max(1, nw), text=f"Wave {w} / {nw} — {done_t} / {active_job['total_trials']} trials/box ({time.perf_counter() - active_job['t0']:.1f}s)")
 
     if "sweep_df" not in st.session_state:
         if cached_map:
@@ -108,5 +98,8 @@ def render_strength_sweep_tab(current_cfg: SimulationConfig, pool_matching_runs:
         st.session_state["sweep_cell_results"] = dict(cached_map)
 
     if "sweep_df" in st.session_state:
-        with display_box.container():
-            render_sweep_results_and_drilldown(st.session_state["sweep_df"], st.session_state.get("sweep_cell_results", {}), prefs)
+        render_sweep_results_and_drilldown(st.session_state["sweep_df"], st.session_state.get("sweep_cell_results", {}), prefs)
+
+    if "active_sweep_job" in st.session_state:
+        _advance_one_wave(st.session_state["active_sweep_job"], prefs, pool_matching_runs, prog_meta)
+        st.rerun()

@@ -1,6 +1,6 @@
 # Medical Physics Residency Match Simulator
 
-This project is calibrated Monte Carlo simulation framework for modeling the **MedPhys Match** (National Matching Services) using a **two-factor applicant competency model**, **capacity-constrained iterative interview allocation**, and the **applicant-proposing Gale–Shapley stable matching algorithm**.
+This project is a calibrated Monte Carlo simulation framework for modeling the **MedPhys Match** (National Matching Services) using a **two-factor applicant competency model**, **capacity-constrained iterative interview allocation**, and the **applicant-proposing Gale–Shapley stable matching algorithm**.
 
 > **Disclaimer:** This project is intended for informational and educational purposes only. Simulation outputs do not constitute advising or admission guarantees.
 
@@ -12,13 +12,14 @@ Residency applicants in medical physics face strategic trade-offs across therapy
 
 ### Key Capabilities
 - **Two-Factor Applicant Strength Model:** Evaluates candidates across orthogonal **Research** and **Clinical** percentile dimensions mapped to five empirically weighted program archetypes (`Ultra-Research` through `Pure Clinical`)
-- **Iterative Offer-and-Decline Interview Dynamics:** Enforces per-applicant interview attendance caps (`max_interviews_per_applicant = 20`) with dynamic waitlist backfill and desirability-scaled interview capacity
+- **Iterative Offer-and-Decline Interview Dynamics:** Enforces per-applicant interview attendance caps (`max_interviews_per_applicant = 20`) with dynamic waitlist backfill and desirability-scaled interview capacity (excluding non-Match programs from the 20-interview Match ceiling)
+- **Conditioning on Observed Interview Outcomes:** Locks in confirmed 2027 Match interview invites (`Invited`) pre-interview and bypasses `Rejected` / `Ghosted` programs without deleting them from your saved Rank Order List, with outcome-aware SQLite hashing
+- **Calibrated Bayesian Strength Estimator:** Infers posterior Research and Clinical strength distributions from confirmed interview invites and declines while auto-syncing `Applied` programs from the tracker as `Pending`
 - **Applicant-Proposing Gale–Shapley Matching:** Produces provably stable matchings between ranked applicants and programs
-- **Multi-Core 2D Strength Sensitivity Sweep:** Evaluates Research × Clinical grids in progressive parallel waves with live heatmap convergence and click-to-inspect cell drill-downs
-- **Side-by-Side Paired "What-If" ROL Comparison:** Tests rank-order edits, additions, and removals against your baseline Rank Order List using paired Common Random Numbers (`run_paired_simulation`) to eliminate Monte Carlo noise
-- **Multi-Year Historical Calibration (2020–2026):** Validates simulated applicant demand ratios, acceptable applicant counts, position fill rates, and match rates against historical NMS cycles
-- **Interactive Program Explorer & Geographic Maps:** Track residency applications across a unified pipeline (`Not Interested` through `Ranked`), visualize programs across North America, and inspect post-simulation geographic match probability heatmaps
-- **Live Convergence & SQLite Trial Pooling:** Streams cumulative match odds and tier probabilities in real time while pooling identical parameter runs in SQLite
+- **Multi-Core 2D Strength Sensitivity Sweep:** Evaluates Research × Clinical grids in warm parallel waves with native Plotly drag-to-zoom, dynamic cell text scaling, and live mid-sweep click drill-downs
+- **Side-by-Side Paired "What-If" ROL Comparison:** Tests rank-order edits, additions, and removals against your baseline Rank Order List using paired Common Random Numbers (`run_paired_simulation`) with persistent What-If state across browser reloads
+- **Multi-Year Historical Calibration (2020–2026) & Runtime Telemetry:** Validates simulated demand ratios, acceptable applicant counts, position fill rates, and match rates against historical NMS cycles alongside per-version execution benchmarks
+- **Interactive Program Explorer, Geographic Maps & In-App Guide:** Track residency applications across a unified pipeline (`Not Interested` through `Ranked`), visualize North America program maps, and consult the built-in tab-by-tab User Guide
 
 ---
 
@@ -27,7 +28,7 @@ Residency applicants in medical physics face strategic trade-offs across therapy
 ```text
 medical-physics-match-simulator/
 ├── app.py                          # Streamlit interactive dashboard entry point
-├── pyproject.toml                  # Package metadata & pytest settings
+├── pyproject.toml                  # Package metadata & pytest settings (v1.2.3)
 ├── requirements.txt                # Python dependencies
 ├── docs/
 │   ├── architecture.md             # System architecture & module layout
@@ -45,15 +46,16 @@ medical-physics-match-simulator/
 ├── scripts/                        # Database builder, geocoding CLI & batch analysis scripts
 ├── src/
 │   ├── models/                     # Domain entities (Applicant, Program, SimulationConfig)
-│   ├── simulation/                 # Monte Carlo engine, interview loop & Gale–Shapley match
-│   ├── data/                       # Year-aware loaders, geocoder & SQLite pooling store
+│   ├── simulation/                 # Monte Carlo engine, outcome conditioning & Gale–Shapley match
+│   ├── data/                       # Year-aware loaders, geocoder & outcome-aware SQLite pooling
 │   ├── analysis/                   # Calibration metrics, demand validation & Bayesian estimator
 │   ├── output/                     # CSV & figure export utilities
 │   └── ui/
-│       ├── sidebar_controls.py     # Global simulation & calibration sidebar controls
-│       ├── simulation/             # Runner view, live results, 2D strength sweep & history
-│       ├── programs/               # Program explorer, pipeline editor, North America map & ROL editor
-│       └── calibration/            # Multi-year calibration & distribution fit dashboards
+│       ├── guide_expander.py       # Tab-ordered interactive User Guide & FAQ
+│       ├── sidebar_controls.py     # Persistent sidebar simulation & calibration controls
+│       ├── simulation/             # Runner view, live results, warm-pool 2D sweep & history
+│       ├── programs/               # Explorer, pipeline editor, map, ROL editor & estimator
+│       └── calibration/            # Multi-year calibration, fit & runtime benchmark dashboards
 └── tests/                          # Automated unit & integration tests
 ```
 

@@ -1,12 +1,13 @@
 """
 rol_whatif_view.py
 
-Top-mounted paired comparison bar with live progress updates and persistent side-by-side What-If ROL.
+Top-mounted paired comparison bar with initial SQLite pool loading, live progress, and persistent What-If ROL.
 """
 
 from copy import deepcopy
 import streamlit as st
 
+from src.data.database import compute_config_hash, load_pooled_results
 from src.models.config import SimulationConfig
 from src.simulation.simulation import run_paired_simulation
 from src.ui.programs.rol_list_widget import render_rol_column
@@ -17,6 +18,18 @@ def init_whatif_state(prefs: dict) -> None:
         st.session_state["whatif_ranking"] = [int(x) for x in prefs.get("whatif_ranking", prefs.get("ranking", []))]
         st.session_state["whatif_t1"] = int(prefs.get("whatif_t1", prefs.get("tier1_cutoff", 15)))
         st.session_state["whatif_t2"] = int(prefs.get("whatif_t2", prefs.get("tier2_cutoff", 20)))
+
+def _acc_from_pool(pooled: dict | None) -> dict:
+    acc = make_empty_acc()
+    if not pooled:
+        return acc
+    t = int(pooled["trials"])
+    acc["trials"], acc["matches"] = t, int(pooled["matches"])
+    acc["interviews"] = float(pooled["average_interviews"]) * t
+    acc["ranks"] = list(pooled.get("matched_ranks_list", []))
+    acc["m_progs"].update({int(k): v for k, v in pooled.get("matched_programs", {}).items()})
+    acc["i_progs"].update({int(k): v for k, v in pooled.get("interviewed_programs", {}).items()})
+    return acc
 
 def _render_comp_metrics(res: dict, is_live: bool = False) -> None:
     bm, wm = res["base_m"], res["wi_m"]
@@ -43,7 +56,13 @@ def render_whatif_top_bar(prefs: dict, current_cfg: SimulationConfig | None) -> 
         wi_prefs = {**deepcopy(prefs), "ranking": list(st.session_state["whatif_ranking"]),
                     "tier1_cutoff": int(st.session_state["whatif_t1"]), "tier2_cutoff": int(st.session_state["whatif_t2"])}
         cfg = prepare_paired_config(current_cfg or SimulationConfig(), prefs)
-        acc_a, acc_b = make_empty_acc(), make_empty_acc()
+        h_a, _ = compute_config_hash(cfg, prefs, personalized=True)
+        h_b, _ = compute_config_hash(cfg, wi_prefs, personalized=True)
+        acc_a, acc_b = _acc_from_pool(load_pooled_results(h_a)), _acc_from_pool(load_pooled_results(h_b))
+        if acc_a["trials"] > 0 and acc_b["trials"] > 0:
+            with res_box.container():
+                _render_comp_metrics(build_comparison_snapshot(acc_a, prefs, acc_b, wi_prefs), is_live=True)
+
         bar = prog_box.progress(0, text=f"Running paired trials: 0 / {n_trials}...")
         step = max(25, n_trials // 10)
         for t in range(n_trials):
