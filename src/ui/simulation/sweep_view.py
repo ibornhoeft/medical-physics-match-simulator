@@ -2,7 +2,7 @@
 sweep_view.py
 
 Dedicated Strength Sweep tab with warm cached ProcessPoolExecutor, non-blocking waves,
-immediate SQLite pooling, and live interactive cell drill-down while running.
+immediate SQLite pooling on Wave 0, and live interactive cell drill-down while running.
 """
 
 from concurrent.futures import ProcessPoolExecutor
@@ -56,30 +56,31 @@ def render_strength_sweep_tab(current_cfg: SimulationConfig, pool_matching_runs:
     prefs = load_preferences()
     current_cfg.program_weight_overrides = dict(prefs.get("program_weight_overrides", {}))
     grid_pairs, sweep_trials = render_sweep_grid_controls(current_cfg)
-    cached_map = find_all_cached_sweep_points(current_cfg, prefs)
+    cached_map = find_all_cached_sweep_points(current_cfg, prefs) if pool_matching_runs else {}
     prog_meta = {p.program_id: p for p in load_programs(year=2027, match_only=False).values()}
 
     c_opt, c_btn1, c_btn2 = st.columns((1.4, 1.1, 1.7))
     c_opt.selectbox("Color Heatmap By", options=("Match Odds (%)", "Avg Interviews", "Avg Matched Rank", "Unmatched Risk (%)"), key="sweep_heatmap_color_metric")
     c_btn1.write("")
-    active_job = st.session_state.get("active_sweep_job")
-    if active_job:
+    just_started = False
+    if st.session_state.get("active_sweep_job"):
         if c_btn1.button("Stop Sweep", type="secondary", key="stop_sweep_btn"):
             st.session_state.pop("active_sweep_job", None)
             st.rerun()
     elif c_btn1.button("Run Strength Sweep", type="primary", key="run_sweep_btn"):
         wave_sz = max(10, sweep_trials // 5)
         n_waves = (sweep_trials + wave_sz - 1) // wave_sz
-        init_cells = {rc: (cached_map.get(rc) if pool_matching_runs else None) for rc in grid_pairs}
+        init_cells = {rc: cached_map.get(rc) for rc in grid_pairs}
         st.session_state["sweep_df"] = pd.DataFrame([summary_row(r, c, init_cells[(r, c)]) for r, c in grid_pairs])
         st.session_state["sweep_cell_results"] = {k: v for k, v in init_cells.items() if v is not None}
         st.session_state["active_sweep_job"] = {
             "cfg": current_cfg, "grid_pairs": grid_pairs, "total_trials": sweep_trials, "wave_size": wave_sz,
             "n_waves": n_waves, "wave": 0, "new_runs": {}, "cached_map": cached_map, "t0": time.perf_counter(),
         }
-        # st.rerun()
+        just_started = True
 
     c_btn2.write("")
+    active_job = st.session_state.get("active_sweep_job")
     if not active_job and cached_map and c_btn2.button(f"Load All Stored Pooled ({len(cached_map)} pts)", key="load_sweep_btn"):
         st.session_state["sweep_df"] = pd.DataFrame([summary_row(r, c, d) for (r, c), d in cached_map.items()])
         st.session_state["sweep_cell_results"] = dict(cached_map)
@@ -100,6 +101,8 @@ def render_strength_sweep_tab(current_cfg: SimulationConfig, pool_matching_runs:
     if "sweep_df" in st.session_state:
         render_sweep_results_and_drilldown(st.session_state["sweep_df"], st.session_state.get("sweep_cell_results", {}), prefs)
 
-    if "active_sweep_job" in st.session_state:
-        _advance_one_wave(st.session_state["active_sweep_job"], prefs, pool_matching_runs, prog_meta)
+    if active_job:
+        if just_started:
+            st.rerun()
+        _advance_one_wave(active_job, prefs, pool_matching_runs, prog_meta)
         st.rerun()
