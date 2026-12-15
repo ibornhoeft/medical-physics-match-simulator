@@ -2,7 +2,7 @@
 sweep_view.py
 
 Dedicated Strength Sweep tab with warm cached ProcessPoolExecutor, non-blocking waves,
-immediate SQLite pooling on Wave 0, and live interactive cell drill-down while running.
+guaranteed Wave 0 SQLite pooled rendering, and live interactive cell drill-down.
 """
 
 from concurrent.futures import ProcessPoolExecutor
@@ -103,6 +103,7 @@ def render_strength_sweep_tab(current_cfg: SimulationConfig, pool_matching_runs:
 
     if active_job:
         if just_started:
+            time.sleep(0.08)
             st.rerun()
         _advance_one_wave(active_job, prefs, pool_matching_runs, prog_meta)
         st.rerun()

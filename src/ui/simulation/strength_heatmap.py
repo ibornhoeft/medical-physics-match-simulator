@@ -1,8 +1,8 @@
 """
 strength_heatmap.py
 
-Interactive 2D strength matrix with instant click-to-inspect drill-down,
-dynamic text scaling, and Plotly modebar zoom/reset tools.
+Interactive 2D strength matrix with highest Research at the top, dynamic text scaling,
+instant click-to-inspect drill-down, and Plotly modebar zoom/reset tools.
 """
 
 import pandas as pd
@@ -19,8 +19,7 @@ def render_strength_heatmap(sweep_df: pd.DataFrame, is_live: bool = False, live_
 
     r_vals, c_vals = list(odds_grid.index), list(odds_grid.columns)
     max_dim = max(len(r_vals), len(c_vals))
-    show_text = max_dim <= 11
-    font_sz = 12 if max_dim <= 6 else (10 if max_dim <= 8 else 8)
+    font_sz = 12 if max_dim <= 6 else (10 if max_dim <= 8 else (8 if max_dim <= 11 else 7))
     x_labels = [f"{c:.2f}" if max_dim > 7 else f"Clinical = {c:.2f}" for c in c_vals]
     y_labels = [f"{r:.2f}" if max_dim > 7 else f"Research = {r:.2f}" for r in r_vals]
 
@@ -30,11 +29,16 @@ def render_strength_heatmap(sweep_df: pd.DataFrame, is_live: bool = False, live_
         for c in c_vals:
             o_val = odds_grid.loc[r, c]
             if pd.isna(o_val):
-                row_txt.append("..." if show_text else "")
+                row_txt.append("...")
             else:
                 rk, iv, tr = rank_grid.loc[r, c], int_grid.loc[r, c], int(trials_grid.loc[r, c])
                 rk_str = f"#{rk:.1f}" if pd.notna(rk) else "N/A"
-                row_txt.append((f"<b>{o_val:.1f}%</b><br>{iv:.1f}i|{rk_str}" if max_dim > 7 else f"<b>{o_val:.1f}% Match</b><br>{iv:.1f} Int | {rk_str}<br>n={tr:,}") if show_text else "")
+                if max_dim > 10:
+                    row_txt.append(f"<b>{o_val:.0f}%</b>")
+                elif max_dim > 7:
+                    row_txt.append(f"<b>{o_val:.1f}%</b><br>{iv:.1f}i|{rk_str}")
+                else:
+                    row_txt.append(f"<b>{o_val:.1f}% Match</b><br>{iv:.1f} Int | {rk_str}<br>n={tr:,}")
                 sx.append(f"{c:.2f}" if max_dim > 7 else f"Clinical = {c:.2f}")
                 sy.append(f"{r:.2f}" if max_dim > 7 else f"Research = {r:.2f}")
                 sc.append([round(float(r), 2), round(float(c), 2)])
@@ -45,19 +49,20 @@ def render_strength_heatmap(sweep_df: pd.DataFrame, is_live: bool = False, live_
     fig = go.Figure()
     fig.add_trace(go.Heatmap(
         z=color_grid.to_numpy(dtype=float), x=x_labels, y=y_labels, text=text_matrix,
-        texttemplate="%{text}" if show_text else None, textfont={"size": font_sz},
+        texttemplate="%{text}", textfont={"size": font_sz},
         hoverinfo="skip", colorscale=colorscale,
         reversescale=(color_metric == "Avg Matched Rank"), colorbar={"title": color_metric},
     ))
     fig.add_trace(go.Scatter(
         x=sx, y=sy, customdata=sc, text=s_hov, mode="markers",
-        marker={"size": max(28, int(380 / max(1, max_dim))), "symbol": "square", "opacity": 0.02, "color": "#14B8A6"},
+        marker={"size": max(24, int(380 / max(1, max_dim))), "symbol": "square", "opacity": 0.02, "color": "#14B8A6"},
         hovertemplate="%{text}<extra></extra>", showlegend=False,
     ))
     fig.update_layout(
-        height=max(380, min(840, 68 * len(r_vals) + 110)), margin=dict(l=10, r=10, t=35, b=10),
+        height=max(420, min(900, 62 * len(r_vals) + 110)), margin=dict(l=10, r=10, t=35, b=10),
         paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)",
-        xaxis={"side": "top", "title": "Clinical Strength"}, yaxis={"autorange": "reversed", "title": "Research Strength"},
+        xaxis={"side": "top", "title": "Clinical Strength"},
+        yaxis={"title": "Research Strength"},
         clickmode="event+select",
     )
 
