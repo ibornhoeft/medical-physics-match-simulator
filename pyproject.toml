@@ -1,6 +1,6 @@
 [project]
 name = "medical-physics-match-simulator"
-version = "1.2.5"
+version = "1.2.6"
 description = "Medical Physics Match Monte Carlo Simulator"
 requires-python = ">=3.13"
 
