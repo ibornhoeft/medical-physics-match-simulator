@@ -1,13 +1,15 @@
 ﻿"""
 strength_estimator.py
 
-Fragment-isolated Bayesian strength estimator synced with Program Explorer statuses.
+Fragment-isolated Bayesian strength & program weight estimator synced with Program Explorer.
 """
 
 import pandas as pd
 import streamlit as st
 
-from src.analysis.bayesian_strength import estimate_expected_applicants, run_bayesian_strength_grid
+from src.analysis.bayesian_strength import (
+    estimate_expected_applicants, infer_program_research_weights, run_bayesian_strength_grid,
+)
 from src.data.program_loader import load_programs
 from src.data.program_repository import get_program_name
 from src.models.config import SimulationConfig
@@ -45,7 +47,7 @@ def _render_estimator_fragment() -> None:
     name_to_prog = {p.name: p for p in all_progs.values()}
     outcomes_map = _sync_applied_outcomes(prefs)
 
-    use_flat = st.checkbox("Use uninformative flat prior (rely strictly on interview outcomes)", value=False, key="est_flat")
+    use_flat = st.checkbox("Use uninformative flat prior (rely strictly on interview outcomes)", value=True, key="est_flat")
     p1, p2, p3, p4 = st.columns(4)
     r_mean = p1.slider("Research Prior Mean", 0.10, 0.95, 0.70, 0.05, disabled=use_flat, key="est_rm")
     r_std = p2.slider("Research Prior ±", 0.05, 0.40, 0.15, 0.05, disabled=use_flat, key="est_rs")
@@ -124,6 +126,23 @@ def _render_estimator_fragment() -> None:
     c1, c2 = st.columns(2)
     c1.area_chart(pd.DataFrame({"Research Strength": res["r_vals"], "Probability": res["r_marg"]}).set_index("Research Strength"))
     c2.area_chart(pd.DataFrame({"Clinical Strength": res["c_vals"], "Probability": res["c_marg"]}).set_index("Clinical Strength"))
+
+    with st.expander("Reverse-Engineered Program Research Weights (Posterior Inference)", expanded=False):
+        st.caption("Infers how strongly each observed program weighs Research vs. Clinical strength given your posterior profile and archetype prior.")
+        w_df = infer_program_research_weights(active_df, name_to_prog, cfg, res)
+        st.dataframe(w_df.drop(columns=["_pid"]), width="stretch", hide_index=True)
+        b1, b2 = st.columns(2)
+        if b1.button("Apply Inferred Weights to Simulation Overrides", key="apply_inferred_w_btn", width="stretch"):
+            overrides = dict(prefs.get("program_weight_overrides", {}))
+            for _, r in w_df.iterrows():
+                overrides[int(r["_pid"])] = float(r["Inferred Wt"])
+            prefs["program_weight_overrides"] = overrides
+            save_preferences(prefs)
+            st.success("Saved inferred program research weights to overrides!")
+        if b2.button("Reset Weight Overrides", key="reset_inferred_w_btn", width="stretch"):
+            prefs["program_weight_overrides"] = {}
+            save_preferences(prefs)
+            st.rerun(scope="fragment")
 
 def render_strength_estimator() -> None:
     _render_estimator_fragment()

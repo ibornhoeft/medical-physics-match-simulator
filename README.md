@@ -14,9 +14,9 @@ Residency applicants in medical physics face strategic trade-offs across therapy
 - **Two-Factor Applicant Strength Model:** Evaluates candidates across orthogonal **Research** and **Clinical** percentile dimensions mapped to five empirically weighted program archetypes (`Ultra-Research` through `Pure Clinical`)
 - **Iterative Offer-and-Decline Interview Dynamics:** Enforces per-applicant interview attendance caps (`max_interviews_per_applicant = 20`) with dynamic waitlist backfill and desirability-scaled interview capacity (excluding non-Match programs from the 20-interview Match ceiling)
 - **Conditioning on Observed Interview Outcomes:** Locks in confirmed 2027 Match interview invites (`Invited`) pre-interview and bypasses `Rejected` / `Ghosted` programs without deleting them from your saved Rank Order List, with outcome-aware SQLite hashing
-- **Calibrated Bayesian Strength Estimator:** Infers posterior Research and Clinical strength distributions from confirmed interview invites and declines while auto-syncing `Applied` programs from the tracker as `Pending`
+- **Calibrated Bayesian Strength & Program Weight Estimator:** Infers posterior Research and Clinical strength distributions from confirmed interview invites and declines, reverse-engineers individual program research weights (\(w_j\)) with 1-click override saving, and auto-syncs `Applied` programs from the tracker as `Pending`
 - **Applicant-Proposing Gale–Shapley Matching:** Produces provably stable matchings between ranked applicants and programs
-- **Multi-Core 2D Strength Sensitivity Sweep:** Evaluates Research × Clinical grids in warm parallel waves with native Plotly drag-to-zoom, dynamic cell text scaling, and live mid-sweep click drill-downs
+- **Multi-Core 2D Strength Sensitivity Sweep:** Evaluates Research × Clinical grids in warm parallel waves with Wave 0 pooled rendering, collapsible Bayesian posterior-weighted overall funnel & geographic probability map, dynamic cell text scaling, and live mid-sweep click drill-downs
 - **Side-by-Side Paired "What-If" ROL Comparison:** Tests rank-order edits, additions, and removals against your baseline Rank Order List using paired Common Random Numbers (`run_paired_simulation`) with persistent What-If state across browser reloads
 - **Multi-Year Historical Calibration (2020–2026) & Runtime Telemetry:** Validates simulated demand ratios, acceptable applicant counts, position fill rates, and match rates against historical NMS cycles alongside per-version execution benchmarks
 - **Interactive Program Explorer, Geographic Maps & In-App Guide:** Track residency applications across a unified pipeline (`Not Interested` through `Ranked`), visualize North America program maps, and consult the built-in tab-by-tab User Guide
@@ -28,10 +28,11 @@ Residency applicants in medical physics face strategic trade-offs across therapy
 ```text
 medical-physics-match-simulator/
 ├── app.py                          # Streamlit interactive dashboard entry point
-├── pyproject.toml                  # Package metadata & pytest settings (v1.2.3)
+├── pyproject.toml                  # Package metadata & pytest settings (v1.3.0)
 ├── requirements.txt                # Python dependencies
 ├── docs/
 │   ├── architecture.md             # System architecture & module layout
+│   ├── V2_ARCHITECTURE.md          # v2.0.0 FastAPI + React/TypeScript specification
 │   ├── METHODOLOGY.md              # Mathematical formulation & simulation pipeline
 │   └── CALIBRATION_REPORT.md       # 2020–2026 historical validation & calibration results
 ├── data/

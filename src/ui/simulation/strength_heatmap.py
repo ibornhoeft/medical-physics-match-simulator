@@ -64,19 +64,19 @@ def render_strength_heatmap(sweep_df: pd.DataFrame, is_live: bool = False, live_
         xaxis={"side": "top", "title": "Clinical Strength"},
         yaxis={"title": "Research Strength"},
         clickmode="event+select",
+        uirevision="strength_matrix_const",
     )
 
     st.caption("Tip: Click any cell to inspect its full funnel below. Use the top-right chart toolbar to Zoom or Reset Axes.")
-    chart_key = f"strength_matrix_live_{live_step}" if is_live else "strength_matrix_plot"
+    chart_key = "strength_matrix_live" if is_live else "strength_matrix_plot"
     selection = st.plotly_chart(fig, width="stretch", on_select="rerun", selection_mode="points", key=chart_key)
-    points = selection.get("selection", {}).get("points", []) if isinstance(selection, dict) else []
+    raw_sel = selection if isinstance(selection, dict) and selection.get("selection", {}).get("points") else st.session_state.get(chart_key, {})
+    points = raw_sel.get("selection", {}).get("points", []) if isinstance(raw_sel, dict) else []
     for pt in points:
         cdata = pt.get("customdata")
         if isinstance(cdata, (list, tuple)) and len(cdata) == 2 and isinstance(cdata[0], (int, float)):
             cell = (round(float(cdata[0]), 2), round(float(cdata[1]), 2))
             st.session_state["selected_sweep_cell"] = cell
-            st.session_state["sweep_inspect_selectbox"] = cell
-            st.session_state["show_sweep_drilldown"] = True
             break
 
     with st.expander("View Raw Sweep Table"):
