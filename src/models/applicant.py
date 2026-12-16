@@ -59,7 +59,9 @@ class Applicant:
 
         self.applied_programs = []
         self.ranked_programs = []
+        self.current_proposal_index = 0
         self.matched_program = None
+
 
     def effective_strength(self, research_weight=None):
         """

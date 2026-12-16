@@ -5,6 +5,7 @@ Medical Physics Residency Match Simulator — Streamlit frontend entrypoint.
 """
 
 import streamlit as st
+import logging
 
 from src.simulation.version import get_version
 from src.ui.calibration.calibration_dashboard import render_calibration_dashboard
@@ -21,6 +22,7 @@ from src.ui.simulation.sweep_view import render_strength_sweep_tab
 from src.ui.guide_expander import render_guide_expander
 from src.ui.calibration.runtime_benchmark_view import render_runtime_benchmark_view
 
+logging.getLogger("streamlit.runtime.scriptrunner_utils.script_run_context").setLevel(logging.ERROR)
 
 st.set_page_config(page_title="Medical Physics Match Simulator", layout="wide")
 st.caption(

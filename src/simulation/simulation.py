@@ -140,11 +140,24 @@ def run_paired_simulation(config, base_prefs: dict, wi_prefs: dict) -> tuple[dic
     conduct_interviews(applicants, programs, config, confirmed_invites=confirmed)
     remove_unranked_programs(applicants, programs, config=config, personalized=True)
 
-    apps_a, progs_a = deepcopy(applicants), deepcopy(programs)
-    apply_personal_ranking(apps_a, progs_a, base_prefs, condition_on_outcomes=cond)
-    run_matching(apps_a, progs_a)
+    # Snapshot lightweight matching state instead of deepcopying full objects
+    saved_app_ranks = {aid: list(a.ranked_programs) for aid, a in applicants.items()}
+    saved_prog_ranks = {pid: list(p.ranked_applicants) for pid, p in programs.items()}
 
-    apps_b, progs_b = deepcopy(applicants), deepcopy(programs)
-    apply_personal_ranking(apps_b, progs_b, wi_prefs, condition_on_outcomes=cond)
-    run_matching(apps_b, progs_b)
-    return _extract_user_outcome(apps_a, progs_a, base_prefs, True), _extract_user_outcome(apps_b, progs_b, wi_prefs, True)
+    apply_personal_ranking(applicants, programs, base_prefs, condition_on_outcomes=cond)
+    run_matching(applicants, programs)
+    res_a = _extract_user_outcome(applicants, programs, base_prefs, True)
+
+    # Restore state for What-If ROL
+    for aid, a in applicants.items():
+        a.ranked_programs = list(saved_app_ranks[aid])
+        a.matched_program = None
+        a.current_proposal_index = 0
+    for pid, p in programs.items():
+        p.ranked_applicants = list(saved_prog_ranks[pid])
+        p.matched_applicants = []
+
+    apply_personal_ranking(applicants, programs, wi_prefs, condition_on_outcomes=cond)
+    run_matching(applicants, programs)
+    res_b = _extract_user_outcome(applicants, programs, wi_prefs, True)
+    return res_a, res_b

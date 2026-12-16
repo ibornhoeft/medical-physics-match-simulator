@@ -1,17 +1,26 @@
 """
 rol_whatif_view.py
 
-Top-mounted paired comparison bar with initial SQLite pool loading, live progress, and persistent What-If ROL.
+Top-mounted paired Common Random Numbers comparison bar with multi-core parallel waves,
+up to 10,000 paired trials, and persistent What-If ROL state.
 """
 
+from concurrent.futures import ProcessPoolExecutor
 from copy import deepcopy
+import os
+import time
 import streamlit as st
 
-from src.data.database import compute_config_hash, load_pooled_results
 from src.models.config import SimulationConfig
-from src.simulation.simulation import run_paired_simulation
+from src.simulation.version import get_version
 from src.ui.programs.rol_list_widget import render_rol_column
-from src.ui.programs.rol_whatif_engine import build_comparison_snapshot, make_empty_acc, prepare_paired_config, update_acc
+from src.ui.programs.rol_whatif_engine import (
+    build_comparison_snapshot, make_empty_acc, merge_acc, prepare_paired_config, run_paired_batch_task,
+)
+
+@st.cache_resource
+def _get_whatif_pool(_app_version: str) -> ProcessPoolExecutor:
+    return ProcessPoolExecutor(max_workers=max(1, (os.cpu_count() or 2) - 1))
 
 def init_whatif_state(prefs: dict) -> None:
     if "whatif_ranking" not in st.session_state:
@@ -19,20 +28,9 @@ def init_whatif_state(prefs: dict) -> None:
         st.session_state["whatif_t1"] = int(prefs.get("whatif_t1", prefs.get("tier1_cutoff", 15)))
         st.session_state["whatif_t2"] = int(prefs.get("whatif_t2", prefs.get("tier2_cutoff", 20)))
 
-def _acc_from_pool(pooled: dict | None) -> dict:
-    acc = make_empty_acc()
-    if not pooled:
-        return acc
-    t = int(pooled["trials"])
-    acc["trials"], acc["matches"] = t, int(pooled["matches"])
-    acc["interviews"] = float(pooled["average_interviews"]) * t
-    acc["ranks"] = list(pooled.get("matched_ranks_list", []))
-    acc["m_progs"].update({int(k): v for k, v in pooled.get("matched_programs", {}).items()})
-    acc["i_progs"].update({int(k): v for k, v in pooled.get("interviewed_programs", {}).items()})
-    return acc
-
 def _render_comp_metrics(res: dict, is_live: bool = False) -> None:
     bm, wm = res["base_m"], res["wi_m"]
+    st.caption(f"Strictly paired Common Random Numbers across **{bm['trials']:,} identical Market cycles**")
     m1, m2, m3, m4, m5 = st.columns(5)
     m1.metric("Overall Match", f"{wm['match_pct']:.1f}%", f"{wm['match_pct'] - bm['match_pct']:+.1f}%")
     m2.metric("Tier 1 (All Trials)", f"{wm['t1_pct']:.1f}%", f"{wm['t1_pct'] - bm['t1_pct']:+.1f}%")
@@ -40,42 +38,58 @@ def _render_comp_metrics(res: dict, is_live: bool = False) -> None:
     m4.metric("Safety (All Trials)", f"{wm['safety_pct']:.1f}%", f"{wm['safety_pct'] - bm['safety_pct']:+.1f}%")
     if wm["avg_rank"] is not None and bm["avg_rank"] is not None:
         m5.metric("Avg Rank (Matched)", f"#{wm['avg_rank']:.1f}", f"{wm['avg_rank'] - bm['avg_rank']:+.1f}", delta_color="inverse")
-    if not is_live:
-        with st.expander("Paired Program-by-Program Match Delta Table", expanded=True):
-            st.dataframe(res["delta_df"], width="stretch", hide_index=True)
+    with st.expander("Paired Program-by-Program Match Delta Table", expanded=not is_live):
+        st.dataframe(res["delta_df"], width="stretch", hide_index=True)
 
 def render_whatif_top_bar(prefs: dict, current_cfg: SimulationConfig | None) -> None:
     init_whatif_state(prefs)
-    c1, c2 = st.columns([1.1, 2.9])
-    n_trials = int(c1.number_input("Comparison Trials", 50, 2000, 250, 50, key="wi_trials"))
+    c1, c2 = st.columns([1.2, 2.8])
+    n_trials = int(c1.number_input("Comparison Trials", 50, 10000, 1000, 100, key="wi_trials"))
     c2.write("")
     run_comp = c2.button("Run Paired Side-by-Side Comparison", type="primary", key="wi_run_btn")
     prog_box, res_box = st.empty(), st.empty()
 
     if run_comp:
-        wi_prefs = {**deepcopy(prefs), "ranking": list(st.session_state["whatif_ranking"]),
-                    "tier1_cutoff": int(st.session_state["whatif_t1"]), "tier2_cutoff": int(st.session_state["whatif_t2"])}
+        wi_prefs = {
+            **deepcopy(prefs),
+            "ranking": list(st.session_state["whatif_ranking"]),
+            "tier1_cutoff": int(st.session_state["whatif_t1"]),
+            "tier2_cutoff": int(st.session_state["whatif_t2"]),
+        }
         cfg = prepare_paired_config(current_cfg or SimulationConfig(), prefs)
-        h_a, _ = compute_config_hash(cfg, prefs, personalized=True)
-        h_b, _ = compute_config_hash(cfg, wi_prefs, personalized=True)
-        acc_a, acc_b = _acc_from_pool(load_pooled_results(h_a)), _acc_from_pool(load_pooled_results(h_b))
-        if acc_a["trials"] > 0 and acc_b["trials"] > 0:
-            with res_box.container():
-                _render_comp_metrics(build_comparison_snapshot(acc_a, prefs, acc_b, wi_prefs), is_live=True)
+        acc_a, acc_b = make_empty_acc(), make_empty_acc()
+        pool = _get_whatif_pool(get_version())
+        n_workers = max(1, (os.cpu_count() or 2) - 1)
 
-        bar = prog_box.progress(0, text=f"Running paired trials: 0 / {n_trials}...")
-        step = max(25, n_trials // 10)
-        for t in range(n_trials):
-            ra, rb = run_paired_simulation(cfg, prefs, wi_prefs)
-            update_acc(acc_a, ra)
-            update_acc(acc_b, rb)
-            if (t + 1) % step == 0 or (t + 1) == n_trials:
-                bar.progress((t + 1) / n_trials, text=f"Paired trials: {t + 1} / {n_trials}")
-                snap = build_comparison_snapshot(acc_a, prefs, acc_b, wi_prefs)
-                with res_box.container():
-                    _render_comp_metrics(snap, is_live=(t + 1) < n_trials)
+        n_waves = 5
+        wave_sz = max(1, (n_trials + n_waves - 1) // n_waves)
+        t0 = time.perf_counter()
+        bar = prog_box.progress(0.0, text=f"Wave 0 / {n_waves} — 0 / {n_trials:,} paired trials...")
+        snap = None
+        for w in range(n_waves):
+            start_t = w * wave_sz
+            end_t = min(n_trials, (w + 1) * wave_sz)
+            wave_count = end_t - start_t
+            if wave_count <= 0:
+                break
+            base_chunk, rem = divmod(wave_count, n_workers)
+            chunks = [base_chunk + (1 if i < rem else 0) for i in range(n_workers) if base_chunk + (1 if i < rem else 0) > 0]
+            tasks = [(cfg, prefs, wi_prefs, c) for c in chunks]
+            for ca, cb in pool.map(run_paired_batch_task, tasks):
+                merge_acc(acc_a, ca)
+                merge_acc(acc_b, cb)
+
+            is_last = end_t >= n_trials
+            bar.progress(
+                end_t / n_trials,
+                text=f"Wave {w + 1} / {n_waves} — {end_t:,} / {n_trials:,} paired trials ({time.perf_counter() - t0:.1f}s)",
+            )
+            snap = build_comparison_snapshot(acc_a, prefs, acc_b, wi_prefs)
+            with res_box.container():
+                _render_comp_metrics(snap, is_live=not is_last)
         prog_box.empty()
-        st.session_state["whatif_comp_res"] = snap
+        if snap is not None:
+            st.session_state["whatif_comp_res"] = snap
     elif "whatif_comp_res" in st.session_state:
         with res_box.container():
             _render_comp_metrics(st.session_state["whatif_comp_res"], is_live=False)

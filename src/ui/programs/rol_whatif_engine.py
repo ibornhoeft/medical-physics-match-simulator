@@ -95,3 +95,22 @@ def prepare_paired_config(base_cfg: SimulationConfig, prefs: dict) -> Simulation
     cfg.year = 2027
     cfg.program_weight_overrides = dict(prefs.get("program_weight_overrides", {}))
     return cfg
+
+
+def run_paired_batch_task(args: tuple[SimulationConfig, dict, dict, int]) -> tuple[dict, dict]:
+    cfg, base_prefs, wi_prefs, count = args
+    acc_a, acc_b = make_empty_acc(), make_empty_acc()
+    for _ in range(count):
+        ra, rb = run_paired_simulation(cfg, base_prefs, wi_prefs)
+        update_acc(acc_a, ra)
+        update_acc(acc_b, rb)
+    return acc_a, acc_b
+
+
+def merge_acc(target: dict, chunk: dict) -> None:
+    target["trials"] += chunk["trials"]
+    target["matches"] += chunk["matches"]
+    target["interviews"] += chunk["interviews"]
+    target["ranks"].extend(chunk["ranks"])
+    target["m_progs"].update(chunk["m_progs"])
+    target["i_progs"].update(chunk["i_progs"])

@@ -14,6 +14,7 @@ import streamlit as st
 
 from src.data.program_loader import load_programs
 from src.models.config import SimulationConfig
+from src.simulation.version import get_version
 from src.ui.programs.preferences_editor import load_preferences
 from src.ui.simulation.sweep_controls import render_sweep_grid_controls
 from src.ui.simulation.sweep_drilldown import render_sweep_results_and_drilldown
@@ -23,20 +24,24 @@ from src.ui.simulation.sweep_engine import (
 from src.ui.simulation.sweep_export import SWEEP_CSV, export_cell_funnel_csv, save_sweep_summary_csv, summary_row
 
 @st.cache_resource
-def _get_warm_worker_pool() -> ProcessPoolExecutor:
+def _get_warm_worker_pool(_app_version: str) -> ProcessPoolExecutor:
     return ProcessPoolExecutor(max_workers=max(1, (os.cpu_count() or 2) - 1))
 
 def _background_sweep_worker(job: dict, prefs: dict, pool_runs: bool, prog_meta: dict) -> None:
-    pool = _get_warm_worker_pool()
+    pool = _get_warm_worker_pool(get_version())
     for w in range(job["n_waves"]):
         if job.get("stop_requested"):
             break
         batch = min(job["wave_size"], job["total_trials"] - w * job["wave_size"])
         tasks = [(job["cfg"], r, c, batch, prefs) for r, c in job["grid_pairs"]]
-        for rc, raw_pt in pool.map(run_wave_batch_task, tasks):
-            if job.get("stop_requested"):
-                break
-            job["new_runs"][rc] = merge_snapshots(job["new_runs"].get(rc), raw_pt)
+        
+        try:
+            for rc, raw_pt in pool.map(run_wave_batch_task, tasks):
+                if job.get("stop_requested"):
+                    break
+                job["new_runs"][rc] = merge_snapshots(job["new_runs"].get(rc), raw_pt)
+        except RuntimeError:
+            break
 
         if job.get("stop_requested"):
             break
