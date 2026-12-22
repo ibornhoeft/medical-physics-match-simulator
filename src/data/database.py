@@ -22,7 +22,7 @@ ACTIVE_CONDITION_OUTCOMES = {"Invited", "Rejected", "Rejected Outright", "Ghoste
 
 def get_connection() -> sqlite3.Connection:
     DATABASE_FILE.parent.mkdir(parents=True, exist_ok=True)
-    return sqlite3.connect(DATABASE_FILE)
+    return sqlite3.connect(DATABASE_FILE, timeout=30.0)
 
 
 def compute_config_hash(
@@ -98,9 +98,11 @@ def initialize_database() -> None:
         )
         """
     )
-    conn.execute("CREATE INDEX IF NOT EXISTS idx_simulation_runs_hash ON simulation_runs (config_hash)")
-    conn.commit()
-    conn.close()
+    try:
+        conn.execute("CREATE INDEX IF NOT EXISTS idx_simulation_runs_hash ON simulation_runs (config_hash)")
+        conn.commit()
+    finally:
+        conn.close()
 
 
 def save_simulation_run(config: SimulationConfig, preferences: dict, sim_res: dict) -> str:
@@ -117,64 +119,70 @@ def save_simulation_run(config: SimulationConfig, preferences: dict, sim_res: di
     avg_matched_rank = total_matched_rank / ranked_matches_count if ranked_matches_count > 0 else None
 
     conn = get_connection()
-    conn.execute(
-        """
-        INSERT INTO simulation_runs (
-            timestamp, simulator_version, config_hash, personalized, year, trials,
-            use_two_factor_strength, applicant_strength, research_strength, clinical_strength,
-            num_applicants, avg_applications, interviews_per_position, program_rank_rate,
-            phd_applicant_rate, ranking_count, match_probability, avg_interviews,
-            avg_matched_rank, runtime_seconds, matches_count, total_interviews,
-            total_matched_rank, ranked_matches_count, interviewed_counts_json,
-            matched_counts_json, matched_ranks_json, full_params_json
+    try:
+        conn.execute(
+            """
+            INSERT INTO simulation_runs (
+                timestamp, simulator_version, config_hash, personalized, year, trials,
+                use_two_factor_strength, applicant_strength, research_strength, clinical_strength,
+                num_applicants, avg_applications, interviews_per_position, program_rank_rate,
+                phd_applicant_rate, ranking_count, match_probability, avg_interviews,
+                avg_matched_rank, runtime_seconds, matches_count, total_interviews,
+                total_matched_rank, ranked_matches_count, interviewed_counts_json,
+                matched_counts_json, matched_ranks_json, full_params_json
+            )
+            VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
+            """,
+            (
+                datetime.now().isoformat(timespec="seconds"),
+                get_version(),
+                config_hash,
+                1 if personalized else 0,
+                int(config.year),
+                trials,
+                1 if config.use_two_factor_strength else 0,
+                float(config.applicant_strength),
+                float(config.research_strength),
+                float(config.clinical_strength),
+                int(config.num_applicants),
+                float(config.avg_applications_per_applicant),
+                float(config.interviews_per_position),
+                float(config.program_rank_rate),
+                float(config.phd_applicant_rate),
+                len(preferences.get("ranking", [])) if personalized else 0,
+                float(sim_res["match_probability"]),
+                float(sim_res["average_interviews"]),
+                avg_matched_rank,
+                float(sim_res.get("runtime", 0.0)),
+                matches_count,
+                total_interviews,
+                total_matched_rank,
+                ranked_matches_count,
+                json.dumps({str(k): v for k, v in sim_res.get("interviewed_programs", {}).items()}),
+                json.dumps({str(k): v for k, v in sim_res.get("matched_programs", {}).items()}),
+                json.dumps(matched_ranks_list),
+                json.dumps(canonical_payload),
+            ),
         )
-        VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
-        """,
-        (
-            datetime.now().isoformat(timespec="seconds"),
-            get_version(),
-            config_hash,
-            1 if personalized else 0,
-            int(config.year),
-            trials,
-            1 if config.use_two_factor_strength else 0,
-            float(config.applicant_strength),
-            float(config.research_strength),
-            float(config.clinical_strength),
-            int(config.num_applicants),
-            float(config.avg_applications_per_applicant),
-            float(config.interviews_per_position),
-            float(config.program_rank_rate),
-            float(config.phd_applicant_rate),
-            len(preferences.get("ranking", [])) if personalized else 0,
-            float(sim_res["match_probability"]),
-            float(sim_res["average_interviews"]),
-            avg_matched_rank,
-            float(sim_res.get("runtime", 0.0)),
-            matches_count,
-            total_interviews,
-            total_matched_rank,
-            ranked_matches_count,
-            json.dumps({str(k): v for k, v in sim_res.get("interviewed_programs", {}).items()}),
-            json.dumps({str(k): v for k, v in sim_res.get("matched_programs", {}).items()}),
-            json.dumps(matched_ranks_list),
-            json.dumps(canonical_payload),
-        ),
-    )
-    conn.commit()
-    conn.close()
+        conn.commit()
+    finally:
+        conn.close()
     return config_hash
 
 
 def load_pooled_results(config_hash: str) -> dict | None:
     initialize_database()
+    
     conn = get_connection()
-    conn.row_factory = sqlite3.Row
-    rows = conn.execute(
-        "SELECT * FROM simulation_runs WHERE config_hash = ? ORDER BY id ASC",
-        (config_hash,),
-    ).fetchall()
-    conn.close()
+    try:
+        conn.row_factory = sqlite3.Row
+        rows = conn.execute(
+            "SELECT * FROM simulation_runs WHERE config_hash = ? ORDER BY id ASC",
+            (config_hash,),
+        ).fetchall()
+    finally:
+        conn.close()
+
     if not rows:
         return None
 

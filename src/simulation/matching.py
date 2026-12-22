@@ -30,6 +30,10 @@ def run_matching(
             program_id
         ]
 
+        if applicant_id not in program.applicant_ranks:
+            unmatched.append(applicant_id)
+            continue
+
         if (
             len(
                 program.matched_applicants

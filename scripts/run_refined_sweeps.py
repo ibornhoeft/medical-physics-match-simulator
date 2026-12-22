@@ -27,7 +27,6 @@ from src.simulation.interview import conduct_interviews
 from src.simulation.matching import run_matching
 from src.simulation.power import keep_awake
 from src.simulation.simulation import (
-    applicant_program_preferences,
     create_applicants,
     remove_unranked_programs,
 )
@@ -51,7 +50,17 @@ def run_starvation_trial(cfg: SimulationConfig, app_cap: int | None) -> dict:
     applicants.pop(0, None)
 
     for app in applicants.values():
-        ranking = applicant_program_preferences(app, programs)
+        eligible = [
+            p for p in programs.values()
+            if app.has_phd or not getattr(p, "phd_required", False)
+        ]
+        scored = [
+            (p.id, p.desirability + random.gauss(0.0, app.preference_noise_std))
+            for p in eligible
+        ]
+        scored.sort(key=lambda x: x[1], reverse=True)
+        app.program_affinity = dict(scored)
+        ranking = [pid for pid, _ in scored]
         max_el = len(ranking) if app_cap is None else min(len(ranking), int(app_cap))
         max_el = max(1, max_el)
         mean_v, disp = float(trial_cfg.avg_applications_per_applicant), float(trial_cfg.application_dispersion)

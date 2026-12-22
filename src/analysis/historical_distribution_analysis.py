@@ -267,8 +267,14 @@ def build_historical_distribution_analysis(
                 }
             )
 
+    from pathlib import Path
+    Path("data/outputs").mkdir(parents=True, exist_ok=True)
     raw_df = pd.DataFrame(
-        raw_rows
+        raw_rows,
+        columns=[
+            "Year", "Program", "Track", "PhD", "Applications",
+            "Positions", "Applications Per Position", "Historical Group",
+        ],
     )
 
     raw_df.to_csv(

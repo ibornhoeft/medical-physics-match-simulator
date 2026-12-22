@@ -496,38 +496,18 @@ def main():
     )
 
     for program in programs:
+        ratio_mean = program.get("historical_applicant_ratio_mean")
+        ratio_std = program.get("historical_applicant_ratio_std")
 
-        ratio = program.get(
-            "historical_applicant_ratio_mean"
-        )
-
-        if ratio is None:
-
-            program[
-                "historical_desirability"
-            ] = None
-
+        if ratio_mean is not None and max_ratio > 0:
+            program["historical_desirability"] = ratio_mean / max_ratio
         else:
+            program["historical_desirability"] = None
 
-            program[
-                "historical_desirability"
-            ] = (
-                ratio
-                / max_ratio
-            )
-
-    ratio_mean = program.get("historical_applicant_ratio_mean")
-    ratio_std = program.get("historical_applicant_ratio_std")
-
-    if ratio_mean is not None and max_ratio > 0:
-        program["historical_desirability"] = ratio_mean / max_ratio
-    else:
-        program["historical_desirability"] = None
-
-    if ratio_std is not None and ratio_std > 0 and max_ratio > 0:
-        program["historical_desirability_std"] = ratio_std / max_ratio
-    else:
-        program["historical_desirability_std"] = None
+        if ratio_std is not None and ratio_std > 0 and max_ratio > 0:
+            program["historical_desirability_std"] = ratio_std / max_ratio
+        else:
+            program["historical_desirability_std"] = None
 
     groups = {}
 

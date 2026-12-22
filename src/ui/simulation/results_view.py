@@ -6,25 +6,14 @@ and the geographic match probability heatmap (keyed by canonical program_id).
 """
 
 from collections import Counter
+from pathlib import Path
 import pandas as pd
 import streamlit as st
 
 from src.data.program_loader import load_programs
-from src.data.program_repository import get_name_to_id_map, get_program_name, load_programs_dataframe
+from src.data.program_repository import get_program_name, load_programs_dataframe
 from src.ui.programs.program_map import render_program_map
-
-
-def _normalize_id_counts(raw: dict) -> dict[int, int]:
-    name_to_id = get_name_to_id_map()
-    out: dict[int, int] = {}
-    for k, v in raw.items():
-        if isinstance(k, int):
-            out[k] = out.get(k, 0) + int(v)
-        elif isinstance(k, str) and k.isdigit():
-            out[int(k)] = out.get(int(k), 0) + int(v)
-        elif k in name_to_id:
-            out[name_to_id[k]] = out.get(name_to_id[k], 0) + int(v)
-    return out
+from src.ui.simulation.id_utils import normalize_id_counts
 
 
 def render_simulation_results(sim_res: dict, prefs: dict, key_prefix: str = "sim_res", is_live: bool = False) -> None:
@@ -44,8 +33,8 @@ def render_simulation_results(sim_res: dict, prefs: dict, key_prefix: str = "sim
     avg_rank = sim_res["average_matched_rank"]
     c4.metric("Avg Matched Rank", f"#{avg_rank:.1f}" if avg_rank is not None else "N/A")
 
-    matched_map = _normalize_id_counts(sim_res.get("matched_programs", {}))
-    int_map = _normalize_id_counts(sim_res.get("interviewed_programs", {}))
+    matched_map = normalize_id_counts(sim_res.get("matched_programs", {}))
+    int_map = normalize_id_counts(sim_res.get("interviewed_programs", {}))
 
     if sim_res["calibration_mode"]:
         dest_rows = [{"Program": get_program_name(pid), "Probability": round(100 * c / n_trials, 2)} for pid, c in Counter(matched_map).most_common()]
@@ -89,8 +78,9 @@ def render_simulation_results(sim_res: dict, prefs: dict, key_prefix: str = "sim
 
     funnel_df = pd.DataFrame(funnel_rows)
     if not funnel_df.empty:
-        if not is_live:
-            funnel_df.to_csv("data/outputs/ranking_simulations/streamlit_funnel.csv", index=False)
+        out_dir = Path("data/outputs/ranking_simulations")
+        out_dir.mkdir(parents=True, exist_ok=True)
+        funnel_df.to_csv(out_dir / "streamlit_funnel.csv", index=False)
         st.line_chart(funnel_df.set_index("Rank")["Cumulative Match %"])
         st.dataframe(funnel_df, width="stretch", hide_index=True)
         st.subheader("Geographic Match Probability Heatmap")

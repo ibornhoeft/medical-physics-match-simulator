@@ -142,7 +142,7 @@ def build_program_demand_validation(
         .mean()
     )
 
-    overall_error = validation_df["Absolute Error"].mean()
+    overall_error = float(validation_df["Absolute Error"].mean()) if not validation_df.empty else 0.0
 
     validation_df = validation_df.drop(columns=["Participated"])
 

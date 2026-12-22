@@ -16,7 +16,7 @@ Residency applicants in medical physics face strategic trade-offs across therapy
 - **Conditioning on Observed Interview Outcomes:** Locks in confirmed 2027 Match interview invites (`Invited`) pre-interview and bypasses `Rejected` / `Ghosted` programs without deleting them from your saved Rank Order List, with outcome-aware SQLite hashing
 - **Calibrated Bayesian Strength & Program Weight Estimator:** Infers posterior Research and Clinical strength distributions from confirmed interview invites and declines, reverse-engineers individual program research weights (\(w_j\)) with 1-click override saving, and auto-syncs `Applied` programs from the tracker as `Pending`
 - **Applicant-Proposing Gale–Shapley Matching:** Produces provably stable matchings between ranked applicants and programs
-- **Multi-Core 2D Strength Sensitivity Sweep:** Evaluates Research × Clinical grids in warm parallel waves with Wave 0 pooled rendering, collapsible Bayesian posterior-weighted overall funnel & geographic probability map, dynamic cell text scaling, and live mid-sweep click drill-downs
+- **Multi-Core 2D Strength Sensitivity Sweep & Auto-Resume:** Evaluates Research × Clinical grids in warm parallel waves with Wave 0 pooled rendering, collapsible Bayesian posterior-weighted overall funnel & geographic probability map, dynamic cell text scaling, live mid-sweep click drill-downs, periodic SQLite checkpointing, and a global sidebar **Stop Running Simulation** control with rerun auto-resume
 - **Side-by-Side Paired "What-If" ROL Comparison:** Tests rank-order edits, additions, and removals against your baseline Rank Order List using paired Common Random Numbers (`run_paired_simulation`) with persistent What-If state across browser reloads
 - **Multi-Year Historical Calibration (2020–2026) & Runtime Telemetry:** Validates simulated demand ratios, acceptable applicant counts, position fill rates, and match rates against historical NMS cycles alongside per-version execution benchmarks
 - **Interactive Program Explorer, Geographic Maps & In-App Guide:** Track residency applications across a unified pipeline (`Not Interested` through `Ranked`), visualize North America program maps, and consult the built-in tab-by-tab User Guide
@@ -28,7 +28,8 @@ Residency applicants in medical physics face strategic trade-offs across therapy
 ```text
 medical-physics-match-simulator/
 ├── app.py                          # Streamlit interactive dashboard entry point
-├── pyproject.toml                  # Package metadata & pytest settings (v1.3.0)
+├── CHANGELOG.md                    # Release history through v1.3.2
+├── pyproject.toml                  # Package metadata & pytest settings (v1.3.2)
 ├── requirements.txt                # Python dependencies
 ├── docs/
 │   ├── architecture.md             # System architecture & module layout
@@ -41,16 +42,14 @@ medical-physics-match-simulator/
 │   │   └── program_statistics.json # Public CAMPEP/SDAMPP residency statistics
 │   ├── match_statistics/
 │   │   └── match_statistics.json   # Historical NMS Match aggregate benchmarks (2020–2026)
-│   ├── configs/                    # Baseline, optimistic, and pessimistic YAML presets
 │   └── examples/
 │       └── sample_preferences.json # Anonymized example applicant rank-order list
-├── scripts/                        # Database builder, geocoding CLI & batch analysis scripts
+├── scripts/                        # Database builder, geocoding CLI & publication analysis scripts
 ├── src/
 │   ├── models/                     # Domain entities (Applicant, Program, SimulationConfig)
 │   ├── simulation/                 # Monte Carlo engine, outcome conditioning & Gale–Shapley match
 │   ├── data/                       # Year-aware loaders, geocoder & outcome-aware SQLite pooling
 │   ├── analysis/                   # Calibration metrics, demand validation & Bayesian estimator
-│   ├── output/                     # CSV & figure export utilities
 │   └── ui/
 │       ├── guide_expander.py       # Tab-ordered interactive User Guide & FAQ
 │       ├── sidebar_controls.py     # Persistent sidebar simulation & calibration controls

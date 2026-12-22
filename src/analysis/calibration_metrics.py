@@ -41,6 +41,50 @@ def compute_calibration_metrics(
 
         applicant_pool = applicants
 
+    if not applicant_pool:
+        return {
+            "num_applicants": 0,
+            "num_programs": len(programs),
+            "applications_avg": 0.0,
+            "applications_min": 0,
+            "applications_max": 0,
+            "interviews_avg": 0.0,
+            "interviews_min": 0,
+            "interviews_max": 0,
+            "ranked_programs_avg": 0.0,
+            "ranked_programs_avg_acceptable": 0.0,
+            "ranked_programs_min": 0,
+            "ranked_programs_max": 0,
+            "match_rate": 0.0,
+            "match_rate_acceptable": None,
+            "match_rate_ranked_applicants": None,
+            "positions_filled": 0,
+            "positions_total": sum(p.positions for p in programs.values()),
+            "position_fill_rate": None,
+            "acceptable_applicants": 0,
+            "unique_acceptable_applicants_per_position": None,
+            "interviews_per_position": None,
+            "rankings_per_position": None,
+            "applicants_ranked_per_position": None,
+            "applicant_rankings_avg": 0.0,
+            "applicant_rankings_min": 0,
+            "applicant_rankings_max": 0,
+            "application_counts": [],
+            "interview_counts": [],
+            "ranked_program_counts": [],
+            "matched_flags": [],
+            "applications_per_program": {},
+            "applications_received_per_position": None,
+            "program_applications": pd.DataFrame(),
+            "program_demand_df": pd.DataFrame(),
+            "validation_year": year,
+            "program_demand_validation_df": pd.DataFrame(),
+            "error_summary": {},
+            "overall_error": 0.0,
+            "group_validation_df": pd.DataFrame(),
+            "application_distribution_analysis": {"datasets": {}, "summary": {}},
+        }
+
     application_counts = [
         len(
             applicant.applied_programs

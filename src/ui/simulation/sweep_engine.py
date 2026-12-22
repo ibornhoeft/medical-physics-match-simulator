@@ -25,10 +25,12 @@ def point_config(base_config: SimulationConfig, r_val: float, c_val: float, tria
 def find_all_cached_sweep_points(base_config: SimulationConfig, prefs: dict) -> dict[tuple[float, float], dict]:
     initialize_database()
     conn = get_connection()
-    distinct_rc = conn.execute(
-        "SELECT DISTINCT research_strength, clinical_strength FROM simulation_runs WHERE personalized = 1 AND year = 2027"
-    ).fetchall()
-    conn.close()
+    try:
+        distinct_rc = conn.execute(
+            "SELECT DISTINCT research_strength, clinical_strength FROM simulation_runs WHERE personalized = 1 AND year = 2027"
+        ).fetchall()
+    finally:
+        conn.close()
     cached: dict[tuple[float, float], dict] = {}
     for r_raw, c_raw in distinct_rc:
         r_val, c_val = round(float(r_raw), 2), round(float(c_raw), 2)
@@ -83,9 +85,11 @@ def run_wave_batch_task(args: tuple[SimulationConfig, float, float, int, dict]) 
 
 
 def finalize_sweep_cell(
-    base_config: SimulationConfig, r_val: float, c_val: float, new_run: dict, prefs: dict, pool_matching_runs: bool,
+    base_config: SimulationConfig, r_val: float, c_val: float,
+    wave_run: dict, prefs: dict, pool_matching_runs: bool, cumulative_run: dict | None = None,
 ) -> dict:
-    cfg = point_config(base_config, r_val, c_val, new_run["trials"])
-    pt_hash = save_simulation_run(cfg, prefs, new_run)
-    new_run["config_hash"] = pt_hash
-    return (load_pooled_results(pt_hash) if pool_matching_runs else new_run) or new_run
+    cfg = point_config(base_config, r_val, c_val, wave_run["trials"])
+    pt_hash = save_simulation_run(cfg, prefs, wave_run)
+    fallback = cumulative_run if cumulative_run is not None else wave_run
+    fallback["config_hash"] = pt_hash
+    return (load_pooled_results(pt_hash) if pool_matching_runs else fallback) or fallback

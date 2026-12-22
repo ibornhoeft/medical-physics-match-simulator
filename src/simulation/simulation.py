@@ -51,9 +51,11 @@ def submit_applications(applicants: dict[int, Applicant], programs: dict[int, Pr
         else:
             raise ValueError("Unknown application distribution.")
         chosen = eng_ids[order[idx, : max(1, min(max_elig, n_apply))]].tolist()
+        app.program_affinity = {int(eng_ids[c]): float(scores[idx, c]) for c in range(len(prog_list))}
         app.applied_programs, app.ranked_programs = chosen, chosen.copy()
         for eid in chosen:
             programs[eid].applicants.append(app.id)
+
 
 def create_applicants(config, personalized: bool = True) -> dict[int, Applicant]:
     applicants = {}

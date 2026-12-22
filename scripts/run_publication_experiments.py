@@ -34,7 +34,6 @@ from src.simulation.interview import conduct_interviews
 from src.simulation.matching import run_matching
 from src.simulation.power import keep_awake
 from src.simulation.simulation import (
-    applicant_program_preferences,
     create_applicants,
     remove_unranked_programs,
     submit_applications,
@@ -58,6 +57,8 @@ def load_historical_applicant_counts() -> dict[int, int]:
     counts[2026] = 403  # Active applicants submitting applications (343 submitted ROLs)
     counts[2027] = 441  # Forward projection pool
     return counts
+
+HISTORICAL_APPLICANT_COUNTS = load_historical_applicant_counts()
 
 
 def run_custom_trial(
@@ -84,7 +85,17 @@ def run_custom_trial(
         submit_applications(applicants, programs, trial_cfg)
     else:
         for applicant in applicants.values():
-            ranking = applicant_program_preferences(applicant, programs)
+            eligible = [
+                p for p in programs.values()
+                if applicant.has_phd or not getattr(p, "phd_required", False)
+            ]
+            scored = [
+                (p.id, p.desirability + random.gauss(0.0, applicant.preference_noise_std))
+                for p in eligible
+            ]
+            scored.sort(key=lambda x: x[1], reverse=True)
+            applicant.program_affinity = dict(scored)
+            ranking = [pid for pid, _ in scored]
             max_eligible = min(max(1, len(ranking)), int(application_cap))
             mean_val = float(trial_cfg.avg_applications_per_applicant)
             dispersion = float(trial_cfg.application_dispersion)

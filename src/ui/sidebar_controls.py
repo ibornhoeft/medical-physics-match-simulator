@@ -57,7 +57,12 @@ def render_sidebar_controls() -> tuple[SimulationConfig, bool, bool]:
         help="Locks in confirmed Match invites and excludes Rejected/Ghosted programs without deleting them from your ROL.",
     )
 
-    new_saved = {
+    # In sidebar_controls.py, right after condition_on_outcomes:
+    if st.sidebar.button("⏹ Stop Running Simulation", width="stretch", key="global_stop_sim_btn"):
+        st.session_state["sim_stopped"] = True
+
+    merged_saved = {
+        **dict(saved),
         "use_two_factor_strength": cfg.use_two_factor_strength,
         "applicant_strength": cfg.applicant_strength,
         "research_strength": cfg.research_strength,
@@ -67,8 +72,8 @@ def render_sidebar_controls() -> tuple[SimulationConfig, bool, bool]:
         "pool_runs": pool_runs,
         "condition_on_outcomes": cfg.condition_on_outcomes,
     }
-    if new_saved != saved:
-        prefs["app_settings"] = new_saved
+    if merged_saved != saved:
+        prefs["app_settings"] = merged_saved
         save_preferences(prefs)
 
     cal_mode = False

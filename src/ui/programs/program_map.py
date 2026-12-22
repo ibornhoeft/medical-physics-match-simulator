@@ -8,6 +8,8 @@ import pandas as pd
 import plotly.express as px
 import streamlit as st
 
+from src.ui.simulation.id_utils import normalize_id_counts
+
 
 def render_program_map(df: pd.DataFrame, prefs: dict, sim_res: dict | None = None, chart_key: str = "program_map_explorer") -> None:
     if "latitude" not in df.columns or "longitude" not in df.columns:
@@ -36,12 +38,16 @@ def render_program_map(df: pd.DataFrame, prefs: dict, sim_res: dict | None = Non
         return "Other"
 
     geo_df["Status"] = geo_df["program_id"].map(_status)
-    geo_df["Positions"] = geo_df.get("positions_2027", 0).fillna(0).astype(int)
+    geo_df["Positions"] = (
+        geo_df["positions_2027"].fillna(0).astype(int)
+        if "positions_2027" in geo_df.columns
+        else 0
+    )
 
     if sim_res is not None and not sim_res.get("calibration_mode", False):
         n_trials = max(1, int(sim_res["trials"]))
-        matched_map = {int(k): v for k, v in sim_res.get("matched_programs", {}).items()}
-        int_map = {int(k): v for k, v in sim_res.get("interviewed_programs", {}).items()}
+        matched_map = normalize_id_counts(sim_res.get("matched_programs", {}))
+        int_map = normalize_id_counts(sim_res.get("interviewed_programs", {}))
 
         geo_df = geo_df[geo_df["program_id"].isin(ranking_set)].copy()
         if geo_df.empty:
@@ -115,5 +121,6 @@ def render_program_map(df: pd.DataFrame, prefs: dict, sim_res: dict | None = Non
         height=480,
         paper_bgcolor="rgba(0,0,0,0)",
         plot_bgcolor="rgba(0,0,0,0)",
+        uirevision=chart_key,
     )
     st.plotly_chart(fig, width="stretch", key=chart_key)

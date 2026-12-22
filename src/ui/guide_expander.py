@@ -16,7 +16,7 @@ def render_guide_expander() -> None:
                 * **Targeted Applications:** In personalized 2027 runs, you only apply to and rank the **2027 Match programs** on your ROL.
                 * **20-Interview Match Cap:** Both you and synthetic applicants are capped at **20 attended Match interviews** (`C_max = 20`), triggering dynamic waitlist backfills when candidates decline excess invites. Non-Match programs (e.g., UT Southwestern) **never count toward this cap**.
                 * **Condition on Observed Outcomes:** When enabled in the sidebar, confirmed 2027 Match invites (`Invited`) are guaranteed interview slots, `Rejected` / `Ghosted` programs are bypassed without deleting them from your ROL, and `Pending` programs simulate normally.
-                * **SQLite Trial Pooling:** Runs sharing identical parameters, ROL, and active outcome conditions automatically pool in local SQLite (`data/database/simulation_results.db`).
+                * **SQLite Trial Pooling & Auto-Resume:** Runs sharing identical parameters, ROL, and active outcome conditions automatically pool in local SQLite (`data/database/simulation_results.db`), save periodic checkpoints, and auto-resume across reruns unless stopped via the sidebar **Stop Running Simulation** button.
 
                 #### 2. Strength Sweep
                 * **Parallel Wave Convergence:** Evaluates a 2D Research × Clinical grid in simultaneous waves so every cell on the heatmap converges together.
@@ -27,7 +27,7 @@ def render_guide_expander() -> None:
             st.markdown(
                 """
                 #### 3. Program Explorer & Tracker
-                * **Unified Pipeline:** Track every program across `Not Interested`, `Interested`, `Applied`, `Interviewing`, and `Ranked` statuses alongside an interactive North America map.
+                * **Unified Pipeline:** Track every program across `Not Interested`, `Interested`, `Applied`, `Invited`, `Interviewed`, and `Ranked` statuses alongside an interactive North America map.
                 * **Automatic Sync:** Programs marked `Applied` or further along automatically populate into the Strength Estimator as `Pending`.
 
                 #### 4. My Rank Order List (ROL)

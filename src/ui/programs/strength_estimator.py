@@ -15,9 +15,10 @@ from src.data.program_repository import get_program_name
 from src.models.config import SimulationConfig
 from src.simulation.interview import get_base_program_research_weight
 from src.ui.dev_mode import is_dev_mode
+from src.ui.programs.outcome_sync import (
+    APPLIED_PLUS_STATUSES, ESTIMATOR_OUTCOMES, merge_estimator_outcome, to_estimator_outcome,
+)
 from src.ui.programs.preferences_editor import load_preferences, save_preferences
-
-APPLIED_PLUS_STATUSES = {"Applied", "Interviewing", "Ranked", "Invited", "Rejected", "Ghosted"}
 
 def _sync_applied_outcomes(prefs: dict) -> dict[int, str]:
     outcomes: dict[int, str] = {int(k): v for k, v in prefs.get("interview_outcomes", {}).items()}
@@ -78,15 +79,21 @@ def _render_estimator_fragment() -> None:
     dev = is_dev_mode()
     rows = []
     for pid in sorted(outcomes_map.keys(), key=get_program_name):
-        st_val = outcomes_map[pid]
+        st_val = to_estimator_outcome(outcomes_map[pid])
         p_obj = pid_to_prog.get(pid)
         name = get_program_name(pid)
         is_match = getattr(p_obj, "match_program", True) if p_obj else True
         ipp = 3.2 if "ut southwestern" in name.lower() else (3.5 if not is_match else cfg.interviews_per_position)
-        row = {"_pid": pid, "Include": st_val in ("Invited", "Rejected", "Ghosted"), "Program": name,
-               "Type": "Match" if is_match else "Non-Match", "Outcome": st_val,
-               "Positions": p_obj.positions if p_obj else 1, "Est. Apps": round(estimate_expected_applicants(p_obj, cfg)),
-               "Interviews / Slot": round(ipp, 1)}
+        row = {
+            "_pid": pid,
+            "Include": st_val in ("Invited", "Rejected", "Ghosted"),
+            "Program": name,
+            "Type": "Match" if is_match else "Non-Match",
+            "Outcome": st_val,
+            "Positions": p_obj.positions if p_obj else 1,
+            "Est. Apps": round(estimate_expected_applicants(p_obj, cfg)),
+            "Interviews / Slot": round(ipp, 1),
+        }
         if dev:
             row["Research Wt"] = round(get_base_program_research_weight(p_obj, cfg) if p_obj else 0.60, 2)
         rows.append(row)
@@ -98,11 +105,15 @@ def _render_estimator_fragment() -> None:
     edited = st.data_editor(
         pd.DataFrame(rows), hide_index=True, width="stretch",
         column_order=[c for c in rows[0].keys() if c != "_pid"],
-        disabled=["Program", "Type", "Positions", "Est. Apps"],
-        column_config={"Outcome": st.column_config.SelectboxColumn("Outcome", options=["Pending", "Invited", "Rejected", "Ghosted"], required=True)},
+        disabled=["Program", "Type", "Positions", "Est. Apps", "Interviews / Slot"] + (["Research Wt"] if dev else []),
+        column_config={"Outcome": st.column_config.SelectboxColumn("Outcome", options=ESTIMATOR_OUTCOMES, required=True)},
         key="estimator_outcomes_editor",
     )
-    new_outcomes = {int(r["_pid"]): str(r["Outcome"]) for _, r in edited.iterrows()}
+
+    new_outcomes = {
+        int(r["_pid"]): merge_estimator_outcome(outcomes_map.get(int(r["_pid"])), str(r["Outcome"]))
+        for _, r in edited.iterrows()
+    }
     if new_outcomes != outcomes_map:
         prefs["interview_outcomes"] = new_outcomes
         save_preferences(prefs)

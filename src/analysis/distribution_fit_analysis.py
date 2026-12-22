@@ -226,27 +226,15 @@ def build_distribution_fit_analysis():
                     }
                 )
 
-    results_df = pd.DataFrame(
-        results
-    )
+    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+    results_df = pd.DataFrame(results)
+    if results_df.empty:
+        return {"results_df": results_df, "best_fit_df": pd.DataFrame()}
 
-    results_df.to_csv(
-        OUTPUT_DIR
-        / "distribution_fit_analysis.csv",
-        index=False,
-    )
-
+    results_df.to_csv(OUTPUT_DIR / "distribution_fit_analysis.csv", index=False)
     best_fit_df = (
-        results_df
-        .sort_values(
-            "KS Statistic"
-        )
-        .groupby(
-            [
-                "Year",
-                "Dataset",
-            ]
-        )
+        results_df.sort_values("KS Statistic")
+        .groupby(["Year", "Dataset"])
         .first()
         .reset_index()
     )

@@ -72,13 +72,14 @@ def build_program_delta_df(base_snap: dict, base_prefs: dict, wi_snap: dict, wi_
         w_pct = round(100.0 * wm.get(pid, 0) / wn, 1)
         rows.append({
             "Program": get_program_name(pid),
-            "Baseline Rank": base_rank.get(pid, "-"),
-            "What-If Rank": wi_rank.get(pid, "-"),
+            "Baseline Rank": f"#{base_rank[pid]}" if pid in base_rank else "-",
+            "What-If Rank": f"#{wi_rank[pid]}" if pid in wi_rank else "-",
             "Baseline Match %": b_pct,
             "What-If Match %": w_pct,
             "Paired Delta %": round(w_pct - b_pct, 1),
         })
     return pd.DataFrame(rows)
+
 
 
 def build_comparison_snapshot(acc_a: dict, base_prefs: dict, acc_b: dict, wi_prefs: dict) -> dict:

@@ -59,28 +59,32 @@ def _render_posterior_sweep_expander(df: pd.DataFrame, cell_results: dict, prefs
             m3.metric("Expected Matched Rank", f"#{w_stats['weighted_rank']:.1f}")
         render_simulation_results(w_snapshot, prefs, key_prefix="sweep_weighted_overall")
 
-def render_sweep_results_and_drilldown(df: pd.DataFrame, cell_results: dict, prefs: dict) -> None:
-    _render_posterior_sweep_expander(df, cell_results, prefs)
-    job = st.session_state.get("active_sweep_job")
+def render_sweep_results_and_drilldown(
+    df: pd.DataFrame, cell_results: dict, prefs: dict, is_live: bool = False, live_step: int = 0
+) -> None:
+    if df.empty:
+        return
+    suffix = f"_live_{live_step}" if is_live else ""
+    if not is_live:
+        _render_posterior_sweep_expander(df, cell_results, prefs)
     if df["Research"].nunique() > 1 and df["Clinical"].nunique() > 1:
-        selected_cell = render_strength_heatmap(df, is_live=bool(job), live_step=job["wave"] if job else 0)
+        selected = render_strength_heatmap(df, is_live=is_live, live_step=live_step)
     else:
         st.line_chart(df.set_index("Profile")["Match Odds (%)"])
         st.dataframe(df, width="stretch", hide_index=True)
-        selected_cell = st.session_state.get("selected_sweep_cell")
+        selected = st.session_state.get("selected_sweep_cell")
 
     if not cell_results:
         return
     cells = list(cell_results.keys())
-    default_idx = cells.index(selected_cell) if selected_cell in cells else 0
+    idx = cells.index(selected) if selected in cells else 0
     chosen = st.selectbox(
-        "Inspect Detailed Funnel & Map for Strength Point (or click a matrix cell above)",
-        options=cells,
-        index=default_idx,
+        "Inspect Detailed Funnel & Map for Strength Point",
+        options=cells, index=idx, key=f"sweep_cell_picker{suffix}",
         format_func=lambda rc: f"Research = {rc[0]:.2f}, Clinical = {rc[1]:.2f}",
     )
-    if chosen != selected_cell:
+    if not is_live and chosen != selected:
         st.session_state["selected_sweep_cell"] = chosen
     if chosen in cell_results:
         st.markdown(f"#### Detailed Breakdown for Research = {chosen[0]:.2f}, Clinical = {chosen[1]:.2f}")
-        render_simulation_results(cell_results[chosen], prefs, key_prefix="sweep_drilldown")
+        render_simulation_results(cell_results[chosen], prefs, key_prefix=f"sweep_drilldown{suffix}", is_live=is_live)

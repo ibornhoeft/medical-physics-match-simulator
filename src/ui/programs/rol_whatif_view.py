@@ -7,6 +7,7 @@ up to 10,000 paired trials, and persistent What-If ROL state.
 
 from concurrent.futures import ProcessPoolExecutor
 from copy import deepcopy
+import importlib
 import os
 import time
 import streamlit as st
@@ -18,9 +19,19 @@ from src.ui.programs.rol_whatif_engine import (
     build_comparison_snapshot, make_empty_acc, merge_acc, prepare_paired_config, run_paired_batch_task,
 )
 
+def _init_worker() -> None:
+    import logging
+    import os
+    os.environ["STREAMLIT_LOG_LEVEL"] = "error"
+    logging.getLogger("streamlit").setLevel(logging.ERROR)
+    logging.disable(logging.WARNING)
+
 @st.cache_resource
 def _get_whatif_pool(_app_version: str) -> ProcessPoolExecutor:
-    return ProcessPoolExecutor(max_workers=max(1, (os.cpu_count() or 2) - 1))
+    return ProcessPoolExecutor(
+        max_workers=max(1, (os.cpu_count() or 2) - 1),
+        initializer=_init_worker,
+    )
 
 def init_whatif_state(prefs: dict) -> None:
     if "whatif_ranking" not in st.session_state:
@@ -75,7 +86,9 @@ def render_whatif_top_bar(prefs: dict, current_cfg: SimulationConfig | None) -> 
             base_chunk, rem = divmod(wave_count, n_workers)
             chunks = [base_chunk + (1 if i < rem else 0) for i in range(n_workers) if base_chunk + (1 if i < rem else 0) > 0]
             tasks = [(cfg, prefs, wi_prefs, c) for c in chunks]
-            for ca, cb in pool.map(run_paired_batch_task, tasks):
+            batch_fn = importlib.import_module("src.ui.programs.rol_whatif_engine").run_paired_batch_task
+            for ca, cb in pool.map(batch_fn, tasks):
+
                 merge_acc(acc_a, ca)
                 merge_acc(acc_b, cb)
 

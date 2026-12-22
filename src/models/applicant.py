@@ -58,6 +58,7 @@ class Applicant:
         self.has_phd = has_phd
 
         self.applied_programs = []
+        self.program_affinity = {}
         self.ranked_programs = []
         self.current_proposal_index = 0
         self.matched_program = None
